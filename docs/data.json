@@ -12,8 +12,12 @@
   "quizl": "Quizl",
   "tightrope": "Tightrope"
  },
- "today": "2026-12-10",
+ "today": "2026-12-11",
  "days": {
+  "2026-12-11": {
+   "overall": [],
+   "games": {}
+  },
   "2026-12-10": {
    "overall": [
     {
