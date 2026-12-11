@@ -1,130 +1,19 @@
-<!DOCTYPE html>
-<html lang="en">
-<head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="robots" content="noindex, nofollow">
-<title>Daily Scores</title>
-<style>
-  :root { --bg:#14161b; --card:#1d2027; --line:#2c303a; --text:#eceef2; --muted:#9aa0ab; --accent:#7c8cff; }
-  * { box-sizing: border-box; }
-  body { margin:0; font-family: system-ui, -apple-system, "Segoe UI", sans-serif; background:var(--bg); color:var(--text); }
-  main { max-width: 720px; margin: 0 auto; padding: 20px 16px 48px; }
-  h1 { font-size: 24px; margin: 0 0 4px; }
-  .sub { color: var(--muted); font-size: 14px; margin-bottom: 16px; }
-  .tabs { display:flex; gap:8px; margin-bottom:16px; flex-wrap:wrap; }
-  .tabs button { background:var(--card); color:var(--text); border:1px solid var(--line); border-radius:999px; padding:8px 14px; font-size:14px; cursor:pointer; }
-  .tabs button.on { background:var(--accent); border-color:var(--accent); color:#0d0f14; }
-  .card { background:var(--card); border:1px solid var(--line); border-radius:12px; padding:14px 16px; margin-bottom:12px; }
-  .card h2 { font-size:16px; margin:0 0 8px; }
-  .grid { display:grid; grid-template-columns: repeat(auto-fill, minmax(200px, 1fr)); gap:12px; }
-  .grid .card { margin:0; }
-  .row { display:flex; justify-content:space-between; gap:8px; padding:4px 0; font-size:15px; }
-  .row .who { overflow:hidden; text-overflow:ellipsis; white-space:nowrap; }
-  .row .val { color:var(--muted); white-space:nowrap; }
-  .row .val b { color:var(--text); }
-  .empty { color:var(--muted); }
-</style>
-</head>
-<body>
-<main>
-  <h1>Daily Scores</h1>
-  <div class="sub" id="sub">Loading…</div>
-  <div class="tabs" id="tabs"></div>
-  <div id="view"></div>
-</main>
-<script>
-const MEDALS = {1: "\u{1F947}", 2: "\u{1F948}", 3: "\u{1F949}"};
-let data, current = "today";
-
-function el(tag, cls, text) {
-  const e = document.createElement(tag);
-  if (cls) e.className = cls;
-  if (text !== undefined) e.textContent = text;
-  return e;
-}
-function place(p) { return MEDALS[p] || p + "."; }
-function pts(n) { return n === 1 ? "1 pt" : n + " pts"; }
-function row(who, valText, bold) {
-  const r = el("div", "row");
-  r.append(el("span", "who", who));
-  const v = el("span", "val");
-  if (bold) { const b = el("b", null, bold); v.append(b, document.createTextNode(valText ? " " + valText : "")); }
-  else v.textContent = valText;
-  r.append(v);
-  return r;
-}
-function niceDate(iso) {
-  const [y, m, d] = iso.split("-").map(Number);
-  return new Date(y, m - 1, d).toLocaleDateString(undefined, { weekday: "short", month: "short", day: "numeric" });
-}
-function dayKey(offset) {
-  const [y, m, d] = data.today.split("-").map(Number);
-  const t = new Date(y, m - 1, d - offset);
-  return [t.getFullYear(), String(t.getMonth() + 1).padStart(2, "0"), String(t.getDate()).padStart(2, "0")].join("-");
-}
-
-function renderDay(key) {
-  const view = document.getElementById("view");
-  const day = data.days[key];
-  if (!day || !Object.keys(day.games).length) {
-    view.append(el("p", "empty", "No scores posted yet."));
-    return;
-  }
-  const overall = el("div", "card");
-  overall.append(el("h2", null, `Overall · best ${data.best_of} games count`));
-  for (const o of day.overall) {
-    const note = o.games > data.best_of ? `(best ${data.best_of} of ${o.games})` : `(${o.games} ${o.games === 1 ? "game" : "games"})`;
-    overall.append(row(`${place(o.place)} ${o.name}`, note, pts(o.points)));
-  }
-  view.append(overall);
-  const grid = el("div", "grid");
-  for (const [game, rows] of Object.entries(day.games)) {
-    const card = el("div", "card");
-    card.append(el("h2", null, data.games[game] || game));
-    for (const p of rows) card.append(row(`${place(p.place)} ${p.name}`, p.score));
-    grid.append(card);
-  }
-  view.append(grid);
-}
-
-function renderAllTime() {
-  const view = document.getElementById("view");
-  const card = el("div", "card");
-  card.append(el("h2", null, "All time"));
-  if (!data.all_time.length) card.append(el("p", "empty", "No scores yet."));
-  for (const [i, t] of data.all_time.entries()) {
-    card.append(row(`${place(i + 1)} ${t.name}`, `· ${t.wins} daily wins · ${t.days} days`, pts(t.points)));
-  }
-  view.append(card);
-}
-
-function render() {
-  const tabs = document.getElementById("tabs");
-  tabs.textContent = "";
-  for (const [id, label] of [["today", "Today"], ["yesterday", "Yesterday"], ["all", "All time"]]) {
-    const b = el("button", id === current ? "on" : "", label);
-    b.onclick = () => { current = id; render(); };
-    tabs.append(b);
-  }
-  document.getElementById("view").textContent = "";
-  if (current === "all") renderAllTime();
-  else renderDay(dayKey(current === "today" ? 0 : 1));
-  const shown = current === "all" ? "All time" : niceDate(dayKey(current === "today" ? 0 : 1));
-  document.getElementById("sub").textContent = `${shown} · updates every few minutes`;
-}
-
-async function load() {
-  try {
-    const r = await fetch("data.json?t=" + Date.now(), { cache: "no-store" });
-    data = await r.json();
-    render();
-  } catch (e) {
-    document.getElementById("sub").textContent = "Couldn't load scores. Try refreshing.";
-  }
-}
-load();
-setInterval(load, 5 * 60 * 1000);
-</script>
-</body>
-</html>
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#14243d">
+<meta name="robots" content="noindex,nofollow"><meta name="description" content="Daily Scores Leaderboard — the daily game league.">
+<title>Daily Scores Leaderboard</title><link rel="manifest" href="manifest.webmanifest"><link rel="icon" href="assets/icon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Silkscreen:wght@400;700&family=Nunito:wght@400;600;700;800;900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css"><script defer src="app.js"></script></head>
+<body><div class="page-shell"><header class="site-header">
+<div class="eyebrow">✦ THE DAILY GAME LEAGUE ✦</div><h1>DAILY <span>SCORES</span></h1><p class="tagline">EVERY DAY IS A NEW ADVENTURE</p>
+<nav class="view-tabs" id="view-tabs" aria-label="Scoreboard views"><button data-view="today" type="button">TODAY</button><button data-view="yesterday" type="button">YESTERDAY</button><button data-view="all" type="button">ALL TIME</button></nav>
+<div class="status-bar"><span id="date-label">Loading scores…</span><span class="live-indicator"><span class="live-dot"></span><span id="status-label">Connecting</span></span></div>
+</header><main>
+<section class="hero" aria-labelledby="champions-title"><div class="hero-scenery" aria-hidden="true"><div class="sun"></div><div class="mountain back"></div><div class="mountain front"></div><div class="castle">♜</div><div class="hill far"></div><div class="hill near"></div><div class="flowers">✿ ✧ ✿　✧ ✿ ✧ ✿</div></div><div class="hero-content"><div class="ribbon"><span>✦</span><h2 id="champions-title">TODAY'S CHAMPIONS</h2><span>✦</span></div><div class="podium-list" id="podium"><p class="loading">Summoning champions…</p></div><p class="hero-footnote" id="hero-footnote">THE ARENA AWAITS</p></div></section>
+<div class="content-grid"><section class="panel standings-panel" aria-labelledby="standings-title"><div class="panel-heading"><span aria-hidden="true">🏆</span><h2 id="standings-title">HIGH SCORES</h2><span class="panel-aside" id="scoring-label">BEST 4 GAMES</span></div><div id="standings" aria-live="polite"><p class="loading">Loading standings…</p></div><p class="panel-note" id="standings-note">One point for each opponent beaten. Best four games count.</p></section>
+<section class="panel games-panel" aria-labelledby="games-title"><div class="panel-heading"><span aria-hidden="true">⚔</span><h2 id="games-title">DAILY CHALLENGES</h2><span class="panel-aside" id="game-count"></span></div><div id="games"><p class="loading">Loading challenges…</p></div></section></div>
+<section class="history-panel" id="history-panel"><h2>◀ &nbsp; SELECT A GAME DAY &nbsp; ▶</h2><div class="date-strip" id="date-strip" aria-label="Recent dates"></div></section>
+<footer class="site-footer"><span>✦ GAME ON, EVERY DAY ✦</span><small>Scores update automatically · Powered by the league</small></footer>
+</main></div><div id="error-toast" role="status" hidden></div></body></html>
