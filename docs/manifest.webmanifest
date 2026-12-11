@@ -1,0 +1,18 @@
+{
+  "name": "Daily Scores Leaderboard",
+  "short_name": "Daily Scores",
+  "description": "Your daily game league leaderboard",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#14243d",
+  "theme_color": "#14243d",
+  "icons": [
+    {
+      "src": "assets/icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
+}
