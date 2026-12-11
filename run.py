@@ -1,0 +1,311 @@
+"""Scorekeeper, scheduled version.
+
+Runs for a few seconds on a schedule (GitHub Actions), then exits. Each run:
+  1. Reads recent posts in the scores channel and logs any game results.
+  2. Reacts to new results (checkmark, repeat or clock emoji).
+  3. Forgets scores whose post was deleted, so deleting a post works as an undo.
+  4. Posts the daily recap once the day is over.
+  5. Writes docs/data.json for the leaderboard website.
+
+Scores are kept in data/scores.json, which the workflow commits back to the repository.
+"""
+from __future__ import annotations
+
+import datetime as dt
+import json
+import os
+import sys
+import time
+from collections import defaultdict
+from pathlib import Path
+from zoneinfo import ZoneInfo
+
+import requests
+
+from parsers import GAMES, parse_all
+from ranking import Entry, rank_game, rank_overall
+
+# ---------------------------------------------------------------- settings
+TOKEN = os.environ["DISCORD_TOKEN"]
+CHANNEL_ID = os.environ["CHANNEL_ID"].strip()
+RECAP_CHANNEL_ID = (os.getenv("RECAP_CHANNEL_ID") or "").strip() or CHANNEL_ID
+TZ = ZoneInfo(os.getenv("TIMEZONE") or "America/Chicago")
+BEST_OF = int(os.getenv("BEST_OF") or 4)
+HARD_MODE_TIEBREAK = (os.getenv("WORDLE_HARD_MODE_TIEBREAK") or "true").lower() == "true"
+KRILLION_DAY1 = dt.date.fromisoformat(os.getenv("KRILLION_DAY1") or "2026-07-16")  # #148 = Dec 10, 2026
+RECAP_AFTER = dt.time(0, 5)   # local time after which yesterday's recap can post
+LOOKBACK = dt.timedelta(hours=48)
+WEBSITE_DAYS = 14             # days of history included in the website data
+
+ROOT = Path(__file__).resolve().parent
+SCORES_FILE = ROOT / "data" / "scores.json"
+STATE_FILE = ROOT / "data" / "state.json"
+SITE_FILE = ROOT / "docs" / "data.json"
+
+API = "https://discord.com/api/v10"
+MEDALS = {1: "\U0001F947", 2: "\U0001F948", 3: "\U0001F949"}
+CHECK, REPEAT, CLOCK = "✅", "\U0001F501", "⏰"
+
+session = requests.Session()
+session.headers.update({
+    "Authorization": f"Bot {TOKEN}",
+    "User-Agent": "DiscordBot (https://github.com, 1.0) Scorekeeper",
+})
+
+
+# ---------------------------------------------------------------- Discord API
+
+def api(method: str, path: str, **kwargs):
+    for _ in range(6):
+        r = session.request(method, API + path, timeout=30, **kwargs)
+        if r.status_code == 429:
+            time.sleep(float(r.json().get("retry_after", 1)) + 0.25)
+            continue
+        if r.status_code >= 400:
+            raise RuntimeError(f"Discord API {method} {path} failed: {r.status_code} {r.text[:300]}")
+        return r.json() if r.content else None
+    raise RuntimeError(f"Discord API {method} {path} kept rate limiting")
+
+
+def snowflake_at(t: dt.datetime) -> str:
+    return str((int(t.timestamp() * 1000) - 1420070400000) << 22)
+
+
+def fetch_messages(since: dt.datetime) -> list[dict]:
+    after, out = snowflake_at(since), []
+    while True:
+        batch = api("GET", f"/channels/{CHANNEL_ID}/messages", params={"after": after, "limit": 100})
+        if not batch:
+            break
+        batch.sort(key=lambda m: int(m["id"]))
+        out.extend(batch)
+        after = batch[-1]["id"]
+        if len(batch) < 100:
+            break
+    return out
+
+
+_names: dict[str, str] = {}
+
+
+def display_name(guild_id: str | None, author: dict) -> str:
+    uid = author["id"]
+    if uid not in _names:
+        name = author.get("global_name") or author.get("username") or "Unknown"
+        if guild_id:
+            try:
+                member = api("GET", f"/guilds/{guild_id}/members/{uid}")
+                name = member.get("nick") or name
+            except RuntimeError:
+                pass
+        _names[uid] = name
+    return _names[uid]
+
+
+def react(message: dict, emoji: str) -> None:
+    if any(r.get("me") and r["emoji"].get("name") == emoji for r in message.get("reactions", [])):
+        return
+    encoded = requests.utils.quote(emoji)
+    try:
+        api("PUT", f"/channels/{CHANNEL_ID}/messages/{message['id']}/reactions/{encoded}/@me")
+    except RuntimeError as e:
+        print(f"Couldn't react: {e}", file=sys.stderr)
+
+
+# ---------------------------------------------------------------- storage
+
+def load(path: Path, default):
+    try:
+        return json.loads(path.read_text(encoding="utf-8"))
+    except FileNotFoundError:
+        return default
+
+
+def save(path: Path, data) -> bool:
+    """Write JSON only if it changed. Returns True when the file changed."""
+    text = json.dumps(data, indent=1, ensure_ascii=False) + "\n"
+    if path.exists() and path.read_text(encoding="utf-8") == text:
+        return False
+    path.parent.mkdir(parents=True, exist_ok=True)
+    path.write_text(text, encoding="utf-8")
+    return True
+
+
+# ---------------------------------------------------------------- scoring
+
+def day_results(scores: list[dict], day: str):
+    per_game: dict[str, list] = {}
+    for game in GAMES:
+        entries = [Entry(s["user_id"], s["user_name"], s["rank_key"], s["rank_key2"], s["display"])
+                   for s in scores if s["game"] == game and s["game_date"] == day]
+        if entries:
+            per_game[game] = rank_game(entries)
+    return per_game, rank_overall(per_game, BEST_OF)
+
+
+def pts(n: int) -> str:
+    return f"{n} pt" if n == 1 else f"{n} pts"
+
+
+def recap_embed(scores: list[dict], day: dt.date) -> dict | None:
+    per_game, overall = day_results(scores, day.isoformat())
+    if not per_game:
+        return None
+
+    def note(o) -> str:
+        if o.games > BEST_OF:
+            return f"best {BEST_OF} of {o.games}"
+        return f"{o.games} game" if o.games == 1 else f"{o.games} games"
+
+    standings = "\n".join(
+        f"{MEDALS.get(o.place, f'{o.place}.')} {o.name}: **{pts(o.points)}** ({note(o)})" for o in overall
+    )
+    winners = []
+    for game, placed in per_game.items():
+        top = [p for p in placed if p.place == 1]
+        winners.append(f"**{GAMES[game]}:** {', '.join(p.entry.name for p in top)} ({top[0].entry.display})")
+    embed = {
+        "title": f"Daily recap: {day.strftime('%a, %b')} {day.day}",
+        "color": 0x5865F2,
+        "fields": [
+            {"name": f"Overall (players beaten, best {BEST_OF} games count)", "value": standings[:1024]},
+            {"name": "Game winners", "value": "\n".join(winners)[:1024]},
+        ],
+    }
+    solo = [f"{GAMES[g]} ({p[0].entry.name})" for g, p in per_game.items() if len(p) == 1]
+    if solo:
+        embed["footer"] = {"text": "Only one player, no points: " + ", ".join(solo)}
+    site = os.getenv("LEADERBOARD_URL")
+    if site:
+        embed["url"] = site
+    return embed
+
+
+def website_data(scores: list[dict], today: dt.date) -> dict:
+    days = {}
+    for i in range(WEBSITE_DAYS):
+        d = (today - dt.timedelta(days=i)).isoformat()
+        per_game, overall = day_results(scores, d)
+        if not per_game and i > 1:
+            continue
+        days[d] = {
+            "overall": [{"place": o.place, "name": o.name, "points": o.points,
+                         "games": o.games, "counted": o.counted} for o in overall],
+            "games": {g: [{"place": p.place, "name": p.entry.name, "score": p.entry.display,
+                           "points": p.points} for p in placed]
+                      for g, placed in per_game.items()},
+        }
+
+    # Running totals across every day on record.
+    totals: dict[str, dict] = defaultdict(lambda: {"points": 0, "days": 0, "wins": 0, "name": ""})
+    for d in sorted({s["game_date"] for s in scores}):
+        _, overall = day_results(scores, d)
+        for o in overall:
+            t = totals[o.user_id]
+            t["name"], t["points"], t["days"] = o.name, t["points"] + o.points, t["days"] + 1
+            if o.place == 1 and o.points > 0:
+                t["wins"] += 1
+    all_time = sorted(totals.values(), key=lambda t: (-t["points"], t["name"].lower()))
+
+    return {
+        "timezone": str(TZ),
+        "best_of": BEST_OF,
+        "games": GAMES,
+        "today": today.isoformat(),
+        "days": days,
+        "all_time": all_time,
+    }
+
+
+# ---------------------------------------------------------------- main
+
+def main() -> None:
+    now = dt.datetime.now(dt.timezone.utc)
+    local_now = now.astimezone(TZ)
+    since = now - LOOKBACK
+
+    scores: list[dict] = load(SCORES_FILE, [])
+    state: dict = load(STATE_FILE, {})
+
+    channel = api("GET", f"/channels/{CHANNEL_ID}")
+    guild_id = channel.get("guild_id")
+    messages = fetch_messages(since)
+    present_ids = {m["id"] for m in messages}
+
+    # Deleted posts act as an undo.
+    # (Skipped if Discord returned nothing, so a permissions problem can't wipe recent scores.)
+    before = len(scores)
+    if messages:
+        scores = [s for s in scores
+                  if s["message_id"] in present_ids or dt.datetime.fromisoformat(s["created_at"]) < since]
+    removed = before - len(scores)
+
+    by_key = {(s["message_id"], s["game"]): s for s in scores}
+    added = 0
+    for m in messages:
+        author = m.get("author", {})
+        if author.get("bot"):
+            continue
+        posted = dt.datetime.fromisoformat(m["timestamp"])
+        post_date = posted.astimezone(TZ).date()
+        results = parse_all(m.get("content", ""), post_date, KRILLION_DAY1, HARD_MODE_TIEBREAK)
+        if not results:
+            continue
+        statuses = set()
+        for r in results:
+            if abs((r.game_date - post_date).days) > 1:
+                statuses.add("old")
+                continue
+            existing = by_key.get((m["id"], r.game))
+            if existing:  # already logged; refresh in case it was edited or a date setting changed
+                clash = any(s is not existing and s["user_id"] == author["id"] and s["game"] == r.game
+                            and s["game_date"] == r.game_date.isoformat() for s in scores)
+                if not clash:
+                    existing.update(game_date=r.game_date.isoformat(), rank_key=r.rank_key,
+                                    rank_key2=r.rank_key2, display=r.display)
+                statuses.add("ok")
+                continue
+            if any(s["user_id"] == author["id"] and s["game"] == r.game
+                   and s["game_date"] == r.game_date.isoformat() for s in scores):
+                statuses.add("dup")
+                continue
+            entry = {
+                "message_id": m["id"], "user_id": author["id"],
+                "user_name": display_name(guild_id, author), "game": r.game,
+                "game_date": r.game_date.isoformat(), "rank_key": r.rank_key,
+                "rank_key2": r.rank_key2, "display": r.display, "created_at": posted.isoformat(),
+            }
+            scores.append(entry)
+            by_key[(m["id"], r.game)] = entry
+            added += 1
+            statuses.add("ok")
+        if "ok" in statuses:
+            react(m, CHECK)
+        if "dup" in statuses:
+            react(m, REPEAT)
+        if "old" in statuses:
+            react(m, CLOCK)
+
+    scores.sort(key=lambda s: (s["game_date"], s["created_at"]))
+
+    # Daily recap: once per day, for the day that just ended.
+    yesterday = local_now.date() - dt.timedelta(days=1)
+    due = yesterday if local_now.time() >= RECAP_AFTER else yesterday - dt.timedelta(days=1)
+    last = state.get("last_recap")
+    if last is None:
+        state["last_recap"] = due.isoformat()  # first run: don't repost a recap that already went out
+    elif last < due.isoformat():
+        embed = recap_embed(scores, due)
+        if embed:
+            api("POST", f"/channels/{RECAP_CHANNEL_ID}/messages", json={"embeds": [embed]})
+            print(f"Posted recap for {due}")
+        state["last_recap"] = due.isoformat()
+
+    save(SCORES_FILE, scores)
+    save(STATE_FILE, state)
+    save(SITE_FILE, website_data(scores, local_now.date()))
+    print(f"Checked {len(messages)} posts: {added} new scores, {removed} removed.")
+
+
+if __name__ == "__main__":
+    main()
