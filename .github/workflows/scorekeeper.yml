@@ -1,0 +1,48 @@
+name: Scorekeeper
+
+on:
+  schedule:
+    # Every 10 minutes, offset from the top of the hour when GitHub is busiest.
+    - cron: "3-59/10 * * * *"
+  workflow_dispatch: # adds a "Run workflow" button for manual runs
+
+permissions:
+  contents: write
+
+concurrency:
+  group: scorekeeper
+  cancel-in-progress: false
+
+jobs:
+  run:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+
+      - run: pip install -r requirements.txt
+
+      - name: Check scores
+        run: python run.py
+        env:
+          DISCORD_TOKEN: ${{ secrets.DISCORD_TOKEN }}
+          CHANNEL_ID: ${{ secrets.CHANNEL_ID }}
+          RECAP_CHANNEL_ID: ${{ secrets.RECAP_CHANNEL_ID }}
+          LEADERBOARD_URL: ${{ vars.LEADERBOARD_URL }}
+
+      - name: Save scores and website data
+        run: |
+          git config user.name "scorekeeper-bot"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add data docs
+          if git diff --cached --quiet; then
+            echo "No changes"
+          else
+            git commit -m "Update scores"
+            git push
+          fi
