@@ -19,29 +19,29 @@
     {
      "place": 1,
      "name": "badgerjahr",
-     "points": 7,
+     "points": 8,
      "games": 7,
      "counted": 4
     },
     {
-     "place": 1,
+     "place": 2,
      "name": "DattBoxx",
      "points": 7,
      "games": 9,
      "counted": 4
     },
     {
-     "place": 3,
-     "name": "bettergod",
-     "points": 6,
-     "games": 7,
+     "place": 2,
+     "name": "God",
+     "points": 7,
+     "games": 5,
      "counted": 4
     },
     {
-     "place": 3,
-     "name": "God",
+     "place": 4,
+     "name": "bettergod",
      "points": 6,
-     "games": 4,
+     "games": 7,
      "counted": 4
     }
    ],
@@ -177,7 +177,7 @@
       "place": 1,
       "name": "badgerjahr",
       "score": "8/10",
-      "points": 2
+      "points": 3
      },
      {
       "place": 2,
@@ -186,7 +186,13 @@
       "points": 1
      },
      {
-      "place": 3,
+      "place": 2,
+      "name": "God",
+      "score": "7/10",
+      "points": 1
+     },
+     {
+      "place": 4,
       "name": "bettergod",
       "score": "4/10",
       "points": 0
@@ -268,7 +274,7 @@
  },
  "all_time": [
   {
-   "points": 7,
+   "points": 8,
    "days": 1,
    "wins": 1,
    "name": "badgerjahr"
@@ -276,20 +282,20 @@
   {
    "points": 7,
    "days": 2,
-   "wins": 1,
+   "wins": 0,
    "name": "DattBoxx"
+  },
+  {
+   "points": 7,
+   "days": 1,
+   "wins": 0,
+   "name": "God"
   },
   {
    "points": 6,
    "days": 1,
    "wins": 0,
    "name": "bettergod"
-  },
-  {
-   "points": 6,
-   "days": 1,
-   "wins": 0,
-   "name": "God"
   }
  ]
 }
