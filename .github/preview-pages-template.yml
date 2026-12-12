@@ -1,0 +1,71 @@
+# Copy this file to .github/workflows/preview.yml in daily-scores-preview only.
+name: Publish development preview
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+  schedule:
+    - cron: '23 * * * *'
+
+concurrency:
+  group: preview-pages
+  cancel-in-progress: false
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - name: Check out selected preview source
+        uses: actions/checkout@v4
+        with:
+          repository: BlakeM-333/daily-scores
+          ref: preview
+          persist-credentials: false
+      - name: Read current production score snapshot
+        run: |
+          git fetch --depth=1 origin refs/heads/main
+          git show FETCH_HEAD:data/scores.json > data/scores.json
+          git show FETCH_HEAD:docs/data.json > docs/data.json
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -m pip install -r requirements.txt
+      - run: python test_parsers.py
+      - run: python -m unittest discover -v
+      - run: node --check docs/app.js && node --check docs/profiles.js
+      - run: python preview_profiles.py
+      - name: Mark site as preview and prevent indexing
+        run: |
+          python - <<'PY'
+          from pathlib import Path
+          import subprocess
+          p = Path("docs/index.html")
+          html = p.read_text(encoding="utf-8")
+          sha = subprocess.check_output(["git", "rev-parse", "--short", "HEAD"], text=True).strip()
+          banner = '<div role="note" style="background:#d7b368;color:#142640;text-align:center;font:700 12px system-ui;padding:8px;position:relative;z-index:10">DEVELOPMENT PREVIEW — ' + sha + ' — NOT PRODUCTION</div>'
+          assert "<body>" in html
+          p.write_text(html.replace("<body>", "<body>"+banner, 1), encoding="utf-8")
+          Path("docs/robots.txt").write_text("User-agent: *\nDisallow: /\n", encoding="utf-8")
+          PY
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: docs
+
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - name: Deploy isolated preview
+        id: deployment
+        uses: actions/deploy-pages@v4
