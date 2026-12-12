@@ -206,6 +206,12 @@ def website_data(scores: list[dict], today: dt.date) -> dict:
             t["name"], t["points"], t["days"] = o.name, t["points"] + o.points, t["days"] + 1
             if o.place == 1 and o.points > 0:
                 t["wins"] += 1
+    # Keep the most recently submitted display name, even for late game-day posts.
+    names = {s["user_id"]: s["user_name"] for s in sorted(scores, key=lambda s: s["created_at"])}
+    profiles = build_profiles(results, today.isoformat())
+    for uid, t in totals.items():
+        t["name"] = names[uid]
+        profiles[profile_key(uid)]["name"] = names[uid]
     all_time = sorted(({**t, "profile_key": profile_key(uid)} for uid, t in totals.items()), key=lambda t: (-t["points"], t["name"].lower()))
 
     return {
@@ -215,7 +221,7 @@ def website_data(scores: list[dict], today: dt.date) -> dict:
         "today": today.isoformat(),
         "days": days,
         "all_time": all_time,
-        "profiles": build_profiles(results, today.isoformat()),
+        "profiles": profiles,
     }
 
 
