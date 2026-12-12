@@ -19,9 +19,11 @@ GAMES = {
     "daily_tens": "DailyTens",
     "quizl": "Quizl",
     "tightrope": "Tightrope",
+    "strands": "Strands",
 }
 
 WORDLE_DAY0 = dt.date(2021, 6, 19)  # Wordle #0
+STRANDS_DAY1 = dt.date(2024, 3, 4)  # Strands #1
 
 _MONTH_NAMES = [
     "january", "february", "march", "april", "may", "june",
@@ -214,6 +216,23 @@ def parse_tightrope(text: str, post_date: dt.date) -> Result | None:
     return Result("tightrope", game_date, -value, 0, f"{value:,}")
 
 
+def parse_strands(text: str, post_date: dt.date) -> Result | None:
+    """NYT Strands. Fewest hints (light bulbs) wins; finding the spangram earlier breaks ties."""
+    head = re.search(r"Strands\s*#\s*([\d,]+)", text, re.I)
+    if not head:
+        return None
+    body = text[head.end():]
+    found = re.findall("\U0001F535|\U0001F7E1|\U0001F4A1", body)  # blue word, yellow spangram, hint
+    if "\U0001F7E1" not in found:
+        return None
+    hints = found.count("\U0001F4A1")
+    words = [f for f in found if f != "\U0001F4A1"]
+    spangram_at = words.index("\U0001F7E1") + 1  # which word the spangram was
+    number = _int(head.group(1))
+    display = f"{hints} hint{'' if hints == 1 else 's'}"
+    return Result("strands", STRANDS_DAY1 + dt.timedelta(days=number - 1), hints, spangram_at, display)
+
+
 def parse_all(
     text: str,
     post_date: dt.date,
@@ -231,5 +250,6 @@ def parse_all(
         parse_daily_tens(text, post_date),
         parse_quizl(text, post_date),
         parse_tightrope(text, post_date),
+        parse_strands(text, post_date),
     ]
     return [r for r in found if r]
