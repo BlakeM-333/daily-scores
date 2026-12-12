@@ -669,5 +669,148 @@
   "rank_key2": 0,
   "display": "5/6*",
   "created_at": "2026-12-12T15:59:35.731000+00:00"
+ },
+ {
+  "message_id": "1581346119181537315",
+  "user_id": "321143647171117056",
+  "user_name": "badgerjahr",
+  "game": "wordle",
+  "game_date": "2026-12-12",
+  "rank_key": 6,
+  "rank_key2": 1,
+  "display": "6/6",
+  "created_at": "2026-12-12T16:24:54.803000+00:00"
+ },
+ {
+  "message_id": "1581346737946239121",
+  "user_id": "321143647171117056",
+  "user_name": "badgerjahr",
+  "game": "maptap",
+  "game_date": "2026-12-12",
+  "rank_key": -811,
+  "rank_key2": 0,
+  "display": "811",
+  "created_at": "2026-12-12T16:27:22.328000+00:00"
+ },
+ {
+  "message_id": "1581348215855251716",
+  "user_id": "230903441671585792",
+  "user_name": "DattBoxx",
+  "game": "tightrope",
+  "game_date": "2026-12-12",
+  "rank_key": -380,
+  "rank_key2": 0,
+  "display": "380",
+  "created_at": "2026-12-12T16:33:14.689000+00:00"
+ },
+ {
+  "message_id": "1581349273528959098",
+  "user_id": "321143647171117056",
+  "user_name": "badgerjahr",
+  "game": "krillion",
+  "game_date": "2026-12-12",
+  "rank_key": -150,
+  "rank_key2": 0,
+  "display": "150",
+  "created_at": "2026-12-12T16:37:26.858000+00:00"
+ },
+ {
+  "message_id": "1581349973688320010",
+  "user_id": "321143647171117056",
+  "user_name": "badgerjahr",
+  "game": "draw_the_plot",
+  "game_date": "2026-12-12",
+  "rank_key": -3782,
+  "rank_key2": 0,
+  "display": "3,782",
+  "created_at": "2026-12-12T16:40:13.789000+00:00"
+ },
+ {
+  "message_id": "1581351875884744714",
+  "user_id": "321143647171117056",
+  "user_name": "badgerjahr",
+  "game": "minute_cryptic",
+  "game_date": "2026-12-12",
+  "rank_key": 6,
+  "rank_key2": 3,
+  "display": "6 hints (+3)",
+  "created_at": "2026-12-12T16:47:47.308000+00:00"
+ },
+ {
+  "message_id": "1581352595845423144",
+  "user_id": "321143647171117056",
+  "user_name": "badgerjahr",
+  "game": "grey_is_odd",
+  "game_date": "2026-12-12",
+  "rank_key": 106,
+  "rank_key2": 0,
+  "display": "1:46",
+  "created_at": "2026-12-12T16:50:38.960000+00:00"
+ },
+ {
+  "message_id": "1581353332793016521",
+  "user_id": "321143647171117056",
+  "user_name": "badgerjahr",
+  "game": "quizl",
+  "game_date": "2026-12-12",
+  "rank_key": -3,
+  "rank_key2": 0,
+  "display": "3/5",
+  "created_at": "2026-12-12T16:53:34.662000+00:00"
+ },
+ {
+  "message_id": "1581355434957209730",
+  "user_id": "321143647171117056",
+  "user_name": "badgerjahr",
+  "game": "daily_tens",
+  "game_date": "2026-12-12",
+  "rank_key": -5,
+  "rank_key2": 0,
+  "display": "5/10",
+  "created_at": "2026-12-12T17:01:55.857000+00:00"
+ },
+ {
+  "message_id": "1581361908773298358",
+  "user_id": "230903441671585792",
+  "user_name": "DattBoxx",
+  "game": "krillion",
+  "game_date": "2026-12-12",
+  "rank_key": -255,
+  "rank_key2": 0,
+  "display": "255",
+  "created_at": "2026-12-12T17:27:39.335000+00:00"
+ },
+ {
+  "message_id": "1581362067229638707",
+  "user_id": "321143647171117056",
+  "user_name": "badgerjahr",
+  "game": "tightrope",
+  "game_date": "2026-12-12",
+  "rank_key": -1800,
+  "rank_key2": 0,
+  "display": "1,800",
+  "created_at": "2026-12-12T17:28:17.114000+00:00"
+ },
+ {
+  "message_id": "1581363532971245624",
+  "user_id": "230903441671585792",
+  "user_name": "DattBoxx",
+  "game": "daily_tens",
+  "game_date": "2026-12-12",
+  "rank_key": -8,
+  "rank_key2": 0,
+  "display": "8/10",
+  "created_at": "2026-12-12T17:34:06.574000+00:00"
+ },
+ {
+  "message_id": "1581365265780707500",
+  "user_id": "230903441671585792",
+  "user_name": "DattBoxx",
+  "game": "grey_is_odd",
+  "game_date": "2026-12-12",
+  "rank_key": 126,
+  "rank_key2": 1,
+  "display": "2:06",
+  "created_at": "2026-12-12T17:40:59.708000+00:00"
  }
 ]
