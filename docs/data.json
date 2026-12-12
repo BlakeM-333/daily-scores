@@ -15,8 +15,27 @@
  "today": "2026-12-12",
  "days": {
   "2026-12-12": {
-   "overall": [],
-   "games": {}
+   "overall": [
+    {
+     "place": 1,
+     "name": "bettergod",
+     "profile_key": "d45242a7ccd6dc47ee58eba1",
+     "points": 0,
+     "games": 1,
+     "counted": 1
+    }
+   ],
+   "games": {
+    "maptap": [
+     {
+      "place": 1,
+      "name": "bettergod",
+      "profile_key": "d45242a7ccd6dc47ee58eba1",
+      "score": "738",
+      "points": 0
+     }
+    ]
+   }
   },
   "2026-12-11": {
    "overall": [
@@ -574,7 +593,7 @@
   },
   {
    "points": 14,
-   "days": 2,
+   "days": 3,
    "wins": 1,
    "name": "bettergod",
    "profile_key": "d45242a7ccd6dc47ee58eba1"
@@ -881,6 +900,13 @@
      "place": 1,
      "games": 5,
      "win": true
+    },
+    {
+     "date": "2026-12-12",
+     "points": 0,
+     "place": 1,
+     "games": 1,
+     "win": false
     }
    ],
    "games": {
@@ -893,11 +919,11 @@
      "best": "5/6"
     },
     "maptap": {
-     "played": 2,
-     "firsts": 1,
+     "played": 3,
+     "firsts": 2,
      "wins": 1,
      "points": 3,
-     "place_sum": 5,
+     "place_sum": 6,
      "best": "928"
     },
     "krillion": {
