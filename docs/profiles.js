@@ -28,7 +28,7 @@ function openProfile(row,trigger){
 function renderProfile(){
   if(!activeProfile)return;const {p,full,career}=resolveProfile(activeProfile),history=p.history;
   q("profile-name").textContent=p.name;q("profile-role").textContent=cfg(p.name).role;
-  q("profile-art").replaceChildren(avatar(p.name,p.name+" character","podium"));
+  q("profile-art").replaceChildren(avatar(p.name,p.name+" character portrait","portrait"));
   q("profile-coverage").textContent=(full?"All recorded history":"Detailed statistics limited to available recent history")+(history.length?" · "+prettyDate(history[0].date)+" – "+prettyDate(history.at(-1).date):"")+" · Today's results are provisional.";
   const streak=profileStreak(history,state.data.today),points=career?.points??history.reduce((s,r)=>s+r.points,0),days=career?.days??history.length,wins=career?.wins??history.filter(r=>r.win).length;
   const stats=[["Career points",points],["Days played",days],["Daily wins",wins],["Win rate",days?(100*wins/days).toFixed(0)+"%":"—"],["Average daily points",days?(points/days).toFixed(1):"—"],[full?"Best day":"Recent best day",history.length?Math.max(...history.map(r=>r.points)):"—"],[full?"Current win streak":"Recent win streak",streak.current], [full?"Longest win streak":"Recent longest streak",streak.longest]];
