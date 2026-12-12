@@ -10,7 +10,8 @@
   "grey_is_odd": "Grey is Odd",
   "daily_tens": "DailyTens",
   "quizl": "Quizl",
-  "tightrope": "Tightrope"
+  "tightrope": "Tightrope",
+  "strands": "Strands"
  },
  "today": "2026-12-12",
  "days": {
@@ -45,8 +46,8 @@
      "name": "BigTurkey18",
      "profile_key": "22adae45a088922f9730f7e0",
      "points": 2,
-     "games": 3,
-     "counted": 3
+     "games": 4,
+     "counted": 4
     },
     {
      "place": 5,
@@ -241,6 +242,15 @@
       "name": "DattBoxx",
       "profile_key": "74950f186eaeb0c5110b82d3",
       "score": "380",
+      "points": 0
+     }
+    ],
+    "strands": [
+     {
+      "place": 1,
+      "name": "BigTurkey18",
+      "profile_key": "22adae45a088922f9730f7e0",
+      "score": "5 hints",
       "points": 0
      }
     ]
@@ -1220,7 +1230,7 @@
      "date": "2026-12-12",
      "points": 2,
      "place": 4,
-     "games": 3,
+     "games": 4,
      "win": false
     }
    ],
@@ -1248,6 +1258,14 @@
      "points": 1,
      "place_sum": 3,
      "best": "540"
+    },
+    "strands": {
+     "played": 1,
+     "firsts": 1,
+     "wins": 0,
+     "points": 0,
+     "place_sum": 1,
+     "best": "5 hints"
     }
    }
   }
