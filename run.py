@@ -24,6 +24,7 @@ import requests
 
 from parsers import GAMES, parse_all
 from ranking import Entry, rank_game, rank_overall
+from profiles import build_profiles, profile_key
 
 # ---------------------------------------------------------------- settings
 TOKEN = os.environ["DISCORD_TOKEN"]
@@ -182,61 +183,36 @@ def recap_embed(scores: list[dict], day: dt.date) -> dict | None:
 
 
 def website_data(scores: list[dict], today: dt.date) -> dict:
+    results = {d: day_results(scores, d) for d in sorted({s["game_date"] for s in scores})}
     days = {}
     for i in range(WEBSITE_DAYS):
         d = (today - dt.timedelta(days=i)).isoformat()
-        per_game, overall = day_results(scores, d)
+        per_game, overall = results.get(d, ({}, []))
         if not per_game and i > 1:
             continue
         days[d] = {
-            "overall": [{"place": o.place, "name": o.name, "points": o.points,
+            "overall": [{"place": o.place, "name": o.name, "profile_key": profile_key(o.user_id), "points": o.points,
                          "games": o.games, "counted": o.counted} for o in overall],
-            "games": {g: [{"place": p.place, "name": p.entry.name, "score": p.entry.display,
+            "games": {g: [{"place": p.place, "name": p.entry.name, "profile_key": profile_key(p.entry.user_id), "score": p.entry.display,
                            "points": p.points} for p in placed]
                       for g, placed in per_game.items()},
         }
 
-    # Full-history profiles and running totals, keyed by the player's Discord id.
-    names = {s["user_id"]: s["user_name"] for s in sorted(scores, key=lambda s: s["created_at"])}
-    totals: dict[str, dict] = {}
-    profiles: dict[str, dict] = {}
-    best: dict[tuple, dict] = {}
-    for s in scores:  # personal best per player and game (lowest rank keys win)
-        k = (s["user_id"], s["game"])
-        if k not in best or (s["rank_key"], s["rank_key2"]) < (best[k]["rank_key"], best[k]["rank_key2"]):
-            best[k] = s
-    for d in sorted({s["game_date"] for s in scores}):
-        per_game, overall = day_results(scores, d)
+    # Running totals across every day on record.
+    totals: dict[str, dict] = defaultdict(lambda: {"points": 0, "days": 0, "wins": 0, "name": ""})
+    for d, (_, overall) in results.items():
         for o in overall:
-            uid = o.user_id
-            t = totals.setdefault(uid, {"profile_key": uid, "name": names[uid], "points": 0, "days": 0, "wins": 0})
-            win = o.place == 1 and o.points > 0
-            t["points"] += o.points
-            t["days"] += 1
-            t["wins"] += int(win)
-            p = profiles.setdefault(uid, {"name": names[uid], "history": [], "games": {}})
-            p["history"].append({"date": d, "points": o.points, "place": o.place, "games": o.games, "win": win})
-        for game, placed in per_game.items():
-            for pl in placed:
-                uid = pl.entry.user_id
-                g = profiles[uid]["games"].setdefault(
-                    game, {"played": 0, "firsts": 0, "wins": 0, "points": 0, "place_sum": 0, "best": None})
-                g["played"] += 1
-                g["firsts"] += int(pl.place == 1)
-                g["wins"] += int(pl.place == 1 and pl.points > 0)
-                g["points"] += pl.points
-                g["place_sum"] += pl.place
-                g["best"] = best[(uid, game)]["display"]
-    all_time = sorted(totals.values(), key=lambda t: (-t["points"], t["name"].lower()))
-
-    # Tag each row in the daily boards with its player's profile key.
-    for d, day in days.items():
-        per_game, overall = day_results(scores, d)
-        for row, o in zip(day["overall"], overall):
-            row["profile_key"] = o.user_id
-        for game, rows in day["games"].items():
-            for row, pl in zip(rows, per_game[game]):
-                row["profile_key"] = pl.entry.user_id
+            t = totals[o.user_id]
+            t["name"], t["points"], t["days"] = o.name, t["points"] + o.points, t["days"] + 1
+            if o.place == 1 and o.points > 0:
+                t["wins"] += 1
+    # Keep the most recently submitted display name, even for late game-day posts.
+    names = {s["user_id"]: s["user_name"] for s in sorted(scores, key=lambda s: s["created_at"])}
+    profiles = build_profiles(results, today.isoformat())
+    for uid, t in totals.items():
+        t["name"] = names[uid]
+        profiles[profile_key(uid)]["name"] = names[uid]
+    all_time = sorted(({**t, "profile_key": profile_key(uid)} for uid, t in totals.items()), key=lambda t: (-t["points"], t["name"].lower()))
 
     return {
         "timezone": str(TZ),
