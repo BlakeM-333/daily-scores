@@ -20,7 +20,7 @@
      "place": 1,
      "name": "God",
      "profile_key": "3d26f99cc9c377b12748e505",
-     "points": 7,
+     "points": 8,
      "games": 6,
      "counted": 4
     },
@@ -33,10 +33,10 @@
      "counted": 4
     },
     {
-     "place": 3,
+     "place": 2,
      "name": "DattBoxx",
      "profile_key": "74950f186eaeb0c5110b82d3",
-     "points": 4,
+     "points": 6,
      "games": 5,
      "counted": 4
     },
@@ -44,9 +44,9 @@
      "place": 4,
      "name": "BigTurkey18",
      "profile_key": "22adae45a088922f9730f7e0",
-     "points": 1,
-     "games": 1,
-     "counted": 1
+     "points": 2,
+     "games": 3,
+     "counted": 3
     },
     {
      "place": 5,
@@ -64,12 +64,19 @@
       "name": "DattBoxx",
       "profile_key": "74950f186eaeb0c5110b82d3",
       "score": "5/6*",
-      "points": 1
+      "points": 2
      },
      {
       "place": 2,
       "name": "badgerjahr",
       "profile_key": "a84bb342064bf9ef07fe5520",
+      "score": "6/6",
+      "points": 0
+     },
+     {
+      "place": 2,
+      "name": "BigTurkey18",
+      "profile_key": "22adae45a088922f9730f7e0",
       "score": "6/6",
       "points": 0
      }
@@ -167,17 +174,24 @@
       "name": "DattBoxx",
       "profile_key": "74950f186eaeb0c5110b82d3",
       "score": "8/10",
-      "points": 2
+      "points": 3
      },
      {
       "place": 2,
       "name": "God",
       "profile_key": "3d26f99cc9c377b12748e505",
       "score": "7/10",
-      "points": 1
+      "points": 2
      },
      {
       "place": 3,
+      "name": "BigTurkey18",
+      "profile_key": "22adae45a088922f9730f7e0",
+      "score": "6/10",
+      "points": 1
+     },
+     {
+      "place": 4,
       "name": "badgerjahr",
       "profile_key": "a84bb342064bf9ef07fe5520",
       "score": "5/10",
@@ -780,11 +794,18 @@
  },
  "all_time": [
   {
-   "points": 22,
+   "points": 23,
    "days": 3,
    "wins": 2,
    "name": "God",
    "profile_key": "3d26f99cc9c377b12748e505"
+  },
+  {
+   "points": 20,
+   "days": 4,
+   "wins": 0,
+   "name": "DattBoxx",
+   "profile_key": "74950f186eaeb0c5110b82d3"
   },
   {
    "points": 19,
@@ -794,13 +815,6 @@
    "profile_key": "a84bb342064bf9ef07fe5520"
   },
   {
-   "points": 18,
-   "days": 4,
-   "wins": 0,
-   "name": "DattBoxx",
-   "profile_key": "74950f186eaeb0c5110b82d3"
-  },
-  {
    "points": 14,
    "days": 3,
    "wins": 1,
@@ -808,7 +822,7 @@
    "profile_key": "d45242a7ccd6dc47ee58eba1"
   },
   {
-   "points": 1,
+   "points": 2,
    "days": 1,
    "wins": 0,
    "name": "BigTurkey18",
@@ -842,8 +856,8 @@
     },
     {
      "date": "2026-12-12",
-     "points": 4,
-     "place": 3,
+     "points": 6,
+     "place": 2,
      "games": 5,
      "win": false
     }
@@ -853,7 +867,7 @@
      "played": 4,
      "firsts": 3,
      "wins": 2,
-     "points": 2,
+     "points": 3,
      "place_sum": 5,
      "best": "3/6*"
     },
@@ -901,7 +915,7 @@
      "played": 3,
      "firsts": 1,
      "wins": 1,
-     "points": 3,
+     "points": 4,
      "place_sum": 7,
      "best": "8/10"
     },
@@ -986,7 +1000,7 @@
      "firsts": 1,
      "wins": 1,
      "points": 4,
-     "place_sum": 7,
+     "place_sum": 8,
      "best": "8/10"
     },
     "quizl": {
@@ -1042,7 +1056,7 @@
     },
     {
      "date": "2026-12-12",
-     "points": 7,
+     "points": 8,
      "place": 1,
      "games": 6,
      "win": true
@@ -1085,7 +1099,7 @@
      "played": 3,
      "firsts": 1,
      "wins": 1,
-     "points": 4,
+     "points": 5,
      "place_sum": 5,
      "best": "8/10"
     },
@@ -1204,13 +1218,29 @@
    "history": [
     {
      "date": "2026-12-12",
-     "points": 1,
+     "points": 2,
      "place": 4,
-     "games": 1,
+     "games": 3,
      "win": false
     }
    ],
    "games": {
+    "wordle": {
+     "played": 1,
+     "firsts": 0,
+     "wins": 0,
+     "points": 0,
+     "place_sum": 2,
+     "best": "6/6"
+    },
+    "daily_tens": {
+     "played": 1,
+     "firsts": 0,
+     "wins": 0,
+     "points": 1,
+     "place_sum": 3,
+     "best": "6/10"
+    },
     "tightrope": {
      "played": 1,
      "firsts": 0,
