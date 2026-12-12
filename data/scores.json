@@ -559,5 +559,93 @@
   "rank_key2": 0,
   "display": "210",
   "created_at": "2026-12-11T16:33:13.750000+00:00"
+ },
+ {
+  "message_id": "1581050363681972294",
+  "user_id": "403393615776317441",
+  "user_name": "bettergod",
+  "game": "minute_cryptic",
+  "game_date": "2026-12-11",
+  "rank_key": 4,
+  "rank_key2": -1,
+  "display": "4 hints (-1)",
+  "created_at": "2026-12-11T20:49:41.197000+00:00"
+ },
+ {
+  "message_id": "1581052167954112545",
+  "user_id": "403393615776317441",
+  "user_name": "bettergod",
+  "game": "draw_the_plot",
+  "game_date": "2026-12-11",
+  "rank_key": -3444,
+  "rank_key2": 0,
+  "display": "3,444",
+  "created_at": "2026-12-11T20:56:51.369000+00:00"
+ },
+ {
+  "message_id": "1581065814239612999",
+  "user_id": "354457661355589632",
+  "user_name": "God",
+  "game": "maptap",
+  "game_date": "2026-12-11",
+  "rank_key": -887,
+  "rank_key2": 0,
+  "display": "887",
+  "created_at": "2026-12-11T21:51:04.897000+00:00"
+ },
+ {
+  "message_id": "1581067974566084770",
+  "user_id": "354457661355589632",
+  "user_name": "God",
+  "game": "minute_cryptic",
+  "game_date": "2026-12-11",
+  "rank_key": 1,
+  "rank_key2": -4,
+  "display": "1 hint (-4)",
+  "created_at": "2026-12-11T21:59:39.959000+00:00"
+ },
+ {
+  "message_id": "1581069576601342025",
+  "user_id": "354457661355589632",
+  "user_name": "God",
+  "game": "daily_tens",
+  "game_date": "2026-12-11",
+  "rank_key": -8,
+  "rank_key2": 0,
+  "display": "8/10",
+  "created_at": "2026-12-11T22:06:01.914000+00:00"
+ },
+ {
+  "message_id": "1581070334830968984",
+  "user_id": "354457661355589632",
+  "user_name": "God",
+  "game": "draw_the_plot",
+  "game_date": "2026-12-11",
+  "rank_key": -3095,
+  "rank_key2": 0,
+  "display": "3,095",
+  "created_at": "2026-12-11T22:09:02.690000+00:00"
+ },
+ {
+  "message_id": "1581071782050267308",
+  "user_id": "354457661355589632",
+  "user_name": "God",
+  "game": "krillion",
+  "game_date": "2026-12-11",
+  "rank_key": -190,
+  "rank_key2": 0,
+  "display": "190",
+  "created_at": "2026-12-11T22:14:47.734000+00:00"
+ },
+ {
+  "message_id": "1581072267495084103",
+  "user_id": "354457661355589632",
+  "user_name": "God",
+  "game": "quizl",
+  "game_date": "2026-12-11",
+  "rank_key": -3,
+  "rank_key2": 0,
+  "display": "3/5",
+  "created_at": "2026-12-11T22:16:43.473000+00:00"
  }
 ]

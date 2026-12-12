@@ -18,24 +18,31 @@
    "overall": [
     {
      "place": 1,
+     "name": "bettergod",
+     "points": 8,
+     "games": 5,
+     "counted": 4
+    },
+    {
+     "place": 1,
+     "name": "God",
+     "points": 8,
+     "games": 6,
+     "counted": 4
+    },
+    {
+     "place": 3,
      "name": "DattBoxx",
-     "points": 5,
+     "points": 7,
      "games": 8,
      "counted": 4
     },
     {
-     "place": 2,
+     "place": 4,
      "name": "badgerjahr",
-     "points": 4,
+     "points": 5,
      "games": 9,
      "counted": 4
-    },
-    {
-     "place": 2,
-     "name": "bettergod",
-     "points": 4,
-     "games": 3,
-     "counted": 3
     }
    ],
    "games": {
@@ -56,18 +63,24 @@
     "maptap": [
      {
       "place": 1,
+      "name": "God",
+      "score": "887",
+      "points": 3
+     },
+     {
+      "place": 2,
       "name": "DattBoxx",
       "score": "758",
       "points": 2
      },
      {
-      "place": 2,
+      "place": 3,
       "name": "badgerjahr",
       "score": "739",
       "points": 1
      },
      {
-      "place": 3,
+      "place": 4,
       "name": "bettergod",
       "score": "630",
       "points": 0
@@ -78,24 +91,42 @@
       "place": 1,
       "name": "bettergod",
       "score": "305",
-      "points": 2
+      "points": 3
      },
      {
       "place": 2,
       "name": "badgerjahr",
       "score": "230",
-      "points": 1
+      "points": 2
      },
      {
       "place": 3,
       "name": "DattBoxx",
       "score": "210",
+      "points": 1
+     },
+     {
+      "place": 4,
+      "name": "God",
+      "score": "190",
       "points": 0
      }
     ],
     "minute_cryptic": [
      {
       "place": 1,
+      "name": "God",
+      "score": "1 hint (-4)",
+      "points": 2
+     },
+     {
+      "place": 2,
+      "name": "bettergod",
+      "score": "4 hints (-1)",
+      "points": 1
+     },
+     {
+      "place": 3,
       "name": "badgerjahr",
       "score": "5 hints",
       "points": 0
@@ -106,10 +137,22 @@
       "place": 1,
       "name": "DattBoxx",
       "score": "3,770",
-      "points": 1
+      "points": 3
      },
      {
       "place": 2,
+      "name": "bettergod",
+      "score": "3,444",
+      "points": 2
+     },
+     {
+      "place": 3,
+      "name": "God",
+      "score": "3,095",
+      "points": 1
+     },
+     {
+      "place": 4,
       "name": "badgerjahr",
       "score": "2,879",
       "points": 0
@@ -137,13 +180,19 @@
       "points": 2
      },
      {
-      "place": 2,
+      "place": 1,
+      "name": "God",
+      "score": "8/10",
+      "points": 2
+     },
+     {
+      "place": 3,
       "name": "badgerjahr",
       "score": "7/10",
       "points": 1
      },
      {
-      "place": 3,
+      "place": 4,
       "name": "DattBoxx",
       "score": "4/10",
       "points": 0
@@ -157,7 +206,13 @@
       "points": 1
      },
      {
-      "place": 2,
+      "place": 1,
+      "name": "God",
+      "score": "3/5",
+      "points": 1
+     },
+     {
+      "place": 3,
       "name": "badgerjahr",
       "score": "2/5",
       "points": 0
@@ -439,28 +494,28 @@
  },
  "all_time": [
   {
-   "points": 12,
+   "points": 15,
    "days": 2,
    "wins": 1,
-   "name": "badgerjahr"
+   "name": "God"
   },
   {
-   "points": 12,
-   "days": 3,
-   "wins": 1,
-   "name": "DattBoxx"
-  },
-  {
-   "points": 10,
+   "points": 14,
    "days": 2,
-   "wins": 0,
+   "wins": 1,
    "name": "bettergod"
   },
   {
-   "points": 7,
-   "days": 1,
+   "points": 14,
+   "days": 3,
    "wins": 0,
-   "name": "God"
+   "name": "DattBoxx"
+  },
+  {
+   "points": 13,
+   "days": 2,
+   "wins": 1,
+   "name": "badgerjahr"
   }
  ]
 }
