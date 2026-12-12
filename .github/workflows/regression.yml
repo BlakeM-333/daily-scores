@@ -1,0 +1,26 @@
+name: Regression tests
+on:
+  push:
+    branches: ['feature/**', 'main']
+    paths-ignore:
+      - 'data/**'
+      - 'docs/data.json'
+  pull_request:
+    branches: [main]
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  tests:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -m pip install -r requirements.txt
+      - run: python test_parsers.py
+      - run: python -m unittest discover -v
+      - run: node --check docs/app.js && node --check docs/profiles.js
+      - run: python preview_profiles.py
