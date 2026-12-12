@@ -658,5 +658,16 @@
   "rank_key2": 0,
   "display": "738",
   "created_at": "2026-12-12T08:00:56.557000+00:00"
+ },
+ {
+  "message_id": "1581339747731767340",
+  "user_id": "230903441671585792",
+  "user_name": "DattBoxx",
+  "game": "wordle",
+  "game_date": "2026-12-12",
+  "rank_key": 5,
+  "rank_key2": 0,
+  "display": "5/6*",
+  "created_at": "2026-12-12T15:59:35.731000+00:00"
  }
 ]

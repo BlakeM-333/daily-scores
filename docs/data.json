@@ -23,9 +23,26 @@
      "points": 0,
      "games": 1,
      "counted": 1
+    },
+    {
+     "place": 1,
+     "name": "DattBoxx",
+     "profile_key": "74950f186eaeb0c5110b82d3",
+     "points": 0,
+     "games": 1,
+     "counted": 1
     }
    ],
    "games": {
+    "wordle": [
+     {
+      "place": 1,
+      "name": "DattBoxx",
+      "profile_key": "74950f186eaeb0c5110b82d3",
+      "score": "5/6*",
+      "points": 0
+     }
+    ],
     "maptap": [
      {
       "place": 1,
@@ -600,7 +617,7 @@
   },
   {
    "points": 14,
-   "days": 3,
+   "days": 4,
    "wins": 0,
    "name": "DattBoxx",
    "profile_key": "74950f186eaeb0c5110b82d3"
@@ -637,15 +654,22 @@
      "place": 3,
      "games": 8,
      "win": false
+    },
+    {
+     "date": "2026-12-12",
+     "points": 0,
+     "place": 1,
+     "games": 1,
+     "win": false
     }
    ],
    "games": {
     "wordle": {
-     "played": 3,
-     "firsts": 2,
+     "played": 4,
+     "firsts": 3,
      "wins": 1,
      "points": 1,
-     "place_sum": 4,
+     "place_sum": 5,
      "best": "3/6*"
     },
     "maptap": {
