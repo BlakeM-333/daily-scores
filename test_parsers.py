@@ -52,9 +52,14 @@ Dec. 10, 2026
 
 My Score: 1960
  https://www.britannica.com/quiz/tightrope""",
+    "strands": """Strands #1014
+\u201cWhy not both?\u201d
+\U0001F535\U0001F4A1\U0001F535\U0001F4A1
+\U0001F535\U0001F4A1\U0001F535\U0001F4A1
+\U0001F535\U0001F4A1\U0001F535\U0001F7E1""",
 }
 
-DATES = {"tightrope": dt.date(2026, 12, 10), "krillion": dt.date(2026, 12, 10), "draw_the_plot": dt.date(2026, 12, 10)}
+DATES = {"strands": dt.date(2026, 12, 12), "tightrope": dt.date(2026, 12, 10), "krillion": dt.date(2026, 12, 10), "draw_the_plot": dt.date(2026, 12, 10)}
 
 
 def test_samples():
@@ -82,6 +87,13 @@ def test_variants():
 def test_grey_ties():
     a = parse_all("Grey is Odd - 6x6 LIV1 #4896\nTime: 01:05\nRestarts: 1 | Undos: 2", DAY, K1)[0]
     assert a.rank_key == 65 and a.rank_key2 == 3 and a.display == "1:05"
+
+
+def test_strands():
+    r = parse_all(SAMPLES["strands"], dt.date(2026, 12, 12), K1)[0]
+    assert (r.rank_key, r.rank_key2, r.display) == (5, 7, "5 hints")
+    clean = parse_all("Strands #1015\n\u201cX\u201d\n" + "\U0001F7E1" + "\U0001F535" * 6, dt.date(2026, 12, 13), K1)[0]
+    assert (clean.rank_key, clean.rank_key2, clean.display, clean.game_date) == (0, 1, "0 hints", dt.date(2026, 12, 13))
 
 
 def test_ranking():
@@ -115,6 +127,7 @@ if __name__ == "__main__":
     test_samples()
     test_variants()
     test_grey_ties()
+    test_strands()
     test_ranking()
     test_best_of()
     print("All tests passed")
