@@ -1,6 +1,13 @@
 "use strict";
 // Profiles use published aggregate data only. Older exports remain compatible.
 let activeProfile=null, profileTrigger=null, profileByKeyboard=false;
+const profileTabs=["overview","games","history","awards"];
+function selectProfileTab(tab,focus=false){
+  if(!profileTabs.includes(tab))return;
+  for(const id of profileTabs){const button=q("profile-tab-"+id),selected=id===tab;button.setAttribute("aria-selected",String(selected));button.tabIndex=selected?0:-1;q("profile-panel-"+id).hidden=!selected;}
+  q("profile-dialog").scrollTop=0;
+  if(focus)q("profile-tab-"+tab).focus({preventScroll:true});
+}
 function profileButton(el,row){
   el.tabIndex=0;el.setAttribute("role","button");el.setAttribute("aria-label","View profile for "+row.name);
   el.classList.add("profile-trigger");
@@ -23,11 +30,11 @@ function resolveProfile(row){
   }return {p:{name:row.name,history,games},full:false,career:data.all_time.find(r=>r.name===row.name)};
 }
 function openProfile(row,trigger,byKeyboard=false){
-  activeProfile=row;profileTrigger=trigger;profileByKeyboard=byKeyboard;const dialog=q("profile-dialog");q("profile-range").value="30";q("profile-metric").value="daily";renderProfile();if(!dialog.open){dialog.showModal();dialog.scrollTop=0;}
+  activeProfile=row;profileTrigger=trigger;profileByKeyboard=byKeyboard;const dialog=q("profile-dialog");q("profile-range").value="30";q("profile-metric").value="daily";q("profile-games").replaceChildren();q("profile-chart").replaceChildren();achievementFilter="all";achievementSignature="";selectProfileTab("overview");renderProfile();if(!dialog.open){dialog.showModal();dialog.scrollTop=0;}
 }
 function renderProfile(){
   if(!activeProfile)return;const {p,full,career}=resolveProfile(activeProfile),history=p.history;
-  q("profile-name").textContent=p.name;q("profile-role").textContent=cfg(p.name).role;
+  q("profile-name").textContent=p.name;q("profile-active-name").textContent=p.name;q("profile-role").textContent=cfg(p.name).role;
   q("profile-art").replaceChildren(avatar(p.name,p.name+" character portrait","portrait"));
   q("profile-coverage").textContent=(full?"All recorded history":"Detailed statistics limited to available recent history")+(history.length?" · "+prettyDate(history[0].date)+" – "+prettyDate(history.at(-1).date):"")+" · Today's results are provisional.";
   const streak=profileStreak(history,state.data.today),points=career?.points??history.reduce((s,r)=>s+r.points,0),days=career?.days??history.length,wins=career?.wins??history.filter(r=>r.win).length;
@@ -36,6 +43,7 @@ function renderProfile(){
   const games=q("profile-games"),openGames=new Set([...games.querySelectorAll("details[open]")].map(el=>el.dataset.game));games.replaceChildren();
   for(const [key,label] of Object.entries(state.data.games)){const g=p.games[key];if(!g)continue;const item=node("details","profile-game");item.dataset.game=key;item.open=openGames.has(key);const title=node("summary","profile-game-title");const icon=node("img","profile-game-icon");icon.src="assets/environment/"+encodeURIComponent(key)+".png";icon.alt="";icon.onerror=()=>icon.remove();const heading=node("span","profile-game-label",label+" · "+g.played+" played");title.append(icon,heading);const body=node("div","profile-game-detail");for(const [k,v] of [["First places",g.firsts],["Competitive wins",g.wins],["Avg. place",(g.place_sum/g.played).toFixed(1)],["Avg. game points",(g.points/g.played).toFixed(1)],["Participation",history.length?Math.round(g.played/history.length*100)+"%":"—"],["Personal best",g.best??"Unavailable in recent export"]]){const line=node("div");line.append(node("span",null,k),node("strong",null,v));body.append(line)}item.append(title,body);games.append(item)}
   if(!games.children.length)games.append(node("p","empty","No recorded games yet."));
+  renderAchievements(p,full,career,activeProfile.profile_key||null);
   renderProfileChart(history);
 }
 function profileAxis(maxValue){
@@ -62,7 +70,7 @@ function renderProfileChart(history){
   const table=node("details","profile-game");table.open=wasExpanded;table.append(node("summary",null,"View chart data"));const body=node("div","profile-game-detail");series.slice().reverse().forEach(r=>{const line=node("div");line.append(node("span",null,profileDate(r.date)),node("strong",null,r.value));body.append(line)});table.append(body);root.append(table);
 }
 function initProfiles(){
-  const dialog=q("profile-dialog");q("profile-close").addEventListener("click",()=>dialog.close());dialog.addEventListener("click",e=>{if(e.target===dialog)dialog.close()});dialog.addEventListener("close",()=>{activeProfile=null;const t=profileTrigger,kb=profileByKeyboard;profileTrigger=null;profileByKeyboard=false;
+  const dialog=q("profile-dialog");for(const id of profileTabs){const tab=q("profile-tab-"+id);tab.addEventListener("click",()=>selectProfileTab(id));tab.addEventListener("keydown",e=>{const i=profileTabs.indexOf(id),next=e.key==="ArrowRight"?(i+1)%4:e.key==="ArrowLeft"?(i+3)%4:e.key==="Home"?0:e.key==="End"?3:null;if(next!==null){e.preventDefault();selectProfileTab(profileTabs[next],true);}});}q("profile-awards-summary").addEventListener("click",()=>selectProfileTab("awards",true));q("profile-close").addEventListener("click",()=>dialog.close());dialog.addEventListener("click",e=>{if(e.target===dialog)dialog.close()});dialog.addEventListener("close",()=>{activeProfile=null;const t=profileTrigger,kb=profileByKeyboard;profileTrigger=null;profileByKeyboard=false;
     // Return focus to the player only for keyboard users; after a tap or click, a restored focus ring lingers on the player (most visibly on iPhone).
     if(kb){if(t?.isConnected)t.focus();else document.querySelector(".profile-trigger")?.focus()}else{document.activeElement?.blur?.()}});for(const id of ["profile-range","profile-metric"])q(id).addEventListener("change",()=>{if(activeProfile)renderProfileChart(resolveProfile(activeProfile).p.history)});
 }
