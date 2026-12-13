@@ -34,6 +34,9 @@ jobs:
           CHANNEL_ID: ${{ secrets.CHANNEL_ID }}
           RECAP_CHANNEL_ID: ${{ secrets.RECAP_CHANNEL_ID }}
           LEADERBOARD_URL: ${{ vars.LEADERBOARD_URL }}
+          DAILY_ROLL_LAUNCH: ${{ vars.DAILY_ROLL_LAUNCH }}
+          DAILY_ROLL_URL: ${{ vars.DAILY_ROLL_URL }}
+          DAILY_ROLL_KEY: ${{ vars.DAILY_ROLL_KEY }}
 
       - name: Save scores and website data
         run: |
