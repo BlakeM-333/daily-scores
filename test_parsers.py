@@ -57,9 +57,19 @@ My Score: 1960
 \U0001F535\U0001F4A1\U0001F535\U0001F4A1
 \U0001F535\U0001F4A1\U0001F535\U0001F4A1
 \U0001F535\U0001F4A1\U0001F535\U0001F7E1""",
+    "connections": """Connections
+Puzzle #1281
+\U0001F7E8\U0001F7E8\U0001F7E8\U0001F7E8
+\U0001F7E9\U0001F7E9\U0001F7E9\U0001F7E9
+\U0001F7E6\U0001F7EA\U0001F7E6\U0001F7EA
+\U0001F7E6\U0001F7E6\U0001F7EA\U0001F7EA
+\U0001F7E6\U0001F7E6\U0001F7E6\U0001F7E6
+\U0001F7EA\U0001F7EA\U0001F7EA\U0001F7EA""",
+    "nyt_mini": """I solved the 12/13/2026 New York Times Mini Crossword in 2:33!
+https://www.nytimes.com/crosswords/game/mini""",
 }
 
-DATES = {"strands": dt.date(2026, 12, 12), "tightrope": dt.date(2026, 12, 10), "krillion": dt.date(2026, 12, 10), "draw_the_plot": dt.date(2026, 12, 10)}
+DATES = {"nyt_mini": dt.date(2026, 12, 13), "connections": dt.date(2026, 12, 13), "strands": dt.date(2026, 12, 12), "tightrope": dt.date(2026, 12, 10), "krillion": dt.date(2026, 12, 10), "draw_the_plot": dt.date(2026, 12, 10)}
 
 
 def test_samples():
@@ -96,6 +106,24 @@ def test_strands():
     assert (clean.rank_key, clean.rank_key2, clean.display, clean.game_date) == (0, 1, "0 hints", dt.date(2026, 12, 13))
 
 
+def test_connections():
+    r = parse_all(SAMPLES["connections"], dt.date(2026, 12, 13), K1)[0]
+    assert (r.rank_key, r.display, r.game_date) == (2, "2 mistakes", dt.date(2026, 12, 13))
+    Y, G, B, P = "\U0001F7E8", "\U0001F7E9", "\U0001F7E6", "\U0001F7EA"
+    perfect = parse_all(f"Connections\nPuzzle #1282\n{P*4}\n{B*4}\n{G*4}\n{Y*4}", dt.date(2026, 12, 14), K1)[0]
+    assert (perfect.rank_key, perfect.display) == (0, "Perfect")
+    fail = parse_all(f"Connections\nPuzzle #1282\n{Y*4}\n{G+B+P+Y}\n{G+B+P+Y}\n{G+B+P+Y}\n{G+B+P+Y}", dt.date(2026, 12, 14), K1)[0]
+    assert (fail.rank_key, fail.display) == (7, "Failed (1/4 groups)")
+    assert fail.rank_key > perfect.rank_key and fail.rank_key > r.rank_key
+
+
+def test_nyt_mini():
+    r = parse_all(SAMPLES["nyt_mini"], dt.date(2026, 12, 13), K1)[0]
+    assert (r.rank_key, r.display, r.game_date) == (153, "2:33", dt.date(2026, 12, 13))
+    slow = parse_all("I solved the 1/2/2027 New York Times Mini Crossword in 1:02:05!", dt.date(2027, 1, 2), K1)[0]
+    assert (slow.rank_key, slow.display) == (3725, "1:02:05")
+
+
 def test_ranking():
     w = rank_game([Entry(1, "Sam", 3, 0, "3/6*"), Entry(2, "Blake", 3, 1, "3/6"),
                    Entry(3, "Jo", 4, 1, "4/6"), Entry(4, "Alex", 4, 1, "4/6")])
@@ -128,6 +156,8 @@ if __name__ == "__main__":
     test_variants()
     test_grey_ties()
     test_strands()
+    test_connections()
+    test_nyt_mini()
     test_ranking()
     test_best_of()
     print("All tests passed")
