@@ -1,3 +1,10 @@
 {
- "last_recap": "2026-12-11"
+ "last_recap": "2026-12-12",
+ "roll_launch": "2026-12-13",
+ "roll_snapshots": {
+  "2026-12-13": {
+   "status": "provisional",
+   "rolls": {}
+  }
+ }
 }

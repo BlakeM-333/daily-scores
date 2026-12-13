@@ -1,1 +1,7 @@
-{"enabled":false,"launch":null,"url":null,"key":null,"live":false}
+{
+ "enabled": true,
+ "launch": "2026-12-13",
+ "url": "https://bzxojhgtumzpdyrxvbmv.supabase.co",
+ "key": "sb_publishable_LKOuFNQPZZkY2GNG2M2PaA_5D4M4CHs",
+ "live": true
+}
