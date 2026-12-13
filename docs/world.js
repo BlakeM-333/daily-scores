@@ -28,7 +28,7 @@
   const result=WorldData.champions(rows,{view:state.view,date,today:state.data.today,status:day?.roll_status||"legacy"});
   hero.dataset.worldChampion=result.kind;
   const leaders=new Set(result.leaders.map(r=>r.name));
-  for(const item of q("podium").querySelectorAll(".podium-player")){const name=item.querySelector(".champion-name")?.textContent;const recognized=leaders.has(name)&&(result.kind==="leading"||result.kind==="final");item.classList.toggle("world-leader",recognized);if(recognized){const crown=node("span","world-crown","♛");crown.setAttribute("aria-hidden","true");item.querySelector(".champion-figure")?.append(crown);}}
+  for(const item of q("podium").querySelectorAll(".podium-player")){const name=item.querySelector(".champion-name")?.textContent;const recognized=leaders.has(name)&&(result.kind==="leading"||result.kind==="final");item.classList.toggle("world-leader",recognized);const figure=item.querySelector(".champion-figure"),existing=figure?.querySelector(".world-crown");if(recognized&&!existing){const crown=node("span","world-crown","♛");crown.setAttribute("aria-hidden","true");figure?.append(crown);}else if(!recognized)existing?.remove();}
   const plural=result.leaders.length>1;
   status.textContent=result.kind==="leading"?(plural?"Shared provisional lead":"Provisional daily leader"):result.kind==="final"?(plural?"Shared finalized victory":"Finalized daily champion"):result.kind==="pending"?(plural?"Shared provisional result":"Provisional result"):"";
   status.hidden=!status.textContent;
