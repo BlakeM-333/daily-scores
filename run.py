@@ -240,16 +240,30 @@ def website_data(scores: list[dict], today: dt.date, roll_days=None, launch=None
 IMAGE_EXTENSIONS = (".png", ".jpg", ".jpeg", ".webp", ".gif")
 
 
+def message_parts(message: dict) -> tuple[str, list, list]:
+    """Text, attachments and embeds of a post, including any message forwarded inside it."""
+    texts = [message.get("content") or ""]
+    attachments = list(message.get("attachments") or [])
+    embeds = list(message.get("embeds") or [])
+    for snap in message.get("message_snapshots") or []:
+        inner = snap.get("message") or {}
+        texts.append(inner.get("content") or "")
+        attachments += inner.get("attachments") or []
+        embeds += inner.get("embeds") or []
+    return "\n".join(t for t in texts if t), attachments, embeds
+
+
 def image_results(message: dict, post_date: dt.date, by_key: dict) -> list:
     """Read a Wordle score from an image post, such as Discord's built-in Wordle card."""
     logged = by_key.get((message["id"], "wordle"))
     if logged:  # already read on an earlier run; don't download it again
         return [Result("wordle", dt.date.fromisoformat(logged["game_date"]), logged["rank_key"],
                        logged["rank_key2"], logged["display"])]
-    urls = [a["url"] for a in message.get("attachments", [])
+    _, attachments, embeds = message_parts(message)
+    urls = [a["url"] for a in attachments
             if (a.get("content_type") or "").startswith("image/")
-            or a.get("filename", "").lower().endswith(IMAGE_EXTENSIONS)]
-    urls += [e["image"]["url"] for e in message.get("embeds", []) if (e.get("image") or {}).get("url")]
+            or (a.get("filename") or "").lower().endswith(IMAGE_EXTENSIONS)]
+    urls += [e["image"]["url"] for e in embeds if (e.get("image") or {}).get("url")]
     for url in urls[:3]:
         try:
             r = requests.get(url, timeout=20)
@@ -291,8 +305,9 @@ def main() -> None:
             continue
         posted = dt.datetime.fromisoformat(m["timestamp"])
         post_date = posted.astimezone(TZ).date()
-        results = parse_all(m.get("content", ""), post_date, KRILLION_DAY1, HARD_MODE_TIEBREAK)
-        if not results and (m.get("attachments") or m.get("embeds")):
+        text, attachments, embeds = message_parts(m)
+        results = parse_all(text, post_date, KRILLION_DAY1, HARD_MODE_TIEBREAK)
+        if not results and (attachments or embeds):
             results = image_results(m, post_date, by_key)
         if not results:
             continue
