@@ -19,25 +19,25 @@
    "overall": [
     {
      "place": 1,
-     "name": "God",
-     "profile_key": "3d26f99cc9c377b12748e505",
+     "name": "badgerjahr",
+     "profile_key": "a84bb342064bf9ef07fe5520",
      "points": 8,
-     "games": 6,
+     "games": 9,
      "counted": 4
     },
     {
-     "place": 2,
-     "name": "badgerjahr",
-     "profile_key": "a84bb342064bf9ef07fe5520",
-     "points": 7,
-     "games": 9,
+     "place": 1,
+     "name": "God",
+     "profile_key": "3d26f99cc9c377b12748e505",
+     "points": 8,
+     "games": 7,
      "counted": 4
     },
     {
      "place": 3,
      "name": "BigTurkey18",
      "profile_key": "22adae45a088922f9730f7e0",
-     "points": 6,
+     "points": 7,
      "games": 6,
      "counted": 4
     },
@@ -45,7 +45,7 @@
      "place": 3,
      "name": "DattBoxx",
      "profile_key": "74950f186eaeb0c5110b82d3",
-     "points": 6,
+     "points": 7,
      "games": 6,
      "counted": 4
     },
@@ -157,20 +157,27 @@
       "name": "badgerjahr",
       "profile_key": "a84bb342064bf9ef07fe5520",
       "score": "3,782",
-      "points": 2
+      "points": 3
      },
      {
       "place": 2,
       "name": "BigTurkey18",
       "profile_key": "22adae45a088922f9730f7e0",
       "score": "2,850",
-      "points": 1
+      "points": 2
      },
      {
       "place": 3,
       "name": "DattBoxx",
       "profile_key": "74950f186eaeb0c5110b82d3",
       "score": "2,573",
+      "points": 1
+     },
+     {
+      "place": 4,
+      "name": "God",
+      "profile_key": "3d26f99cc9c377b12748e505",
+      "score": "2,459",
       "points": 0
      }
     ],
@@ -832,14 +839,14 @@
    "profile_key": "3d26f99cc9c377b12748e505"
   },
   {
-   "points": 20,
+   "points": 21,
    "days": 3,
-   "wins": 1,
+   "wins": 2,
    "name": "badgerjahr",
    "profile_key": "a84bb342064bf9ef07fe5520"
   },
   {
-   "points": 20,
+   "points": 21,
    "days": 4,
    "wins": 0,
    "name": "DattBoxx",
@@ -853,7 +860,7 @@
    "profile_key": "d45242a7ccd6dc47ee58eba1"
   },
   {
-   "points": 6,
+   "points": 7,
    "days": 1,
    "wins": 0,
    "name": "BigTurkey18",
@@ -887,7 +894,7 @@
     },
     {
      "date": "2026-12-12",
-     "points": 6,
+     "points": 7,
      "place": 3,
      "games": 6,
      "win": false
@@ -930,7 +937,7 @@
      "played": 3,
      "firsts": 2,
      "wins": 2,
-     "points": 6,
+     "points": 7,
      "place_sum": 5,
      "best": "3,770"
     },
@@ -987,10 +994,10 @@
     },
     {
      "date": "2026-12-12",
-     "points": 7,
-     "place": 2,
+     "points": 8,
+     "place": 1,
      "games": 9,
-     "win": false
+     "win": true
     }
    ],
    "games": {
@@ -1022,7 +1029,7 @@
      "played": 3,
      "firsts": 1,
      "wins": 1,
-     "points": 2,
+     "points": 3,
      "place_sum": 9,
      "best": "3,782"
     },
@@ -1089,7 +1096,7 @@
      "date": "2026-12-12",
      "points": 8,
      "place": 1,
-     "games": 6,
+     "games": 7,
      "win": true
     }
    ],
@@ -1119,11 +1126,11 @@
      "best": "1 hint (-4)"
     },
     "draw_the_plot": {
-     "played": 2,
+     "played": 3,
      "firsts": 0,
      "wins": 0,
      "points": 2,
-     "place_sum": 6,
+     "place_sum": 10,
      "best": "3,095"
     },
     "daily_tens": {
@@ -1249,7 +1256,7 @@
    "history": [
     {
      "date": "2026-12-12",
-     "points": 6,
+     "points": 7,
      "place": 3,
      "games": 6,
      "win": false
@@ -1276,7 +1283,7 @@
      "played": 1,
      "firsts": 0,
      "wins": 0,
-     "points": 1,
+     "points": 2,
      "place_sum": 2,
      "best": "2,850"
     },

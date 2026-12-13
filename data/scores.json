@@ -955,5 +955,16 @@
   "rank_key2": 0,
   "display": "300",
   "created_at": "2026-12-12T23:17:01.592000+00:00"
+ },
+ {
+  "message_id": "1581467244607836230",
+  "user_id": "354457661355589632",
+  "user_name": "God",
+  "game": "draw_the_plot",
+  "game_date": "2026-12-12",
+  "rank_key": -2459,
+  "rank_key2": 0,
+  "display": "2,459",
+  "created_at": "2026-12-13T00:26:13.355000+00:00"
  }
 ]
