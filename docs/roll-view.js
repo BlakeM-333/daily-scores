@@ -20,6 +20,11 @@ const RollView=(()=>{
    if(!data||view!=="today"||data.today!==day||!data.roll_launch||day<data.roll_launch)return false;
    return data.days[day]?.roll_status!=="final"&&(!live||live.day===day);
  }
- return {parse,project,current};
+ function indicator(value,status){
+   if(Number.isInteger(value)&&value>=1&&value<=420)return {text:String(value),kind:value===420?"gold":value===1?"red":"recorded",label:"Daily roll "+value};
+   if(status==="unavailable")return {text:"?",kind:"unknown",label:"Roll status unavailable"};
+   return {text:"—",kind:"missing",label:"No recorded roll"};
+ }
+ return {parse,project,current,indicator};
 })();
 if(typeof module!=="undefined"&&module.exports)module.exports=RollView;
