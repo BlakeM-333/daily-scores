@@ -25,4 +25,5 @@ jobs:
       - run: node --check docs/app.js && node --check docs/profiles.js && node --check docs/roll.js && node --check docs/roll-view.js && node test_roll_view.js && node --check docs/roll-config.js && node test_roll_config.js
       - run: node --check docs/quest-data.js && node --check docs/quest.js && node test_quest.js
       - run: node --check docs/achievements.js && node --check docs/achievements-data.js && node test_achievements.js
+      - run: node --check docs/world-data.js && node --check docs/world.js && node test_world.js
       - run: python preview_profiles.py
