@@ -13,9 +13,9 @@ const LeagueRegistry=(()=>{
  daily_tens:{icon:"daily_tens",url:"https://dailytens.com/"},
  quizl:{icon:"quizl",url:"https://quizl.io/"},
  tightrope:{icon:"tightrope",url:"https://www.britannica.com/quiz/tightrope"},
- strands:{url:"https://www.nytimes.com/games/strands"},
- connections:{url:"https://www.nytimes.com/games/connections"},
- nyt_mini:{url:"https://www.nytimes.com/crosswords/game/mini"}
+ strands:{icon:"strands",url:"https://www.nytimes.com/games/strands"},
+ connections:{icon:"connections",url:"https://www.nytimes.com/games/connections"},
+ nyt_mini:{icon:"nyt_mini",url:"https://www.nytimes.com/crosswords/game/mini"}
  });
  const characters=Object.freeze([
  {id:"dattboxx",name:"DattBoxx",aliases:[],art:"DattBoxx",role:"Box Rogue",color:"#b67b43",hair:false,beard:true,glasses:false,gear:"box"},
