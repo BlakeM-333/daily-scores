@@ -32,12 +32,15 @@ def refresh_rolls(days, today, launch, snapshots, url, key, fetch=fetch_roll_day
     if today_date >= start:
         active.add(today)
     output = {d: v for d, v in snapshots.items() if d >= launch and d <= today}
+    active.update(d for d,v in output.items() if v.get('status') != 'final')
     for day in sorted(active):
         old = output.get(day)
         if old and old.get("status") == "final":
             continue
         try:
             values = fetch(url, key, day)
+            if old and any(values.get(k) != v for k,v in old.get('rolls', {}).items()):
+                raise ValueError('Incomplete or conflicting roll snapshot')
             output[day] = {"status": "final" if day < today else "provisional", "rolls": values}
         except (requests.RequestException, ValueError, TypeError, KeyError):
             output[day] = {"status": "unavailable", "rolls": old.get("rolls", {}) if old else {}}
