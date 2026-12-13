@@ -25,3 +25,9 @@ body:has(#dice-dialog[open]){overflow:hidden}#dice-dialog{overscroll-behavior:co
 .standing-roll{display:flex;flex-direction:column;align-items:center;justify-content:center;min-width:0;color:#cad8e9;font-size:13px;font-weight:800;line-height:1.05;font-variant-numeric:tabular-nums}
 .standing-roll-icon{font-size:15px;line-height:1.1;color:#a8b9d0}.standing-roll.roll-gold,.standing-roll.roll-gold .standing-roll-icon{color:#ffd975}.standing-roll.roll-red,.standing-roll.roll-red .standing-roll-icon{color:#ff9393}
 @media(max-width:760px){#standings .standing-row.standing-has-roll{grid-template-columns:auto auto minmax(0,1fr) 31px auto;gap:5px}.standing-roll{font-size:12px}.standing-roll-icon{font-size:13px}}
+
+/* A missing roll uses an explicit visible bar, not a font-dependent dash glyph. */
+#standings .standing-roll-value{display:block;min-width:20px;min-height:15px;line-height:15px;text-align:center;white-space:nowrap;visibility:visible;opacity:1}
+#standings .roll-missing .standing-roll-value{position:relative;font-size:0}
+#standings .roll-missing .standing-roll-value::after{content:"";position:absolute;width:13px;height:2px;left:50%;top:50%;transform:translate(-50%,-50%);background:#cad8e9;border-radius:1px}
+#standings .roll-unknown .standing-roll-value{color:#eac77d}
