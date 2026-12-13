@@ -1,5 +1,6 @@
 "use strict";
 let questIdentity=null,questFilter="remaining",questSignature="",breakdownDate="",expandedBreakdowns=new Set();
+const questLinks={wordle:"https://www.nytimes.com/games/wordle/index.html",strands:"https://www.nytimes.com/games/strands",minute_cryptic:"https://www.minutecryptic.com/"};
 function setQuestIdentity(key,name,roll,day){questIdentity=key?{key,name,roll,day}:null;renderQuest();}
 function questIcon(game){const img=node("img","quest-icon");img.alt="";img.src="assets/environment/"+encodeURIComponent(game)+".png";img.onerror=()=>img.remove();return img;}
 function renderQuest(){
@@ -18,7 +19,7 @@ function renderQuest(){
  const progress=node("progress","quest-progress");progress.max=Math.max(1,entries.length);progress.value=done;progress.setAttribute("aria-label","Submitted games");
  const heading=node("div","quest-player");heading.append(avatar(user.name||"Adventurer",""),node("strong",null,(user.name||"Adventurer")+" · "+done+" / "+entries.length+" submitted"));
  const filters=node("div","quest-filters");for(const [key,label] of [["remaining","Remaining"],["all","All games"],["completed","Completed"]]){const b=node("button","quest-filter",label);b.type="button";b.setAttribute("aria-pressed",String(key===questFilter));b.onclick=()=>{questFilter=key;renderQuest();q("quest-body").querySelector('[aria-pressed="true"]')?.focus();};filters.append(b);}
- const grid=node("div","quest-grid");const visible=entries.filter(g=>questFilter==="all"||(questFilter==="completed"?!!g.score:!g.score));for(const g of visible){const tile=node("div","quest-game "+(g.score?"quest-done":""));tile.append(questIcon(g.game));const label=node("div");label.append(node("strong",null,g.label),node("small",null,g.score?"✓ Submitted · "+g.score.score:"○ Not submitted"));tile.append(label);grid.append(tile);}
+ const grid=node("div","quest-grid");const visible=entries.filter(g=>questFilter==="all"||(questFilter==="completed"?!!g.score:!g.score));for(const g of visible){const tile=node("div","quest-game "+(g.score?"quest-done":""));tile.append(questIcon(g.game));const label=node("div");label.append(node("strong",null,g.label),node("small",null,g.score?"✓ Submitted · "+g.score.score:"○ Not submitted"));tile.append(label);if(questLinks[g.game]){const a=node("a","quest-link","Play ↗");a.href=questLinks[g.game];a.target="_blank";a.rel="noopener noreferrer";a.setAttribute("aria-label","Play "+g.label);tile.append(a);}grid.append(tile);}
  if(!visible.length)grid.append(node("p","quest-note",questFilter==="remaining"?"All games submitted!": "No games submitted yet."));
  body.append(heading,progress,filters,grid,node("p","quest-roll",user.roll===null?"⚄ Daily Roll · Available":"⚄ Daily Roll · "+user.roll+" / 420"),node("p","quest-note","Updates after Discord scores are processed. Games played but not submitted will appear as remaining."));
 }
