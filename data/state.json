@@ -4,7 +4,11 @@
  "roll_snapshots": {
   "2026-12-13": {
    "status": "provisional",
-   "rolls": {}
+   "rolls": {
+    "22adae45a088922f9730f7e0": 159,
+    "74950f186eaeb0c5110b82d3": 119,
+    "d45242a7ccd6dc47ee58eba1": 199
+   }
   }
  }
 }
