@@ -309,13 +309,16 @@ def main() -> None:
     if state.get("roll_launch") and launch != state["roll_launch"]:
         raise RuntimeError("Cannot change activated roll launch date")
     if launch:
+        dt.date.fromisoformat(launch)
         state["roll_launch"] = launch
     roll_days = {}
     paused = os.getenv("DAILY_ROLL_PAUSED", "").lower() == "true"
     if launch and paused:
-        roll_days = state.get("roll_snapshots", {})
+        roll_days = {d: {**v, "status": "unavailable"} if v.get("status") != "final" else v for d,v in state.get("roll_snapshots", {}).items()}
     elif launch:
         url = os.getenv("DAILY_ROLL_URL") or ""
+        if not (os.getenv("DAILY_ROLL_KEY") or "").startswith("sb_publishable_"):
+            raise RuntimeError("Production requires a publishable key")
         if url != "https://bzxojhgtumzpdyrxvbmv.supabase.co":
             raise RuntimeError("Production roll backend must be the approved production project")
         roll_days = refresh_rolls({s["game_date"] for s in scores}, local_now.date().isoformat(),
@@ -350,6 +353,7 @@ def main() -> None:
     save(SCORES_FILE, scores)
     save(STATE_FILE, state)
     save(SITE_FILE, website_data(scores, local_now.date(), roll_days, launch))
+    save(ROOT / "docs" / "roll-config.json", {"enabled": bool(launch and not paused), "launch": launch, "url": os.getenv("DAILY_ROLL_URL") if launch and not paused else None, "key": os.getenv("DAILY_ROLL_KEY") if launch and not paused else None, "live": not paused})
     print(f"Checked {len(messages)} posts: {added} new scores, {removed} removed.")
 
 
