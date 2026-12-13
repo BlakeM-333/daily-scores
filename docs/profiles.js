@@ -36,6 +36,7 @@ function renderProfile(){
   const games=q("profile-games"),openGames=new Set([...games.querySelectorAll("details[open]")].map(el=>el.dataset.game));games.replaceChildren();
   for(const [key,label] of Object.entries(state.data.games)){const g=p.games[key];if(!g)continue;const item=node("details","profile-game");item.dataset.game=key;item.open=openGames.has(key);const title=node("summary","profile-game-title");const icon=node("img","profile-game-icon");icon.src="assets/environment/"+encodeURIComponent(key)+".png";icon.alt="";icon.onerror=()=>icon.remove();const heading=node("span","profile-game-label",label+" · "+g.played+" played");title.append(icon,heading);const body=node("div","profile-game-detail");for(const [k,v] of [["First places",g.firsts],["Competitive wins",g.wins],["Avg. place",(g.place_sum/g.played).toFixed(1)],["Avg. game points",(g.points/g.played).toFixed(1)],["Participation",history.length?Math.round(g.played/history.length*100)+"%":"—"],["Personal best",g.best??"Unavailable in recent export"]]){const line=node("div");line.append(node("span",null,k),node("strong",null,v));body.append(line)}item.append(title,body);games.append(item)}
   if(!games.children.length)games.append(node("p","empty","No recorded games yet."));
+  renderAchievements(p,full,career,activeProfile.profile_key||null);
   renderProfileChart(history);
 }
 function profileAxis(maxValue){
