@@ -20,10 +20,13 @@ GAMES = {
     "quizl": "Quizl",
     "tightrope": "Tightrope",
     "strands": "Strands",
+    "connections": "Connections",
+    "nyt_mini": "NYT Mini",
 }
 
 WORDLE_DAY0 = dt.date(2021, 6, 19)  # Wordle #0
 STRANDS_DAY1 = dt.date(2024, 3, 4)  # Strands #1
+CONNECTIONS_DAY1 = dt.date(2023, 6, 12)  # Connections #1
 
 _MONTH_NAMES = [
     "january", "february", "march", "april", "may", "june",
@@ -233,6 +236,48 @@ def parse_strands(text: str, post_date: dt.date) -> Result | None:
     return Result("strands", STRANDS_DAY1 + dt.timedelta(days=number - 1), hints, spangram_at, display)
 
 
+_CONNECTIONS_ROW = re.compile("^[\U0001F7E8\U0001F7E9\U0001F7E6\U0001F7EA]{4}$")
+
+
+def parse_connections(text: str, post_date: dt.date) -> Result | None:
+    """NYT Connections. Solving all four groups beats any fail; then fewest mistakes wins."""
+    head = re.search(r"Connections\s*(?:\n\s*)?Puzzle\s*#\s*([\d,]+)", text, re.I)
+    if not head:
+        return None
+    rows = [ln.replace(" ", "") for ln in text[head.end():].splitlines()]
+    rows = [ln for ln in rows if _CONNECTIONS_ROW.match(ln)]
+    if not rows:
+        return None
+    solved = sum(1 for r in rows if len(set(r)) == 1)
+    mistakes = len(rows) - solved
+    if solved == 4:
+        rank = mistakes
+        display = "Perfect" if mistakes == 0 else f"{mistakes} mistake{'' if mistakes == 1 else 's'}"
+    else:
+        rank = 4 + (4 - solved)  # always below any solve
+        display = f"Failed ({solved}/4 groups)"
+    number = _int(head.group(1))
+    return Result("connections", CONNECTIONS_DAY1 + dt.timedelta(days=number - 1), rank, 0, display)
+
+
+def parse_nyt_mini(text: str, post_date: dt.date) -> Result | None:
+    """NYT Mini Crossword. Fastest time wins."""
+    m = re.search(
+        r"solved the (\d{1,2})/(\d{1,2})/(\d{4}) New York Times Mini Crossword in (?:(\d+):)?(\d{1,2}):(\d{2})",
+        text, re.I,
+    )
+    if not m:
+        return None
+    try:
+        game_date = dt.date(int(m.group(3)), int(m.group(1)), int(m.group(2)))
+    except ValueError:
+        return None
+    hours = int(m.group(4) or 0)
+    seconds = hours * 3600 + int(m.group(5)) * 60 + int(m.group(6))
+    shown = f"{hours}:{int(m.group(5)):02d}:{m.group(6)}" if hours else f"{int(m.group(5))}:{m.group(6)}"
+    return Result("nyt_mini", game_date, seconds, 0, shown)
+
+
 def parse_all(
     text: str,
     post_date: dt.date,
@@ -251,5 +296,7 @@ def parse_all(
         parse_quizl(text, post_date),
         parse_tightrope(text, post_date),
         parse_strands(text, post_date),
+        parse_connections(text, post_date),
+        parse_nyt_mini(text, post_date),
     ]
     return [r for r in found if r]
