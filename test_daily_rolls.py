@@ -56,3 +56,13 @@ class RollTests(unittest.TestCase):
             with self.assertRaises(ValueError): fetch_roll_day("url","key",DAY)
     def test_launch_disabled(self):
         self.assertEqual(refresh_rolls({DAY},NEXT,None,{},"",""),{})
+
+    def test_persistent_outage_and_partial_response(self):
+        import json
+        initial={DAY:{"status":"provisional","rolls":{A:106}}}
+        # Simulate serialized cache restoration on successive deployments.
+        for next_day in [NEXT,"2026-12-14"]:
+            initial=refresh_rolls(set(),next_day,DAY,json.loads(json.dumps(initial)),"url","key",lambda *args:{})
+            self.assertEqual(initial[DAY],{"status":"unavailable","rolls":{A:106}})
+        result=refresh_rolls(set(),"2026-12-15",DAY,json.loads(json.dumps(initial)),"url","key",lambda u,k,d:{A:106,B:200} if d==DAY else {})
+        self.assertEqual(result[DAY],{"status":"final","rolls":{A:106,B:200}})
