@@ -50,9 +50,10 @@ class OverallRow:
     points: int
     games: int      # games played
     counted: int    # games that counted (at most best_n)
+    roll: int | None = None
 
 
-def rank_overall(per_game: dict[str, list[Placed]], best_n: int = 4) -> list[OverallRow]:
+def rank_overall(per_game: dict[str, list[Placed]], best_n: int = 4, rolls: dict[str, int] | None = None) -> list[OverallRow]:
     scores: dict[int, list[int]] = defaultdict(list)
     names: dict[int, str] = {}
     for placed in per_game.values():
@@ -60,12 +61,15 @@ def rank_overall(per_game: dict[str, list[Placed]], best_n: int = 4) -> list[Ove
             scores[p.entry.user_id].append(p.points)
             names[p.entry.user_id] = p.entry.name
     totals = {u: sum(sorted(pts, reverse=True)[:best_n]) for u, pts in scores.items()}
-    ordered = sorted(totals, key=lambda u: (-totals[u], names[u].lower()))
+    from profiles import profile_key
+    rolls = rolls or {}
+    keys = {u: (totals[u], rolls.get(profile_key(u), 0)) for u in totals}
+    ordered = sorted(totals, key=lambda u: (-keys[u][0], -keys[u][1], names[u].lower()))
     out: list[OverallRow] = []
     prev, place = None, 0
     for i, u in enumerate(ordered, 1):
-        if totals[u] != prev:
-            place, prev = i, totals[u]
+        if keys[u] != prev:
+            place, prev = i, keys[u]
         n = len(scores[u])
-        out.append(OverallRow(place, u, names[u], totals[u], n, min(n, best_n)))
+        out.append(OverallRow(place, u, names[u], totals[u], n, min(n, best_n), rolls.get(profile_key(u))))
     return out
