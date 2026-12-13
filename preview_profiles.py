@@ -7,7 +7,7 @@ import datetime as dt
 if __name__ == "__main__":
     scores = load(SCORES_FILE, [])
     current = load(SITE_FILE, {})
-    today = dt.date.fromisoformat(current["today"]) if current.get("today") else dt.datetime.now(TZ).date()
+    today = dt.datetime.now(TZ).date() if os.getenv("PREVIEW_ROLL_LAUNCH") else (dt.date.fromisoformat(current["today"]) if current.get("today") else dt.datetime.now(TZ).date())
     launch = os.getenv("PREVIEW_ROLL_LAUNCH") or None
     rolls = {}
     if launch:
