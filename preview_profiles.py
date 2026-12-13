@@ -1,5 +1,6 @@
 """Generate local website data without contacting Discord. Run from repository root."""
 import os
+from pathlib import Path
 os.environ.setdefault("DISCORD_TOKEN", "local-preview")
 os.environ.setdefault("CHANNEL_ID", "local-preview")
 from run import load, save, SCORES_FILE, SITE_FILE, website_data, TZ
@@ -15,6 +16,8 @@ if __name__ == "__main__":
         url = "https://jijnvzaxbxotjldxmzvh.supabase.co"
         # Never read production roll snapshots into development.
         rolls = refresh_rolls({s["game_date"] for s in scores}, today.isoformat(), launch,
-                              {}, url, os.environ["PREVIEW_ROLL_KEY"])
+                              load(Path(os.environ["PREVIEW_ROLL_CACHE"]), {}) if os.getenv("PREVIEW_ROLL_CACHE") else {}, url, os.environ["PREVIEW_ROLL_KEY"])
+        if os.getenv("PREVIEW_ROLL_CACHE"):
+            save(Path(os.environ["PREVIEW_ROLL_CACHE"]), rolls)
     save(SITE_FILE, website_data(scores, today, rolls, launch))
     print("Local preview data generated. Do not commit docs/data.json.")
