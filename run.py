@@ -43,6 +43,7 @@ ROOT = Path(__file__).resolve().parent
 SCORES_FILE = ROOT / "data" / "scores.json"
 STATE_FILE = ROOT / "data" / "state.json"
 SITE_FILE = ROOT / "docs" / "data.json"
+ROLL_CONFIG_FILE = ROOT / "docs" / "roll-config.json"
 
 API = "https://discord.com/api/v10"
 MEDALS = {1: "\U0001F947", 2: "\U0001F948", 3: "\U0001F949"}
@@ -353,7 +354,7 @@ def main() -> None:
     save(SCORES_FILE, scores)
     save(STATE_FILE, state)
     save(SITE_FILE, website_data(scores, local_now.date(), roll_days, launch))
-    save(ROOT / "docs" / "roll-config.json", {"enabled": bool(launch and not paused), "launch": launch, "url": os.getenv("DAILY_ROLL_URL") if launch and not paused else None, "key": os.getenv("DAILY_ROLL_KEY") if launch and not paused else None, "live": not paused})
+    save(ROLL_CONFIG_FILE, {"enabled": bool(launch and not paused), "launch": launch, "url": os.getenv("DAILY_ROLL_URL") if launch and not paused else None, "key": os.getenv("DAILY_ROLL_KEY") if launch and not paused else None, "live": not paused})
     print(f"Checked {len(messages)} posts: {added} new scores, {removed} removed.")
 
 
