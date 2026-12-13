@@ -11,7 +11,9 @@
   "daily_tens": "DailyTens",
   "quizl": "Quizl",
   "tightrope": "Tightrope",
-  "strands": "Strands"
+  "strands": "Strands",
+  "connections": "Connections",
+  "nyt_mini": "NYT Mini"
  },
  "today": "2026-12-13",
  "days": {
@@ -49,7 +51,7 @@
      "name": "BigTurkey18",
      "profile_key": "22adae45a088922f9730f7e0",
      "points": 5,
-     "games": 8,
+     "games": 10,
      "counted": 4,
      "roll": 159
     },
@@ -267,6 +269,24 @@
       "name": "BigTurkey18",
       "profile_key": "22adae45a088922f9730f7e0",
       "score": "6 hints",
+      "points": 0
+     }
+    ],
+    "connections": [
+     {
+      "place": 1,
+      "name": "BigTurkey18",
+      "profile_key": "22adae45a088922f9730f7e0",
+      "score": "2 mistakes",
+      "points": 0
+     }
+    ],
+    "nyt_mini": [
+     {
+      "place": 1,
+      "name": "BigTurkey18",
+      "profile_key": "22adae45a088922f9730f7e0",
+      "score": "2:33",
       "points": 0
      }
     ]
@@ -1676,7 +1696,7 @@
      "date": "2026-12-13",
      "points": 5,
      "place": 4,
-     "games": 8,
+     "games": 10,
      "roll": 159,
      "finalized": false,
      "win": false
@@ -1754,6 +1774,22 @@
      "points": 0,
      "place_sum": 3,
      "best": "5 hints"
+    },
+    "connections": {
+     "played": 1,
+     "firsts": 1,
+     "wins": 0,
+     "points": 0,
+     "place_sum": 1,
+     "best": "2 mistakes"
+    },
+    "nyt_mini": {
+     "played": 1,
+     "firsts": 1,
+     "wins": 0,
+     "points": 0,
+     "place_sum": 1,
+     "best": "2:33"
     }
    }
   }
