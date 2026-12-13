@@ -1,0 +1,55 @@
+name: Browser QA
+on:
+  push:
+    branches: ['feature/**', 'main']
+    paths-ignore:
+      - 'data/**'
+      - 'docs/data.json'
+      - 'docs/roll-config.json'
+  pull_request:
+    branches: [main]
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: browser-qa-${{ github.ref }}
+  cancel-in-progress: true
+jobs:
+  browser:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Install pinned QA tools
+        working-directory: qa
+        run: npm install --no-audit --no-fund --ignore-scripts
+      - name: Install Chromium
+        working-directory: qa
+        run: npx playwright install --with-deps chromium
+      - name: Run isolated desktop and mobile tests
+        working-directory: qa
+        run: npm test
+      - name: Summarize acceptance results
+        if: always()
+        run: |
+          node <<'JS'
+          const fs=require('fs');
+          if(!fs.existsSync('qa/results.json')){fs.appendFileSync(process.env.GITHUB_STEP_SUMMARY,'## Browser QA: no test results generated\n');process.exit(0);}
+          const r=JSON.parse(fs.readFileSync('qa/results.json'));
+          const lines=['## Browser QA results','', '| Status | Count |','|---|---:|',...Object.entries(r.stats).filter(([k])=>['expected','unexpected','flaky','skipped'].includes(k)).map(([k,v])=>'| '+k+' | '+v+' |'),'','Synthetic accounts and intercepted network only. Real Discord authentication and visual preferences require human review. No release authorization is implied.'];
+          fs.appendFileSync(process.env.GITHUB_STEP_SUMMARY,lines.join('\n')+'\n');
+          JS
+      - name: Retain reports and evidence
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: browser-qa-report
+          path: |
+            qa/report/
+            qa/results.json
+            qa/artifacts/
+          retention-days: 3
+          if-no-files-found: warn
