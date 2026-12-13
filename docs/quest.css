@@ -25,3 +25,5 @@
 .breakdown-label{display:flex;align-items:center;gap:7px;min-width:0}.breakdown-label>div{min-width:0}.breakdown-game>span,.breakdown-header>span:nth-child(2){text-align:center}.breakdown-game>strong,.breakdown-header>span:last-child{text-align:right}
 .breakdown-total{grid-template-columns:1fr auto;color:#f3d28a;border-top:1px solid #7188a355;margin-top:7px}
 @media(max-width:480px){.breakdown-toggle{width:30px;margin-right:3px}.breakdown-top .standing-row{padding-left:5px;padding-right:4px}.quest-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.quest-game{padding:6px;gap:5px}.quest-icon{width:23px;height:23px}.breakdown-panel{padding:4px 5px 8px}}
+
+.quest-link{color:#f1cd81;font-size:11px;margin-left:auto;white-space:nowrap}.quest-game>div{min-width:0}
