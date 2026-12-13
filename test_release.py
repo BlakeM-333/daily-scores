@@ -14,7 +14,7 @@ class ReleaseTests(unittest.TestCase):
         with tempfile.TemporaryDirectory() as tmp:
             root=Path(tmp)
             scores,state,site,config=[root/x for x in ("scores.json","state.json","data.json","roll-config.json")]
-            scores.write_text(json.dumps(sample(DAY)))
+            scores.write_text(json.dumps([{**row,"message_id":str(i)} for i,row in enumerate(sample(DAY))]))
             snapshot={DAY:{"status":"final","rolls":{A:10,B:90}}}
             state.write_text(json.dumps({"roll_launch":DAY,"roll_snapshots":snapshot,"last_recap":NEXT}))
             with patch.multiple(run,SCORES_FILE=scores,STATE_FILE=state,SITE_FILE=site,ROLL_CONFIG_FILE=config),patch.dict(os.environ,{"DAILY_ROLL_LAUNCH":"","DAILY_ROLL_PAUSED":"true"},clear=False),patch.object(run,"api",return_value={}) as api,patch.object(run,"fetch_messages",return_value=[]),patch.object(run,"refresh_rolls") as fetch:
@@ -31,7 +31,7 @@ class ReleaseTests(unittest.TestCase):
         with tempfile.TemporaryDirectory() as tmp:
             root=Path(tmp)
             scores,state,site,config=[root/x for x in ("scores.json","state.json","data.json","roll-config.json")]
-            scores.write_text(json.dumps(sample(DAY)))
+            scores.write_text(json.dumps([{**row,"message_id":str(i)} for i,row in enumerate(sample(DAY))]))
             state.write_text(json.dumps({"last_recap":"9999-01-01"}))
             snapshot={DAY:{"status":"final","rolls":{A:10,B:90}}}
             with patch.multiple(run,SCORES_FILE=scores,STATE_FILE=state,SITE_FILE=site,ROLL_CONFIG_FILE=config),patch.dict(os.environ,{"DAILY_ROLL_LAUNCH":DAY,"DAILY_ROLL_PAUSED":"false","DAILY_ROLL_URL":"https://bzxojhgtumzpdyrxvbmv.supabase.co","DAILY_ROLL_KEY":"sb_publishable_test"},clear=False),patch.object(run,"api",return_value={}),patch.object(run,"fetch_messages",return_value=[]),patch.object(run,"refresh_rolls",return_value=snapshot):
