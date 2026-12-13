@@ -270,8 +270,10 @@ test('central registries discover new games, preserve score totals and provide c
  await page.locator('#quest-log summary').click();
  await page.getByRole('button',{name:'All games',exact:true}).click();
  const quest=page.locator('.quest-game').filter({hasText:'Connections'});
- await expect(quest.locator('img')).toHaveAttribute('src','assets/environment/game-fallback.svg');
+ await expect(quest.locator('img')).toHaveAttribute('src','assets/environment/connections.png');
  await expect(quest.locator('a')).toHaveAttribute('href','https://www.nytimes.com/games/connections');
+ const audit=await page.evaluate(async()=>{const games=LeagueRegistry.audit(state.data.games);return Promise.all(games.filter(g=>g.registered).map(async g=>{const img=new Image();img.src=g.icon;await img.decode();return {key:g.key,loaded:img.naturalWidth>0,link:new URL(g.url).protocol==='https:'};}));});
+ expect(audit).toHaveLength(12);expect(audit.every(g=>g.loaded&&g.link)).toBe(true);
  await page.getByRole('button',{name:'Score breakdown for DattBoxx'}).click();
  await expect(page.locator('.breakdown-panel:visible .breakdown-total')).toContainText('10 pts');
  await expect(page.locator('.breakdown-panel:visible .breakdown-game').filter({hasText:'Future Game'}).locator('img')).toHaveAttribute('src','assets/environment/game-fallback.svg');
