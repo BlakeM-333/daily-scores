@@ -305,9 +305,16 @@ def main() -> None:
     scores.sort(key=lambda s: (s["game_date"], s["created_at"]))
 
     # Production activation requires explicit date and exact production project URL.
-    launch = os.getenv("DAILY_ROLL_LAUNCH") or None
-    roll_days = {}
+    launch = os.getenv("DAILY_ROLL_LAUNCH") or state.get("roll_launch") or None
+    if state.get("roll_launch") and launch != state["roll_launch"]:
+        raise RuntimeError("Cannot change activated roll launch date")
     if launch:
+        state["roll_launch"] = launch
+    roll_days = {}
+    paused = os.getenv("DAILY_ROLL_PAUSED", "").lower() == "true"
+    if launch and paused:
+        roll_days = state.get("roll_snapshots", {})
+    elif launch:
         url = os.getenv("DAILY_ROLL_URL") or ""
         if url != "https://bzxojhgtumzpdyrxvbmv.supabase.co":
             raise RuntimeError("Production roll backend must be the approved production project")
@@ -321,7 +328,7 @@ def main() -> None:
     last = state.get("last_recap")
     if last is None:
         state["last_recap"] = due.isoformat()  # first run: don't repost a recap that already went out
-    elif last < due.isoformat():
+    elif last < due.isoformat() and not paused:
         # Process pending days in order; an unavailable roll day blocks final recap.
         cursor = dt.date.fromisoformat(last) + dt.timedelta(days=1) if launch else due
         while cursor <= due:
@@ -342,7 +349,7 @@ def main() -> None:
 
     save(SCORES_FILE, scores)
     save(STATE_FILE, state)
-    save(SITE_FILE, website_data(scores, local_now.date()))
+    save(SITE_FILE, website_data(scores, local_now.date(), roll_days, launch))
     print(f"Checked {len(messages)} posts: {added} new scores, {removed} removed.")
 
 
