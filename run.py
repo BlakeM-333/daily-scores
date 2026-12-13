@@ -23,7 +23,7 @@ from zoneinfo import ZoneInfo
 import requests
 
 from parsers import GAMES, Result, parse_all
-from wordle_image import parse_wordle_image
+from wordle_image import parse_wordle_image, read_grid
 from ranking import Entry, rank_game, rank_overall
 from profiles import build_profiles, profile_key
 from daily_rolls import refresh_rolls
@@ -276,6 +276,32 @@ def image_results(message: dict, post_date: dt.date, by_key: dict) -> list:
     return []
 
 
+def describe_skipped(message: dict) -> None:
+    """Log the shape of a post that has pictures or embeds but gave no score, to help fix missed shares."""
+    _, attachments, embeds = message_parts(message)
+    author = message.get("author") or {}
+    info = {
+        "id": message.get("id"),
+        "type": message.get("type"),
+        "flags": message.get("flags"),
+        "bot_author": bool(author.get("bot")),
+        "app_post": bool(message.get("interaction_metadata") or message.get("application_id")),
+        "forwarded": len(message.get("message_snapshots") or []),
+        "components": len(message.get("components") or []),
+        "attachments": [{"name": a.get("filename"), "type": a.get("content_type"), "size": a.get("size"),
+                         "w": a.get("width"), "h": a.get("height")} for a in attachments],
+        "embeds": [{"type": e.get("type"), "image": bool((e.get("image") or {}).get("url")),
+                    "thumbnail": bool((e.get("thumbnail") or {}).get("url"))} for e in embeds],
+    }
+    for a in attachments[:3]:
+        try:
+            r = requests.get(a["url"], timeout=20)
+            info.setdefault("grids", []).append(read_grid(r.content) if r.ok else f"HTTP {r.status_code}")
+        except (requests.RequestException, KeyError) as e:
+            info.setdefault("grids", []).append(f"download failed: {type(e).__name__}")
+    print("Skipped post with media:", json.dumps(info))
+
+
 def main() -> None:
     now = dt.datetime.now(dt.timezone.utc)
     local_now = now.astimezone(TZ)
@@ -302,6 +328,8 @@ def main() -> None:
     for m in messages:
         author = m.get("author", {})
         if author.get("bot"):
+            if message_parts(m)[1]:  # an app's post with pictures, such as a shared game card
+                describe_skipped(m)
             continue
         posted = dt.datetime.fromisoformat(m["timestamp"])
         post_date = posted.astimezone(TZ).date()
@@ -310,6 +338,8 @@ def main() -> None:
         if not results and (attachments or embeds):
             results = image_results(m, post_date, by_key)
         if not results:
+            if attachments or embeds or m.get("components"):
+                describe_skipped(m)
             continue
         statuses = set()
         for r in results:
