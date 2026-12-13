@@ -36,6 +36,7 @@ jobs:
           LEADERBOARD_URL: ${{ vars.LEADERBOARD_URL }}
           DAILY_ROLL_LAUNCH: ${{ vars.DAILY_ROLL_LAUNCH }}
           DAILY_ROLL_URL: ${{ vars.DAILY_ROLL_URL }}
+          DAILY_ROLL_PAUSED: ${{ vars.DAILY_ROLL_PAUSED }}
           DAILY_ROLL_KEY: ${{ vars.DAILY_ROLL_KEY }}
 
       - name: Save scores and website data
