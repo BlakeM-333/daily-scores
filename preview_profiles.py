@@ -8,5 +8,13 @@ if __name__ == "__main__":
     scores = load(SCORES_FILE, [])
     current = load(SITE_FILE, {})
     today = dt.date.fromisoformat(current["today"]) if current.get("today") else dt.datetime.now(TZ).date()
-    save(SITE_FILE, website_data(scores, today))
+    launch = os.getenv("PREVIEW_ROLL_LAUNCH") or None
+    rolls = {}
+    if launch:
+        from daily_rolls import refresh_rolls
+        url = "https://jijnvzaxbxotjldxmzvh.supabase.co"
+        # Never read production roll snapshots into development.
+        rolls = refresh_rolls({s["game_date"] for s in scores}, today.isoformat(), launch,
+                              {}, url, os.environ["PREVIEW_ROLL_KEY"])
+    save(SITE_FILE, website_data(scores, today, rolls, launch))
     print("Local preview data generated. Do not commit docs/data.json.")
