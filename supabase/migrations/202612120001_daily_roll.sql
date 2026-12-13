@@ -32,9 +32,10 @@ declare
   v_number integer;
 begin
   if auth.uid() is null then raise exception 'Authentication required'; end if;
-  select i.provider_id into strict v_uid from auth.identities i
+  select i.provider_id into v_uid from auth.identities i
     join roll_private.players p on p.discord_id = i.provider_id and p.enabled
     where i.user_id = auth.uid() and i.provider = 'discord';
+  if v_uid is null then raise exception 'Player not eligible'; end if;
   -- Serialize concurrent requests for the same player, including retries.
   perform 1 from roll_private.players p where p.discord_id = v_uid and p.enabled for update;
   if not found then raise exception 'Player not eligible'; end if;
@@ -52,7 +53,7 @@ begin
     where r.discord_id=v_uid and r.game_date=v_date;
 end;
 $$;
-revoke all on function public.submit_daily_roll() from public, anon;
+revoke all on function public.submit_daily_roll() from public, anon, authenticated;
 grant execute on function public.submit_daily_roll() to authenticated;
 
 -- Read-only public standings feed; never expose Discord IDs or auth records.
@@ -64,6 +65,17 @@ as $$
   from roll_private.daily_rolls r join roll_private.players p using(discord_id)
   where r.game_date=p_date;
 $$;
-revoke all on function public.daily_roll_results(date) from public;
+revoke all on function public.daily_roll_results(date) from public, anon, authenticated;
 grant execute on function public.daily_roll_results(date) to anon, authenticated;
+create function public.daily_roll_status()
+returns table (profile_key text, game_date date, value integer)
+language sql stable security definer set search_path = ''
+as $$
+ select p.profile_key, (statement_timestamp() at time zone 'America/Chicago')::date, r.value
+ from auth.identities i join roll_private.players p on p.discord_id=i.provider_id and p.enabled
+ left join roll_private.daily_rolls r on r.discord_id=p.discord_id and r.game_date=(statement_timestamp() at time zone 'America/Chicago')::date
+ where i.user_id=auth.uid() and i.provider='discord';
+$$;
+revoke all on function public.daily_roll_status() from public, anon, authenticated;
+grant execute on function public.daily_roll_status() to authenticated;
 commit;
