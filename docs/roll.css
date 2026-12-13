@@ -11,6 +11,11 @@
 .roll-menu-pop{position:absolute;z-index:20;left:0;top:calc(100% + 4px);width:min(270px,80vw);padding:10px;background:#142640;border:1px solid #d6ad57;border-radius:6px;box-shadow:0 6px 20px #0008;display:grid;gap:6px}.roll-menu-pop p{font-size:12px;color:#c1cde1;line-height:1.4}.roll-menu-pop button{width:100%}
 body:has(#dice-dialog[open]){overflow:hidden}#dice-dialog{overscroll-behavior:contain}#dice-dialog .dice-disclosure{border-top:1px solid #8e754d;margin-top:10px;text-align:left}#dice-dialog .dice-disclosure summary{cursor:pointer;min-height:44px;padding:12px 2px;color:#e7c47f;font-size:13px;font-weight:800}#dice-tools summary{color:#b5c2d6!important}#dice-tools p{font-size:12px;color:#b9c8db;margin:3px 0}#roll-countdown{font-size:12px;margin:12px 0 6px}.roll-modal-board{margin:0!important}.roll-modal-board .panel-note,.roll-board-date{font-size:11px;color:#b9c8db;margin:5px 0}.roll-board-row{padding:6px 2px;gap:7px;font-size:13px}.roll-board-row img{width:32px;height:32px}.roll-board-row strong{min-width:0;overflow-wrap:anywhere}#dice-dialog .roll-actions button{font-size:13px}#dice-dialog .dice-shell{padding-top:20px}
 @media(max-width:760px){.roll-toolbar button,.roll-toolbar summary{min-height:44px;font-size:12px}#roll-identity img{width:29px;height:29px}#roll-identity strong{max-width:105px}.roll-toolbar{gap:4px}#roll-account{margin-top:3px}#roll-login{padding:4px 7px}#roll-submit,#roll-replay{padding:4px 8px}}
-/* Extend the illustrated arena only by the toolbar height. No character asset changes. */
-.page-shell:has(#roll-account:not([hidden])):before{height:calc(clamp(590px,57vw,900px) + 44px)}
-@media(max-width:760px){.page-shell:has(#roll-account:not([hidden])):before{height:calc(clamp(490px,145vw,680px) + 47px)}}
+
+/* Game first: action below the arena, account and live status in the footer. */
+.arena-actions{text-align:center;padding:4px 12px 2px;display:flex;flex-direction:column;align-items:center;gap:6px}
+#daily-roll-action{display:flex;justify-content:center}#daily-roll-action[hidden],#daily-roll-action button[hidden]{display:none!important}
+#daily-roll-action button{min-height:44px;font:800 14px Nunito,sans-serif;letter-spacing:.6px;padding:8px 20px;margin:0;border-radius:5px;box-shadow:0 3px 0 #76552e;cursor:pointer}
+.arena-date{font-size:12px;color:#c4d2e7;margin:2px 0 0;text-shadow:0 1px 3px #091729}
+.site-footer #roll-account{margin:8px auto 4px;width:fit-content;max-width:100%}.site-footer .roll-toolbar{justify-content:center}.site-footer .roll-menu-pop{top:auto;bottom:calc(100% + 6px);left:50%;transform:translateX(-50%);text-align:left}.footer-live{font-size:11px;color:#b9cbe1;margin:4px auto 8px}.footer-live .live-indicator{display:inline-flex;align-items:center;gap:5px}
+@media(max-width:760px){.arena-actions{padding-top:2px;gap:4px}#daily-roll-action button{font-size:13px}.arena-date{font-size:11px}}
