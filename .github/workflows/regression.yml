@@ -26,4 +26,7 @@ jobs:
       - run: node --check docs/quest-data.js && node --check docs/quest.js && node test_quest.js
       - run: node --check docs/achievements.js && node --check docs/achievements-data.js && node test_achievements.js
       - run: node --check docs/world-data.js && node --check docs/world.js && node test_world.js
+      - name: Verify approved Living World artwork
+        working-directory: docs/assets/environment/living-world
+        run: sha256sum --check SHA256SUMS
       - run: python preview_profiles.py
