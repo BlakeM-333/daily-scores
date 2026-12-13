@@ -18,3 +18,12 @@ assert.equal(current({...data,roll_launch:"2026-12-13"},"today",day),false);
 assert.equal(current({...data,days:{[day]:{roll_status:"final"}}},"today",day),false);
 assert.equal(current(data,"today",day,{day:"2026-12-11"}),false);
 console.log("Live roll projection tests passed");
+
+const {indicator}=require("./docs/roll-view.js");
+for(const v of [null,undefined,"",0])assert.deepEqual(indicator(v,"provisional"),{text:"—",kind:"missing",label:"No recorded roll"});
+assert.equal(indicator(null,"final").kind,"missing");
+assert.equal(indicator(null,"unavailable").text,"?");
+assert.equal(indicator(106,"unavailable").text,"106");
+assert.equal(indicator(420,"provisional").kind,"gold");
+assert.equal(indicator(1,"provisional").kind,"red");
+console.log("Roll indicator tests passed");
