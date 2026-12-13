@@ -22,7 +22,8 @@ from zoneinfo import ZoneInfo
 
 import requests
 
-from parsers import GAMES, parse_all
+from parsers import GAMES, Result, parse_all
+from wordle_image import parse_wordle_image
 from ranking import Entry, rank_game, rank_overall
 from profiles import build_profiles, profile_key
 from daily_rolls import refresh_rolls
@@ -236,6 +237,31 @@ def website_data(scores: list[dict], today: dt.date, roll_days=None, launch=None
 
 # ---------------------------------------------------------------- main
 
+IMAGE_EXTENSIONS = (".png", ".jpg", ".jpeg", ".webp", ".gif")
+
+
+def image_results(message: dict, post_date: dt.date, by_key: dict) -> list:
+    """Read a Wordle score from an image post, such as Discord's built-in Wordle card."""
+    logged = by_key.get((message["id"], "wordle"))
+    if logged:  # already read on an earlier run; don't download it again
+        return [Result("wordle", dt.date.fromisoformat(logged["game_date"]), logged["rank_key"],
+                       logged["rank_key2"], logged["display"])]
+    urls = [a["url"] for a in message.get("attachments", [])
+            if (a.get("content_type") or "").startswith("image/")
+            or a.get("filename", "").lower().endswith(IMAGE_EXTENSIONS)]
+    urls += [e["image"]["url"] for e in message.get("embeds", []) if (e.get("image") or {}).get("url")]
+    for url in urls[:3]:
+        try:
+            r = requests.get(url, timeout=20)
+        except requests.RequestException:
+            continue
+        if r.ok and len(r.content) <= 8_000_000:
+            result = parse_wordle_image(r.content, post_date, HARD_MODE_TIEBREAK)
+            if result:
+                return [result]
+    return []
+
+
 def main() -> None:
     now = dt.datetime.now(dt.timezone.utc)
     local_now = now.astimezone(TZ)
@@ -266,6 +292,8 @@ def main() -> None:
         posted = dt.datetime.fromisoformat(m["timestamp"])
         post_date = posted.astimezone(TZ).date()
         results = parse_all(m.get("content", ""), post_date, KRILLION_DAY1, HARD_MODE_TIEBREAK)
+        if not results and (m.get("attachments") or m.get("embeds")):
+            results = image_results(m, post_date, by_key)
         if not results:
             continue
         statuses = set()
