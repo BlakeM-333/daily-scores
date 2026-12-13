@@ -5,7 +5,7 @@ from hashlib import sha256
 def profile_key(user_id):
     return sha256(("daily-scores-profile:" + str(user_id)).encode()).hexdigest()[:24]
 
-def build_profiles(results_by_date, today):
+def build_profiles(results_by_date, today, finalized=lambda day: True):
     profiles = {}
     for day, (games, overall) in sorted(results_by_date.items()):
         for row in overall:
@@ -13,7 +13,7 @@ def build_profiles(results_by_date, today):
             p = profiles.setdefault(key, {"name": row.name, "history": [], "games": {}})
             p["name"] = row.name
             p["history"].append({"date": day, "points": row.points, "place": row.place,
-                                 "games": row.games, "win": row.place == 1 and row.points > 0})
+                                 "games": row.games, "roll": row.roll, "finalized": finalized(day), "win": row.place == 1 and row.points > 0 and finalized(day)})
         for game, placed in games.items():
             for row in placed:
                 p = profiles[profile_key(row.entry.user_id)]
