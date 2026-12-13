@@ -1,0 +1,21 @@
+"use strict";
+const assert=require("node:assert/strict"),fs=require("node:fs"),R=require("./docs/league-registry");
+assert.equal(R.characters.length,5);
+const aliases=R.characters.flatMap(c=>[c.name,...c.aliases].map(n=>n.toLowerCase()));
+assert.equal(new Set(aliases).size,aliases.length);
+assert.equal(R.character("LukeBearLord").id,"bigturkey18");
+assert.equal(R.characterArt("GOD","podium"),"assets/characters/God-podium.png");
+assert.equal(R.characterArt("unknown","podium"),null);
+assert.equal(R.characterArt("God","constructor"),null);
+assert.equal(R.character("unknown").role,"Adventurer");
+for(const c of R.characters)for(const file of Object.values(c.poses))assert.ok(fs.existsSync("docs/"+file),file);
+for(const k of Object.keys(R.games)){const g=R.game(k);if(g.icon)assert.ok(fs.existsSync("docs/"+g.icon),g.icon);if(g.url)assert.equal(new URL(g.url).protocol,"https:");}
+assert.ok(fs.existsSync("docs/assets/environment/game-fallback.svg"));
+const roster=JSON.parse(fs.readFileSync("docs/data.json","utf8")).games;
+assert.equal(R.audit(roster).length,Object.keys(roster).length);
+assert.deepEqual(R.gameKeys({wordle:"Wordle"},["wordle","future_game"]),["wordle","future_game"]);
+assert.deepEqual(R.game("constructor"),{key:"constructor",label:"constructor",icon:null,url:null,registered:false});
+assert.deepEqual(R.audit({future_game:"Future Game"})[0].missing,["metadata","artwork","play link"]);
+assert.equal(R.game("connections").icon,null);
+assert.equal(R.game("nyt_mini").url,"https://www.nytimes.com/crosswords/game/mini");
+console.log("Registry aliases, original assets, game discovery, link metadata and fallback tests passed");
