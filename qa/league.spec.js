@@ -107,3 +107,25 @@ test('backend outage leaves score breakdown available and clears unverified iden
  await expect(page.locator('.breakdown-panel:visible')).toContainText('10 pts');
  expect(await page.evaluate(()=>window.__qa.writes)).toBe(0);
 });
+
+test('achievement catalog, filters, historical progress and official luck',async({page})=>{
+ env=await mount(page,{saved:420});
+ await expect(page.locator('#quest-summary')).toContainText('6 completed');
+ await expect(page.locator('#roll-replay')).toContainText('420');
+ await page.locator('#standings .standing-row').filter({hasText:'DattBoxx'}).click();
+ const root=page.locator('#profile-achievements');
+ await expect(root.locator('.achievement-tile')).toHaveCount(16);
+ await expect(root.locator('[data-achievement="first-adventure"]')).toHaveClass(/earned/);
+ await expect(root.locator('[data-achievement="blaze-of-glory"]')).toHaveClass(/earned/);
+ await expect(root.locator('[data-achievement="natural-disaster"]')).toHaveClass(/locked/);
+ await expect(root.locator('[data-achievement="century-club"]')).toHaveClass(/locked/);
+ await root.getByRole('button',{name:'Unlocked',exact:true}).click();
+ await expect(root.locator('.achievement-tile.locked')).toHaveCount(0);
+ await root.getByRole('button',{name:'Locked',exact:true}).click();
+ await expect(root.locator('.achievement-tile.earned')).toHaveCount(0);
+ await root.getByRole('button',{name:'All',exact:true}).click();
+ await expect(root.locator('.achievement-tile')).toHaveCount(16);
+ await expect(root.locator('.achievement-summary')).toContainText('/ 16 unlocked');
+ expect(await page.evaluate(()=>window.__qa.writes)).toBe(0);
+ await page.screenshot({path:test.info().outputPath('achievements.png'),fullPage:true});
+});
