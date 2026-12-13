@@ -1,0 +1,16 @@
+"use strict";
+const assert=require("node:assert/strict");
+const {resolve}=require("./docs/roll-config.js");
+const origin="https://blakem-333.github.io",prod="/daily-scores/",dev="/daily-scores-preview/",day="2026-12-13";
+const cfg={enabled:true,url:"https://bzxojhgtumzpdyrxvbmv.supabase.co",key:"sb_publishable_test",launch:day};
+assert.equal(resolve(origin,prod,null,day),null);
+assert.equal(resolve(origin,prod,{...cfg,enabled:false},day),null);
+assert.equal(resolve(origin,prod,{...cfg,launch:"2026-12-14"},day),null);
+assert.equal(resolve(origin,prod,{...cfg,url:"https://jijnvzaxbxotjldxmzvh.supabase.co"},day),null);
+assert.equal(resolve(origin,prod,{...cfg,key:"sb_secret_test"},day),null);
+assert.equal(resolve("https://example.com",prod,cfg,day),null);
+assert.equal(resolve(origin,prod,cfg,day).preview,false);
+assert.equal(resolve(origin,prod,{...cfg,live:false},day).live,false);
+assert.equal(resolve(origin,dev,cfg,day).preview,true);
+assert.notEqual(resolve(origin,dev,cfg,day).storageKey,resolve(origin,prod,cfg,day).storageKey);
+console.log("Production activation and isolation tests passed");

@@ -25,6 +25,7 @@ import requests
 from parsers import GAMES, parse_all
 from ranking import Entry, rank_game, rank_overall
 from profiles import build_profiles, profile_key
+from daily_rolls import refresh_rolls
 
 # ---------------------------------------------------------------- settings
 TOKEN = os.environ["DISCORD_TOKEN"]
@@ -42,6 +43,7 @@ ROOT = Path(__file__).resolve().parent
 SCORES_FILE = ROOT / "data" / "scores.json"
 STATE_FILE = ROOT / "data" / "state.json"
 SITE_FILE = ROOT / "docs" / "data.json"
+ROLL_CONFIG_FILE = ROOT / "docs" / "roll-config.json"
 
 API = "https://discord.com/api/v10"
 MEDALS = {1: "\U0001F947", 2: "\U0001F948", 3: "\U0001F949"}
@@ -134,22 +136,23 @@ def save(path: Path, data) -> bool:
 
 # ---------------------------------------------------------------- scoring
 
-def day_results(scores: list[dict], day: str):
+def day_results(scores: list[dict], day: str, rolls=None):
     per_game: dict[str, list] = {}
     for game in GAMES:
         entries = [Entry(s["user_id"], s["user_name"], s["rank_key"], s["rank_key2"], s["display"])
                    for s in scores if s["game"] == game and s["game_date"] == day]
         if entries:
             per_game[game] = rank_game(entries)
-    return per_game, rank_overall(per_game, BEST_OF)
+    return per_game, rank_overall(per_game, BEST_OF, rolls)
 
 
 def pts(n: int) -> str:
     return f"{n} pt" if n == 1 else f"{n} pts"
 
 
-def recap_embed(scores: list[dict], day: dt.date) -> dict | None:
-    per_game, overall = day_results(scores, day.isoformat())
+def recap_embed(scores: list[dict], day: dt.date, roll_days=None) -> dict | None:
+    snapshot = (roll_days or {}).get(day.isoformat(), {})
+    per_game, overall = day_results(scores, day.isoformat(), snapshot.get('rolls'))
     if not per_game:
         return None
 
@@ -159,7 +162,7 @@ def recap_embed(scores: list[dict], day: dt.date) -> dict | None:
         return f"{o.games} game" if o.games == 1 else f"{o.games} games"
 
     standings = "\n".join(
-        f"{MEDALS.get(o.place, f'{o.place}.')} {o.name}: **{pts(o.points)}** ({note(o)})" for o in overall
+        f"{MEDALS.get(o.place, f'{o.place}.')} {o.name}: **{pts(o.points)}** ({note(o)})" + (f" · Roll {o.roll}" if o.roll is not None else "") for o in overall
     )
     winners = []
     for game, placed in per_game.items():
@@ -182,8 +185,11 @@ def recap_embed(scores: list[dict], day: dt.date) -> dict | None:
     return embed
 
 
-def website_data(scores: list[dict], today: dt.date) -> dict:
-    results = {d: day_results(scores, d) for d in sorted({s["game_date"] for s in scores})}
+def website_data(scores: list[dict], today: dt.date, roll_days=None, launch=None) -> dict:
+    roll_days = roll_days or {}
+    results = {d: day_results(scores, d, roll_days.get(d, {}).get('rolls')) for d in sorted({s["game_date"] for s in scores})}
+    def finalized(d):
+        return not launch or d < launch or roll_days.get(d, {}).get('status') == 'final'
     days = {}
     for i in range(WEBSITE_DAYS):
         d = (today - dt.timedelta(days=i)).isoformat()
@@ -192,7 +198,8 @@ def website_data(scores: list[dict], today: dt.date) -> dict:
             continue
         days[d] = {
             "overall": [{"place": o.place, "name": o.name, "profile_key": profile_key(o.user_id), "points": o.points,
-                         "games": o.games, "counted": o.counted} for o in overall],
+                         "games": o.games, "counted": o.counted, "roll": o.roll} for o in overall],
+            "roll_status": roll_days.get(d, {}).get("status", "unavailable" if launch and d >= launch else "legacy"),
             "games": {g: [{"place": p.place, "name": p.entry.name, "profile_key": profile_key(p.entry.user_id), "score": p.entry.display,
                            "points": p.points} for p in placed]
                       for g, placed in per_game.items()},
@@ -204,11 +211,11 @@ def website_data(scores: list[dict], today: dt.date) -> dict:
         for o in overall:
             t = totals[o.user_id]
             t["name"], t["points"], t["days"] = o.name, t["points"] + o.points, t["days"] + 1
-            if o.place == 1 and o.points > 0:
+            if o.place == 1 and o.points > 0 and finalized(d):
                 t["wins"] += 1
     # Keep the most recently submitted display name, even for late game-day posts.
     names = {s["user_id"]: s["user_name"] for s in sorted(scores, key=lambda s: s["created_at"])}
-    profiles = build_profiles(results, today.isoformat())
+    profiles = build_profiles(results, today.isoformat(), finalized)
     for uid, t in totals.items():
         t["name"] = names[uid]
         profiles[profile_key(uid)]["name"] = names[uid]
@@ -222,6 +229,8 @@ def website_data(scores: list[dict], today: dt.date) -> dict:
         "days": days,
         "all_time": all_time,
         "profiles": profiles,
+        "roll_launch": launch,
+        "roll_history": roll_days,
     }
 
 
@@ -296,22 +305,56 @@ def main() -> None:
 
     scores.sort(key=lambda s: (s["game_date"], s["created_at"]))
 
+    # Production activation requires explicit date and exact production project URL.
+    launch = os.getenv("DAILY_ROLL_LAUNCH") or state.get("roll_launch") or None
+    if state.get("roll_launch") and launch != state["roll_launch"]:
+        raise RuntimeError("Cannot change activated roll launch date")
+    if launch:
+        dt.date.fromisoformat(launch)
+        state["roll_launch"] = launch
+    roll_days = {}
+    paused = os.getenv("DAILY_ROLL_PAUSED", "").lower() == "true"
+    if launch and paused:
+        roll_days = {d: {**v, "status": "unavailable"} if v.get("status") != "final" else v for d,v in state.get("roll_snapshots", {}).items()}
+    elif launch:
+        url = os.getenv("DAILY_ROLL_URL") or ""
+        if not (os.getenv("DAILY_ROLL_KEY") or "").startswith("sb_publishable_"):
+            raise RuntimeError("Production requires a publishable key")
+        if url != "https://bzxojhgtumzpdyrxvbmv.supabase.co":
+            raise RuntimeError("Production roll backend must be the approved production project")
+        roll_days = refresh_rolls({s["game_date"] for s in scores}, local_now.date().isoformat(),
+                                  launch, state.get("roll_snapshots", {}), url, os.getenv("DAILY_ROLL_KEY"))
+        state["roll_snapshots"] = roll_days
+
     # Daily recap: once per day, for the day that just ended.
     yesterday = local_now.date() - dt.timedelta(days=1)
     due = yesterday if local_now.time() >= RECAP_AFTER else yesterday - dt.timedelta(days=1)
     last = state.get("last_recap")
     if last is None:
         state["last_recap"] = due.isoformat()  # first run: don't repost a recap that already went out
-    elif last < due.isoformat():
-        embed = recap_embed(scores, due)
-        if embed:
-            api("POST", f"/channels/{RECAP_CHANNEL_ID}/messages", json={"embeds": [embed]})
-            print(f"Posted recap for {due}")
-        state["last_recap"] = due.isoformat()
+    elif last < due.isoformat() and not paused:
+        # Process pending days in order; an unavailable roll day blocks final recap.
+        cursor = dt.date.fromisoformat(last) + dt.timedelta(days=1) if launch else due
+        while cursor <= due:
+            d = cursor.isoformat()
+            if launch and d >= launch and roll_days.get(d, {}).get("status") != "final":
+                # Explicitly fetch even a day with no scores before advancing.
+                roll_days = refresh_rolls({d}, local_now.date().isoformat(), launch, roll_days, url, os.getenv("DAILY_ROLL_KEY"))
+                state["roll_snapshots"] = roll_days
+                if roll_days.get(d, {}).get("status") != "final":
+                    print("Recap deferred: roll source unavailable", file=sys.stderr)
+                    break
+            embed = recap_embed(scores, cursor, roll_days)
+            if embed:
+                api("POST", f"/channels/{RECAP_CHANNEL_ID}/messages", json={"embeds": [embed]})
+                print(f"Posted recap for {cursor}")
+            state["last_recap"] = d
+            cursor += dt.timedelta(days=1)
 
     save(SCORES_FILE, scores)
     save(STATE_FILE, state)
-    save(SITE_FILE, website_data(scores, local_now.date()))
+    save(SITE_FILE, website_data(scores, local_now.date(), roll_days, launch))
+    save(ROLL_CONFIG_FILE, {"enabled": bool(launch and not paused), "launch": launch, "url": os.getenv("DAILY_ROLL_URL") if launch and not paused else None, "key": os.getenv("DAILY_ROLL_KEY") if launch and not paused else None, "live": not paused})
     print(f"Checked {len(messages)} posts: {added} new scores, {removed} removed.")
 
 

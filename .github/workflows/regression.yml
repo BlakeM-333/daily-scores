@@ -22,5 +22,5 @@ jobs:
       - run: python -m pip install -r requirements.txt
       - run: python test_parsers.py
       - run: python -m unittest discover -v
-      - run: node --check docs/app.js && node --check docs/profiles.js
+      - run: node --check docs/app.js && node --check docs/profiles.js && node --check docs/roll.js && node --check docs/roll-view.js && node test_roll_view.js && node --check docs/roll-config.js && node test_roll_config.js
       - run: python preview_profiles.py

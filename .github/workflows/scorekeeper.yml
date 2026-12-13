@@ -1,6 +1,9 @@
 name: Scorekeeper
 
 on:
+  push:
+    branches: [main]
+    paths: ['.github/workflows/scorekeeper.yml']
   schedule:
     # Every 10 minutes, offset from the top of the hour when GitHub is busiest.
     - cron: "3-59/10 * * * *"
@@ -15,6 +18,7 @@ concurrency:
 
 jobs:
   run:
+    if: github.ref == 'refs/heads/main'
     runs-on: ubuntu-latest
     timeout-minutes: 5
     steps:
@@ -34,6 +38,10 @@ jobs:
           CHANNEL_ID: ${{ secrets.CHANNEL_ID }}
           RECAP_CHANNEL_ID: ${{ secrets.RECAP_CHANNEL_ID }}
           LEADERBOARD_URL: ${{ vars.LEADERBOARD_URL }}
+          DAILY_ROLL_LAUNCH: ${{ vars.DAILY_ROLL_LAUNCH || '2026-12-13' }}
+          DAILY_ROLL_URL: ${{ vars.DAILY_ROLL_URL || 'https://bzxojhgtumzpdyrxvbmv.supabase.co' }}
+          DAILY_ROLL_PAUSED: ${{ vars.DAILY_ROLL_PAUSED }}
+          DAILY_ROLL_KEY: ${{ vars.DAILY_ROLL_KEY || 'sb_publishable_LKOuFNQPZZkY2GNG2M2PaA_5D4M4CHs' }}
 
       - name: Save scores and website data
         run: |
