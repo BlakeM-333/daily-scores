@@ -174,3 +174,85 @@ test('profile tabs isolate content, support keyboard, stay sticky and reset on r
  expect(await page.evaluate(()=>window.__qa.writes)).toBe(0);
  await page.screenshot({path:test.info().outputPath('profile-overview.png'),fullPage:true});
 });
+
+test('Living World time transitions, seasonal events and reduced motion',async({page})=>{
+ env=await mount(page);
+ await expect(page.locator('.page-shell')).toHaveAttribute('data-world-period','daytime');
+ await expect(page.locator('#world-event')).toHaveText('Winter Festival');
+ await expect(page.locator('#world-particles .world-particle')).toHaveCount(18);
+ await page.clock.setSystemTime(new Date('2026-12-14T02:00:00Z'));
+ await page.clock.runFor(15000);
+ await expect(page.locator('.page-shell')).toHaveAttribute('data-world-period','night');
+ await expect(page.locator('#world-period')).toHaveText('Night');
+ await page.clock.setSystemTime(new Date('2027-01-06T14:00:00Z'));
+ await page.clock.runFor(15000);
+ await expect(page.locator('.page-shell')).toHaveAttribute('data-world-period','morning');
+ await expect(page.locator('#world-event')).toBeHidden();
+ await expect(page.locator('#world-particles .world-particle')).toHaveCount(0);
+ await page.clock.setSystemTime(new Date('2027-10-15T23:00:00Z'));
+ await page.clock.runFor(15000);
+ await expect(page.locator('.page-shell')).toHaveAttribute('data-world-period','sunset');
+ await expect(page.locator('#world-event')).toHaveText("Hallow's Eve");
+ await page.emulateMedia({reducedMotion:'reduce'});
+ expect(await page.locator('.world-particle').first().evaluate(el=>getComputedStyle(el).animationName)).toBe('none');
+ expect(await page.evaluate(()=>window.__qa.writes)).toBe(0);
+});
+test('Living World provisional leaders, tied winners, archival recognition and no repeated burst',async({page})=>{
+ env=await mount(page);
+ await expect(page.locator('#world-champion-status')).toHaveText('Provisional daily leader');
+ await expect(page.locator('#podium .world-leader')).toHaveCount(1);
+ await expect(page.locator('#world-defender')).toContainText('DattBoxx');
+ await page.emulateMedia({reducedMotion:'no-preference'});
+ await page.evaluate(()=>{state.data.days[state.data.today].overall[1].points=10;state.data.days[state.data.today].overall[1].place=1;render();});
+ await expect(page.locator('#world-champion-status')).toHaveText('Shared provisional lead');
+ await expect(page.locator('#podium .world-leader')).toHaveCount(2);
+ await expect(page.locator('#world-burst .world-spark')).toHaveCount(32);
+ await page.clock.runFor(2200);
+ await expect(page.locator('#world-burst .world-spark')).toHaveCount(0);
+ await page.evaluate(()=>render());
+ await expect(page.locator('#world-burst .world-spark')).toHaveCount(0);
+ await page.locator('[data-view=yesterday]').click();
+ await expect(page.locator('#world-champion-status')).toHaveText('Finalized daily champion');
+ await expect(page.locator('#world-defender')).toBeHidden();
+ await expect(page.locator('#world-burst .world-spark')).toHaveCount(0);
+ await page.locator('[data-view=today]').click();
+ await expect(page.locator('#world-burst .world-spark')).toHaveCount(0);
+ await page.locator('[data-view=all]').click();
+ await expect(page.locator('#world-champion-status')).toBeHidden();
+ expect(await page.evaluate(()=>window.__qa.writes)).toBe(0);
+ await page.screenshot({path:test.info().outputPath('living-world.png'),fullPage:true});
+});
+
+test('Living World approved artwork renders in every scene and dev replay is cosmetic',async({page},info)=>{
+ env=await mount(page);
+ await expect(page.locator('#quest-summary')).toContainText('6 completed');
+ const shell=page.locator('.page-shell'),controls=page.locator('#world-preview');
+ await expect(controls).toBeVisible();
+ await controls.locator('summary').click();
+ const mobile=info.project.name==='mobile',suffix=mobile?'-mobile':'';
+ const standings=await page.locator('#standings').innerText();
+ const data=await page.evaluate(()=>JSON.stringify(state.data));
+ for(const scene of ['morning','daytime','sunset','night','winter']){
+  await controls.locator('select').selectOption(scene);
+  await expect(shell).toHaveAttribute('data-world-scene',scene);
+  const expected='assets/environment/living-world/'+scene+suffix+'.webp';
+  const background=await shell.evaluate(el=>getComputedStyle(el,'::before').backgroundImage);
+  expect(background).toContain(expected);
+  const dimensions=await page.evaluate(async src=>{const img=new Image();img.src=src;await img.decode();return [img.naturalWidth,img.naturalHeight]},expected);
+  expect(dimensions).toEqual(mobile?[640,800]:[1439,810]);
+  await expect(page.locator('#podium .world-crown')).toHaveCount(1);
+  await expect(page.locator('#podium .champion-art').first()).toBeVisible();
+  await page.screenshot({path:info.outputPath('world-'+scene+'.png'),fullPage:true,animations:'disabled'});
+ }
+ await controls.locator('select').selectOption('auto');
+ await expect(shell).toHaveAttribute('data-world-scene','winter');
+ await page.emulateMedia({reducedMotion:'no-preference'});
+ await controls.locator('#world-preview-replay').click();
+ await expect(page.locator('#world-burst .world-spark')).toHaveCount(32);
+ await page.screenshot({path:info.outputPath('champion-celebration.png'),fullPage:true});
+ await page.clock.runFor(2200);
+ await expect(page.locator('#world-burst .world-spark')).toHaveCount(0);
+ expect(await page.locator('#standings').innerText()).toBe(standings);
+ expect(await page.evaluate(()=>JSON.stringify(state.data))).toBe(data);
+ expect(await page.evaluate(()=>window.__qa.writes)).toBe(0);
+});

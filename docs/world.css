@@ -1,0 +1,62 @@
+/* Living World layers preserve the original landscape and character files. */
+.page-shell[data-world-period]{--world-tint:transparent;--world-shade:transparent}
+.page-shell[data-world-period=morning]{--world-tint:#ffd79b35;--world-shade:#e5b67a28}
+.page-shell[data-world-period=daytime]{--world-tint:#ffffff00;--world-shade:#9de1ff12}
+.page-shell[data-world-period=sunset]{--world-tint:#f6a34b72;--world-shade:#6d417c50}
+.page-shell[data-world-period=night]{--world-tint:#14265090;--world-shade:#101c49b8}
+.page-shell[data-world-period]::before{background-image:linear-gradient(180deg,var(--world-tint),var(--world-shade)),url("assets/environment/overworld.webp");transition:background-color .4s}
+.world-atmosphere{position:absolute;inset:0 0 auto;height:clamp(590px,57vw,900px);overflow:hidden;pointer-events:none;z-index:-1}
+.world-atmosphere::before{content:"";position:absolute;inset:0;background:radial-gradient(ellipse at 76% 12%,#fff5c138,transparent 45%)}
+[data-world-period=night] .world-atmosphere::before{background:radial-gradient(circle at 78% 13%,#fff3c6 0 12px,#d1ddf230 13px 22px,transparent 35px),radial-gradient(circle at 22% 8%,#fff9ce 0 1px,transparent 2px),radial-gradient(circle at 65% 6%,#fff9ce 0 1px,transparent 2px),radial-gradient(circle at 42% 16%,#fff9ce 0 1px,transparent 2px)}
+.world-badges{display:flex;justify-content:center;align-items:center;flex-wrap:wrap;gap:5px;margin:5px auto 7px;position:relative}
+.world-badges span,.world-recognition{background:#14243dec;color:#ffe2a0;border:1px solid #d6b771;border-radius:4px;padding:4px 9px;font-size:11px;font-weight:800;line-height:1.4}
+.world-badges span[hidden],.world-recognition[hidden]{display:none}
+.world-recognition{width:fit-content;max-width:100%;text-align:center;margin:5px auto 0;overflow-wrap:anywhere}
+#world-defender{font-size:10px;color:#d8e5f3;border-color:#809ab6}
+.world-particle{position:absolute;left:var(--x);top:var(--y);width:var(--size);height:var(--size);background:#fff7e3;opacity:.75;border-radius:50%;animation:world-drift var(--duration) var(--delay) linear infinite}
+[data-world-event=winter] .world-atmosphere{background:linear-gradient(180deg,#a5d6ed10,#e3f4ff24)}
+[data-world-event=winter] #world-event{color:#ddf5ff;border-color:#c2e8ff}
+[data-world-event=spring] .world-particle{background:#f8bad3;border-radius:70% 10% 70% 10%}
+[data-world-event=summer] .world-particle{background:#ffe096;border-radius:0;transform:rotate(45deg)}
+[data-world-event=halloween] .world-particle{background:#ffa244;box-shadow:0 0 7px #ea7836}
+[data-world-event=halloween] .world-atmosphere{background:linear-gradient(180deg,#4a235133,transparent)}
+.hero .world-leader .champion-figure{background:radial-gradient(ellipse at center,#ffd76f42,transparent 67%)}
+.hero[data-world-champion=final] .world-leader .champion-name{border-color:#fff0a8;box-shadow:0 0 9px #f3c45e88,inset 0 0 0 1px #70502c}
+.hero[data-world-champion=none] .champion .champion-figure:before,.hero[data-world-champion=none] .champion .champion-figure:after,.hero[data-world-champion=pending] .champion .champion-figure:before,.hero[data-world-champion=pending] .champion .champion-figure:after{display:none}
+#world-burst{position:absolute;inset:0;pointer-events:none;overflow:hidden;z-index:4}
+.world-spark{position:absolute;left:50%;top:40%;font-size:19px;color:#ffe8a1;text-shadow:0 0 8px #ffbc39;animation:world-burst 1s var(--delay) both}
+@keyframes world-burst{from{opacity:1;transform:translate(0,0) scale(.5)}to{opacity:0;transform:translate(var(--dx),var(--dy)) scale(1.2)}}
+@keyframes world-drift{0%{transform:translate(0,-18px);opacity:0}15%{opacity:.75}85%{opacity:.65}100%{transform:translate(20px,55px);opacity:0}}
+@media(max-width:760px){.page-shell[data-world-period]::before{background-image:linear-gradient(180deg,var(--world-tint),var(--world-shade)),url("assets/environment/overworld-mobile.webp")}.world-atmosphere{height:clamp(490px,145vw,680px)}.world-badges span,.world-recognition{font-size:10px;padding:3px 7px}.world-badges{margin:3px auto 4px}}
+@media(prefers-reduced-motion:reduce){.world-particle{animation:none!important;opacity:.45}.world-spark{display:none}.page-shell[data-world-period]::before{transition:none}}
+
+/* Dedicated artwork, with the existing landscape as a resilient fallback. */
+.page-shell[data-world-scene=morning]::before{background-image:url("assets/environment/living-world/morning.webp"),url("assets/environment/overworld.webp")}
+.page-shell[data-world-scene=daytime]::before{background-image:url("assets/environment/living-world/daytime.webp"),url("assets/environment/overworld.webp")}
+.page-shell[data-world-scene=sunset]::before{background-image:url("assets/environment/living-world/sunset.webp"),url("assets/environment/overworld.webp")}
+.page-shell[data-world-scene=night]::before{background-image:url("assets/environment/living-world/night.webp"),url("assets/environment/overworld.webp")}
+.page-shell[data-world-scene=winter]::before{background-image:url("assets/environment/living-world/winter.webp"),url("assets/environment/overworld.webp")}
+@media(max-width:760px){.page-shell[data-world-scene=morning]::before{background-image:url("assets/environment/living-world/morning-mobile.webp"),url("assets/environment/overworld-mobile.webp")}.page-shell[data-world-scene=daytime]::before{background-image:url("assets/environment/living-world/daytime-mobile.webp"),url("assets/environment/overworld-mobile.webp")}.page-shell[data-world-scene=sunset]::before{background-image:url("assets/environment/living-world/sunset-mobile.webp"),url("assets/environment/overworld-mobile.webp")}.page-shell[data-world-scene=night]::before{background-image:url("assets/environment/living-world/night-mobile.webp"),url("assets/environment/overworld-mobile.webp")}.page-shell[data-world-scene=winter]::before{background-image:url("assets/environment/living-world/winter-mobile.webp"),url("assets/environment/overworld-mobile.webp")}}
+
+.page-shell[data-world-scene]::before{background-size:cover;background-position:center bottom}
+.page-shell[data-world-scene=winter][data-world-period=night]::before{filter:brightness(.62) saturate(.8)}
+.page-shell[data-world-scene=winter][data-world-period=sunset]::before{filter:sepia(.22) saturate(1.15)}
+.page-shell[data-world-scene=winter][data-world-period=morning]::before{filter:sepia(.10)}
+.world-atmosphere{z-index:0;pointer-events:none}
+.site-header,.hero{z-index:1}
+#world-preview{max-width:550px;margin:6px auto;padding:8px 12px;background:#14243df0;border:1px dashed #d6b771;border-radius:5px;color:#ffe2a0;font-size:12px}
+#world-preview[hidden]{display:none!important}
+#world-preview summary{cursor:pointer;min-height:30px}
+#world-preview label{display:flex;gap:8px;align-items:center;margin:5px 0}
+#world-preview select,#world-preview button{min-height:44px;border:1px solid #d7b368;border-radius:4px;background:#263e60;color:#fff0c9;padding:7px;font:inherit}
+#world-preview select{flex:1;min-width:0}
+#world-preview small{display:block;margin-top:5px}
+.hero .world-leader .champion-figure{position:relative;isolation:isolate;background:radial-gradient(ellipse at 50% 65%,#fff1a6cc 0%,#f6b84188 30%,#ffc65a33 54%,transparent 72%)}
+.hero .world-leader .champion-figure::before{content:"";position:absolute;inset:8% -6% 0;z-index:-1;background:repeating-conic-gradient(from 10deg at 50% 64%,#ffe8a070 0deg 3deg,transparent 3deg 20deg);mask-image:radial-gradient(ellipse at 50% 60%,black 10%,transparent 73%);animation:world-radiance 4s ease-in-out infinite;pointer-events:none}
+.hero .world-leader .champion-figure::after{content:"✦";top:33%;right:5%;font-size:26px;color:#fff4b6;text-shadow:0 0 6px #ffbe35,0 0 15px #ffbe35}
+.world-crown{position:absolute;top:1%;left:50%;transform:translateX(-50%);font-size:clamp(22px,3vw,40px);line-height:1;color:#ffe28d;text-shadow:0 2px #8f5b12,0 0 8px #fff4bd;z-index:4;pointer-events:none}
+.hero .world-leader .pedestal{filter:drop-shadow(0 0 7px #f9ce60) drop-shadow(0 0 12px #ffca64aa)}
+.world-spark{font-size:clamp(13px,2vw,27px);animation-duration:1.7s;text-shadow:0 0 6px #fff,0 0 13px #ffbf36}
+.world-celebrating .world-leader .champion-figure{animation:world-radiance .7s ease-in-out 2}
+@keyframes world-radiance{0%,100%{opacity:.85}50%{opacity:1}}
+@media(prefers-reduced-motion:reduce){.hero .world-leader .champion-figure::before,.hero .world-leader .champion-figure::after,.world-celebrating .world-leader .champion-figure{animation:none!important}}
