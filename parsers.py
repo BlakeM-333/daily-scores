@@ -22,6 +22,7 @@ GAMES = {
     "strands": "Strands",
     "connections": "Connections",
     "nyt_mini": "NYT Mini",
+    "nyt_midi": "NYT Midi",
 }
 
 WORDLE_DAY0 = dt.date(2021, 6, 19)  # Wordle #0
@@ -261,9 +262,9 @@ def parse_connections(text: str, post_date: dt.date) -> Result | None:
 
 
 def parse_nyt_mini(text: str, post_date: dt.date) -> Result | None:
-    """NYT Mini Crossword. Fastest time wins."""
+    """NYT Mini or Midi Crossword (each is its own game). Fastest time wins."""
     m = re.search(
-        r"solved the (\d{1,2})/(\d{1,2})/(\d{4}) New York Times Mini Crossword in (?:(\d+):)?(\d{1,2}):(\d{2})",
+        r"solved the (\d{1,2})/(\d{1,2})/(\d{4}) New York Times (Mini|Midi) Crossword in (?:(\d+):)?(\d{1,2}):(\d{2})",
         text, re.I,
     )
     if not m:
@@ -272,10 +273,11 @@ def parse_nyt_mini(text: str, post_date: dt.date) -> Result | None:
         game_date = dt.date(int(m.group(3)), int(m.group(1)), int(m.group(2)))
     except ValueError:
         return None
-    hours = int(m.group(4) or 0)
-    seconds = hours * 3600 + int(m.group(5)) * 60 + int(m.group(6))
-    shown = f"{hours}:{int(m.group(5)):02d}:{m.group(6)}" if hours else f"{int(m.group(5))}:{m.group(6)}"
-    return Result("nyt_mini", game_date, seconds, 0, shown)
+    game = "nyt_midi" if m.group(4).lower() == "midi" else "nyt_mini"
+    hours = int(m.group(5) or 0)
+    seconds = hours * 3600 + int(m.group(6)) * 60 + int(m.group(7))
+    shown = f"{hours}:{int(m.group(6)):02d}:{m.group(7)}" if hours else f"{int(m.group(6))}:{m.group(7)}"
+    return Result(game, game_date, seconds, 0, shown)
 
 
 def parse_all(
