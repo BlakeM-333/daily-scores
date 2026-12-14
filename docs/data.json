@@ -24,9 +24,9 @@
      "place": 1,
      "name": "DattBoxx",
      "profile_key": "74950f186eaeb0c5110b82d3",
-     "points": 2,
-     "games": 3,
-     "counted": 3,
+     "points": 3,
+     "games": 4,
+     "counted": 4,
      "roll": 364
     },
     {
@@ -135,6 +135,13 @@
     "daily_tens": [
      {
       "place": 1,
+      "name": "DattBoxx",
+      "profile_key": "74950f186eaeb0c5110b82d3",
+      "score": "4/10",
+      "points": 1
+     },
+     {
+      "place": 2,
       "name": "badgerjahr",
       "profile_key": "a84bb342064bf9ef07fe5520",
       "score": "2/10",
@@ -1371,18 +1378,18 @@
    "profile_key": "3d26f99cc9c377b12748e505"
   },
   {
+   "points": 33,
+   "days": 6,
+   "wins": 0,
+   "name": "DattBoxx",
+   "profile_key": "74950f186eaeb0c5110b82d3"
+  },
+  {
    "points": 32,
    "days": 5,
    "wins": 1,
    "name": "badgerjahr",
    "profile_key": "a84bb342064bf9ef07fe5520"
-  },
-  {
-   "points": 32,
-   "days": 6,
-   "wins": 0,
-   "name": "DattBoxx",
-   "profile_key": "74950f186eaeb0c5110b82d3"
   },
   {
    "points": 27,
@@ -1450,9 +1457,9 @@
     },
     {
      "date": "2026-12-14",
-     "points": 2,
+     "points": 3,
      "place": 1,
-     "games": 3,
+     "games": 4,
      "roll": 364,
      "finalized": false,
      "win": false
@@ -1508,11 +1515,11 @@
      "best": "1:17"
     },
     "daily_tens": {
-     "played": 4,
-     "firsts": 1,
-     "wins": 1,
-     "points": 6,
-     "place_sum": 9,
+     "played": 5,
+     "firsts": 2,
+     "wins": 2,
+     "points": 7,
+     "place_sum": 10,
      "best": "8/10"
     },
     "quizl": {
@@ -1625,10 +1632,10 @@
     },
     "daily_tens": {
      "played": 5,
-     "firsts": 2,
+     "firsts": 1,
      "wins": 1,
      "points": 6,
-     "place_sum": 11,
+     "place_sum": 12,
      "best": "8/10"
     },
     "quizl": {
