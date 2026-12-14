@@ -13,7 +13,8 @@
   "tightrope": "Tightrope",
   "strands": "Strands",
   "connections": "Connections",
-  "nyt_mini": "NYT Mini"
+  "nyt_mini": "NYT Mini",
+  "nyt_midi": "NYT Midi"
  },
  "today": "2026-12-13",
  "days": {
@@ -1219,7 +1220,7 @@
   },
   {
    "points": 16,
-   "days": 2,
+   "days": 3,
    "wins": 0,
    "name": "BigTurkey18",
    "profile_key": "22adae45a088922f9730f7e0"
@@ -1707,6 +1708,15 @@
      "roll": 159,
      "finalized": false,
      "win": false
+    },
+    {
+     "date": "2026-12-14",
+     "points": 0,
+     "place": 1,
+     "games": 1,
+     "roll": null,
+     "finalized": false,
+     "win": false
     }
    ],
    "games": {
@@ -1797,6 +1807,14 @@
      "points": 0,
      "place_sum": 1,
      "best": "2:33"
+    },
+    "nyt_midi": {
+     "played": 1,
+     "firsts": 1,
+     "wins": 0,
+     "points": 0,
+     "place_sum": 1,
+     "best": "8:22"
     }
    }
   }
