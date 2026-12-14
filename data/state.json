@@ -1,13 +1,20 @@
 {
- "last_recap": "2026-12-12",
+ "last_recap": "2026-12-13",
  "roll_launch": "2026-12-13",
  "roll_snapshots": {
   "2026-12-13": {
-   "status": "provisional",
+   "status": "final",
    "rolls": {
     "22adae45a088922f9730f7e0": 159,
     "74950f186eaeb0c5110b82d3": 119,
-    "d45242a7ccd6dc47ee58eba1": 199
+    "d45242a7ccd6dc47ee58eba1": 199,
+    "3d26f99cc9c377b12748e505": 256
+   }
+  },
+  "2026-12-14": {
+   "status": "provisional",
+   "rolls": {
+    "74950f186eaeb0c5110b82d3": 364
    }
   }
  }

@@ -1406,5 +1406,49 @@
   "rank_key2": 0,
   "display": "8:22",
   "created_at": "2026-12-14T04:58:39.028000+00:00"
+ },
+ {
+  "message_id": "1582057724819017851",
+  "user_id": "321143647171117056",
+  "user_name": "badgerjahr",
+  "game": "wordle",
+  "game_date": "2026-12-14",
+  "rank_key": 5,
+  "rank_key2": 1,
+  "display": "5/6",
+  "created_at": "2026-12-14T15:32:34.808000+00:00"
+ },
+ {
+  "message_id": "1582058482964897894",
+  "user_id": "321143647171117056",
+  "user_name": "badgerjahr",
+  "game": "tightrope",
+  "game_date": "2026-12-14",
+  "rank_key": -2000,
+  "rank_key2": 0,
+  "display": "2,000",
+  "created_at": "2026-12-14T15:35:35.564000+00:00"
+ },
+ {
+  "message_id": "1582059132804931614",
+  "user_id": "321143647171117056",
+  "user_name": "badgerjahr",
+  "game": "daily_tens",
+  "game_date": "2026-12-14",
+  "rank_key": -2,
+  "rank_key2": 0,
+  "display": "2/10",
+  "created_at": "2026-12-14T15:38:10.498000+00:00"
+ },
+ {
+  "message_id": "1582059673094324325",
+  "user_id": "321143647171117056",
+  "user_name": "badgerjahr",
+  "game": "draw_the_plot",
+  "game_date": "2026-12-14",
+  "rank_key": -3643,
+  "rank_key2": 0,
+  "display": "3,643",
+  "created_at": "2026-12-14T15:40:19.313000+00:00"
  }
 ]

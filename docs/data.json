@@ -16,8 +16,78 @@
   "nyt_mini": "NYT Mini",
   "nyt_midi": "NYT Midi"
  },
- "today": "2026-12-13",
+ "today": "2026-12-14",
  "days": {
+  "2026-12-14": {
+   "overall": [
+    {
+     "place": 1,
+     "name": "badgerjahr",
+     "profile_key": "a84bb342064bf9ef07fe5520",
+     "points": 0,
+     "games": 4,
+     "counted": 4,
+     "roll": null
+    },
+    {
+     "place": 1,
+     "name": "BigTurkey18",
+     "profile_key": "22adae45a088922f9730f7e0",
+     "points": 0,
+     "games": 1,
+     "counted": 1,
+     "roll": null
+    }
+   ],
+   "roll_status": "provisional",
+   "games": {
+    "wordle": [
+     {
+      "place": 1,
+      "name": "badgerjahr",
+      "profile_key": "a84bb342064bf9ef07fe5520",
+      "score": "5/6",
+      "points": 0
+     }
+    ],
+    "draw_the_plot": [
+     {
+      "place": 1,
+      "name": "badgerjahr",
+      "profile_key": "a84bb342064bf9ef07fe5520",
+      "score": "3,643",
+      "points": 0
+     }
+    ],
+    "daily_tens": [
+     {
+      "place": 1,
+      "name": "badgerjahr",
+      "profile_key": "a84bb342064bf9ef07fe5520",
+      "score": "2/10",
+      "points": 0
+     }
+    ],
+    "tightrope": [
+     {
+      "place": 1,
+      "name": "badgerjahr",
+      "profile_key": "a84bb342064bf9ef07fe5520",
+      "score": "2,000",
+      "points": 0
+     }
+    ],
+    "nyt_midi": [
+     {
+      "place": 1,
+      "name": "BigTurkey18",
+      "profile_key": "22adae45a088922f9730f7e0",
+      "score": "8:22",
+      "points": 0
+     }
+    ]
+   }
+  },
   "2026-12-13": {
    "overall": [
     {
@@ -27,7 +97,7 @@
      "points": 11,
      "games": 6,
      "counted": 4,
-     "roll": null
+     "roll": 256
     },
     {
      "place": 2,
@@ -66,7 +136,7 @@
      "roll": 199
     }
    ],
-   "roll_status": "provisional",
+   "roll_status": "final",
    "games": {
     "wordle": [
      {
@@ -1200,13 +1270,13 @@
   {
    "points": 38,
    "days": 4,
-   "wins": 2,
+   "wins": 3,
    "name": "God",
    "profile_key": "3d26f99cc9c377b12748e505"
   },
   {
    "points": 31,
-   "days": 4,
+   "days": 5,
    "wins": 1,
    "name": "badgerjahr",
    "profile_key": "a84bb342064bf9ef07fe5520"
@@ -1279,7 +1349,7 @@
      "place": 2,
      "games": 6,
      "roll": 119,
-     "finalized": false,
+     "finalized": true,
      "win": false
     }
    ],
@@ -1402,17 +1472,26 @@
      "place": 3,
      "games": 3,
      "roll": null,
+     "finalized": true,
+     "win": false
+    },
+    {
+     "date": "2026-12-14",
+     "points": 0,
+     "place": 1,
+     "games": 4,
+     "roll": null,
      "finalized": false,
      "win": false
     }
    ],
    "games": {
     "wordle": {
-     "played": 4,
-     "firsts": 0,
+     "played": 5,
+     "firsts": 1,
      "wins": 0,
      "points": 2,
-     "place_sum": 8,
+     "place_sum": 9,
      "best": "5/6"
     },
     "maptap": {
@@ -1432,19 +1511,19 @@
      "best": "2 hints"
     },
     "draw_the_plot": {
-     "played": 3,
-     "firsts": 1,
+     "played": 4,
+     "firsts": 2,
      "wins": 1,
      "points": 3,
-     "place_sum": 9,
+     "place_sum": 10,
      "best": "3,782"
     },
     "daily_tens": {
-     "played": 4,
-     "firsts": 1,
+     "played": 5,
+     "firsts": 2,
      "wins": 1,
      "points": 6,
-     "place_sum": 10,
+     "place_sum": 11,
      "best": "8/10"
     },
     "quizl": {
@@ -1456,12 +1535,12 @@
      "best": "3/5"
     },
     "tightrope": {
-     "played": 3,
-     "firsts": 3,
+     "played": 4,
+     "firsts": 4,
      "wins": 3,
      "points": 7,
-     "place_sum": 3,
-     "best": "1,960"
+     "place_sum": 4,
+     "best": "2,000"
     },
     "krillion": {
      "played": 2,
@@ -1516,9 +1595,9 @@
      "points": 11,
      "place": 1,
      "games": 6,
-     "roll": null,
-     "finalized": false,
-     "win": false
+     "roll": 256,
+     "finalized": true,
+     "win": true
     }
    ],
    "games": {
@@ -1624,7 +1703,7 @@
      "place": 5,
      "games": 6,
      "roll": 199,
-     "finalized": false,
+     "finalized": true,
      "win": false
     }
    ],
@@ -1713,7 +1792,7 @@
      "place": 4,
      "games": 10,
      "roll": 159,
-     "finalized": false,
+     "finalized": true,
      "win": false
     },
     {
@@ -1829,11 +1908,18 @@
  "roll_launch": "2026-12-13",
  "roll_history": {
   "2026-12-13": {
-   "status": "provisional",
+   "status": "final",
    "rolls": {
     "22adae45a088922f9730f7e0": 159,
     "74950f186eaeb0c5110b82d3": 119,
-    "d45242a7ccd6dc47ee58eba1": 199
+    "d45242a7ccd6dc47ee58eba1": 199,
+    "3d26f99cc9c377b12748e505": 256
+   }
+  },
+  "2026-12-14": {
+   "status": "provisional",
+   "rolls": {
+    "74950f186eaeb0c5110b82d3": 364
    }
   }
  }
