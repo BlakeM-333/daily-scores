@@ -29,4 +29,5 @@ jobs:
       - name: Verify approved Living World artwork
         working-directory: docs/assets/environment/living-world
         run: sha256sum --check SHA256SUMS
+      - run: node --check docs/league-registry.js && node --check docs/registry-ui.js && node test_registry.js
       - run: python preview_profiles.py
