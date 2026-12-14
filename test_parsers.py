@@ -67,9 +67,11 @@ Puzzle #1281
 \U0001F7EA\U0001F7EA\U0001F7EA\U0001F7EA""",
     "nyt_mini": """I solved the 12/13/2026 New York Times Mini Crossword in 2:33!
 https://www.nytimes.com/crosswords/game/mini""",
+    "nyt_midi": """I solved the 12/14/2026 New York Times Midi Crossword in 8:22!
+https://www.nytimes.com/crosswords/game/midi""",
 }
 
-DATES = {"nyt_mini": dt.date(2026, 12, 13), "connections": dt.date(2026, 12, 13), "strands": dt.date(2026, 12, 12), "tightrope": dt.date(2026, 12, 10), "krillion": dt.date(2026, 12, 10), "draw_the_plot": dt.date(2026, 12, 10)}
+DATES = {"nyt_midi": dt.date(2026, 12, 14), "nyt_mini": dt.date(2026, 12, 13), "connections": dt.date(2026, 12, 13), "strands": dt.date(2026, 12, 12), "tightrope": dt.date(2026, 12, 10), "krillion": dt.date(2026, 12, 10), "draw_the_plot": dt.date(2026, 12, 10)}
 
 
 def test_samples():
