@@ -22,15 +22,24 @@
    "overall": [
     {
      "place": 1,
+     "name": "DattBoxx",
+     "profile_key": "74950f186eaeb0c5110b82d3",
+     "points": 0,
+     "games": 1,
+     "counted": 1,
+     "roll": 364
+    },
+    {
+     "place": 2,
      "name": "badgerjahr",
      "profile_key": "a84bb342064bf9ef07fe5520",
      "points": 0,
-     "games": 4,
+     "games": 5,
      "counted": 4,
      "roll": null
     },
     {
-     "place": 1,
+     "place": 2,
      "name": "BigTurkey18",
      "profile_key": "22adae45a088922f9730f7e0",
      "points": 0,
@@ -50,6 +59,15 @@
       "points": 0
      }
     ],
+    "maptap": [
+     {
+      "place": 1,
+      "name": "badgerjahr",
+      "profile_key": "a84bb342064bf9ef07fe5520",
+      "score": "619",
+      "points": 0
+     }
+    ],
     "draw_the_plot": [
      {
       "place": 1,
@@ -65,6 +83,15 @@
       "name": "badgerjahr",
       "profile_key": "a84bb342064bf9ef07fe5520",
       "score": "2/10",
+      "points": 0
+     }
+    ],
+    "quizl": [
+     {
+      "place": 1,
+      "name": "DattBoxx",
+      "profile_key": "74950f186eaeb0c5110b82d3",
+      "score": "2/5",
       "points": 0
      }
     ],
@@ -1283,7 +1310,7 @@
   },
   {
    "points": 30,
-   "days": 5,
+   "days": 6,
    "wins": 0,
    "name": "DattBoxx",
    "profile_key": "74950f186eaeb0c5110b82d3"
@@ -1351,6 +1378,15 @@
      "roll": 119,
      "finalized": true,
      "win": false
+    },
+    {
+     "date": "2026-12-14",
+     "points": 0,
+     "place": 1,
+     "games": 1,
+     "roll": 364,
+     "finalized": false,
+     "win": false
     }
    ],
    "games": {
@@ -1411,11 +1447,11 @@
      "best": "8/10"
     },
     "quizl": {
-     "played": 3,
-     "firsts": 1,
+     "played": 4,
+     "firsts": 2,
      "wins": 1,
      "points": 2,
-     "place_sum": 5,
+     "place_sum": 6,
      "best": "3/5"
     },
     "tightrope": {
@@ -1478,8 +1514,8 @@
     {
      "date": "2026-12-14",
      "points": 0,
-     "place": 1,
-     "games": 4,
+     "place": 2,
+     "games": 5,
      "roll": null,
      "finalized": false,
      "win": false
@@ -1495,11 +1531,11 @@
      "best": "5/6"
     },
     "maptap": {
-     "played": 4,
-     "firsts": 1,
+     "played": 5,
+     "firsts": 2,
      "wins": 1,
      "points": 7,
-     "place_sum": 10,
+     "place_sum": 11,
      "best": "895"
     },
     "minute_cryptic": {
@@ -1798,7 +1834,7 @@
     {
      "date": "2026-12-14",
      "points": 0,
-     "place": 1,
+     "place": 2,
      "games": 1,
      "roll": null,
      "finalized": false,
