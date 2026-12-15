@@ -14,14 +14,35 @@
   "strands": "Strands",
   "connections": "Connections",
   "nyt_mini": "NYT Mini",
-  "nyt_midi": "NYT Midi"
+  "nyt_midi": "NYT Midi",
+  "geoguessr": "GeoGuessr"
  },
  "today": "2026-12-15",
  "days": {
   "2026-12-15": {
-   "overall": [],
+   "overall": [
+    {
+     "place": 1,
+     "name": "badgerjahr",
+     "profile_key": "a84bb342064bf9ef07fe5520",
+     "points": 0,
+     "games": 1,
+     "counted": 1,
+     "roll": null
+    }
+   ],
    "roll_status": "provisional",
-   "games": {}
+   "games": {
+    "geoguessr": [
+     {
+      "place": 1,
+      "name": "badgerjahr",
+      "profile_key": "a84bb342064bf9ef07fe5520",
+      "score": "16,780",
+      "points": 0
+     }
+    ]
+   }
   },
   "2026-12-14": {
    "overall": [
@@ -1560,7 +1581,7 @@
   },
   {
    "points": 41,
-   "days": 5,
+   "days": 6,
    "wins": 1,
    "name": "badgerjahr",
    "profile_key": "a84bb342064bf9ef07fe5520"
@@ -1792,6 +1813,15 @@
      "roll": null,
      "finalized": true,
      "win": false
+    },
+    {
+     "date": "2026-12-15",
+     "points": 0,
+     "place": 1,
+     "games": 1,
+     "roll": null,
+     "finalized": false,
+     "win": false
     }
    ],
    "games": {
@@ -1866,6 +1896,14 @@
      "points": 1,
      "place_sum": 5,
      "best": "1:46"
+    },
+    "geoguessr": {
+     "played": 1,
+     "firsts": 1,
+     "wins": 0,
+     "points": 0,
+     "place_sum": 1,
+     "best": "16,780"
     }
    }
   },
