@@ -31,20 +31,20 @@
     },
     {
      "place": 2,
-     "name": "badgerjahr",
-     "profile_key": "a84bb342064bf9ef07fe5520",
-     "points": 2,
-     "games": 8,
+     "name": "BigTurkey18",
+     "profile_key": "22adae45a088922f9730f7e0",
+     "points": 4,
+     "games": 5,
      "counted": 4,
      "roll": null
     },
     {
-     "place": 2,
-     "name": "BigTurkey18",
-     "profile_key": "22adae45a088922f9730f7e0",
-     "points": 2,
-     "games": 2,
-     "counted": 2,
+     "place": 3,
+     "name": "badgerjahr",
+     "profile_key": "a84bb342064bf9ef07fe5520",
+     "points": 3,
+     "games": 8,
+     "counted": 4,
      "roll": null
     },
     {
@@ -65,26 +65,40 @@
       "name": "badgerjahr",
       "profile_key": "a84bb342064bf9ef07fe5520",
       "score": "5/6",
-      "points": 1
+      "points": 2
      },
      {
       "place": 2,
       "name": "DattBoxx",
       "profile_key": "74950f186eaeb0c5110b82d3",
       "score": "6/6*",
+      "points": 1
+     },
+     {
+      "place": 3,
+      "name": "BigTurkey18",
+      "profile_key": "22adae45a088922f9730f7e0",
+      "score": "6/6",
       "points": 0
      }
     ],
     "maptap": [
      {
       "place": 1,
+      "name": "BigTurkey18",
+      "profile_key": "22adae45a088922f9730f7e0",
+      "score": "666",
+      "points": 2
+     },
+     {
+      "place": 2,
       "name": "DattBoxx",
       "profile_key": "74950f186eaeb0c5110b82d3",
       "score": "625",
       "points": 1
      },
      {
-      "place": 2,
+      "place": 3,
       "name": "badgerjahr",
       "profile_key": "a84bb342064bf9ef07fe5520",
       "score": "619",
@@ -193,6 +207,13 @@
       "name": "DattBoxx",
       "profile_key": "74950f186eaeb0c5110b82d3",
       "score": "0 hints",
+      "points": 1
+     },
+     {
+      "place": 2,
+      "name": "BigTurkey18",
+      "profile_key": "22adae45a088922f9730f7e0",
+      "score": "1 hint",
       "points": 0
      }
     ],
@@ -1411,17 +1432,17 @@
   },
   {
    "points": 34,
-   "days": 6,
-   "wins": 0,
-   "name": "DattBoxx",
-   "profile_key": "74950f186eaeb0c5110b82d3"
-  },
-  {
-   "points": 33,
    "days": 5,
    "wins": 1,
    "name": "badgerjahr",
    "profile_key": "a84bb342064bf9ef07fe5520"
+  },
+  {
+   "points": 34,
+   "days": 6,
+   "wins": 0,
+   "name": "DattBoxx",
+   "profile_key": "74950f186eaeb0c5110b82d3"
   },
   {
    "points": 27,
@@ -1431,7 +1452,7 @@
    "profile_key": "d45242a7ccd6dc47ee58eba1"
   },
   {
-   "points": 19,
+   "points": 21,
    "days": 3,
    "wins": 0,
    "name": "BigTurkey18",
@@ -1502,16 +1523,16 @@
      "played": 6,
      "firsts": 3,
      "wins": 2,
-     "points": 4,
+     "points": 5,
      "place_sum": 11,
      "best": "3/6*"
     },
     "maptap": {
      "played": 5,
-     "firsts": 2,
-     "wins": 1,
+     "firsts": 1,
+     "wins": 0,
      "points": 4,
-     "place_sum": 12,
+     "place_sum": 13,
      "best": "912"
     },
     "minute_cryptic": {
@@ -1573,8 +1594,8 @@
     "strands": {
      "played": 2,
      "firsts": 2,
-     "wins": 1,
-     "points": 1,
+     "wins": 2,
+     "points": 2,
      "place_sum": 2,
      "best": "0 hints"
     },
@@ -1637,8 +1658,8 @@
     },
     {
      "date": "2026-12-14",
-     "points": 2,
-     "place": 2,
+     "points": 3,
+     "place": 3,
      "games": 8,
      "roll": null,
      "finalized": false,
@@ -1650,7 +1671,7 @@
      "played": 5,
      "firsts": 1,
      "wins": 1,
-     "points": 3,
+     "points": 4,
      "place_sum": 9,
      "best": "5/6"
     },
@@ -1659,7 +1680,7 @@
      "firsts": 1,
      "wins": 1,
      "points": 7,
-     "place_sum": 12,
+     "place_sum": 13,
      "best": "895"
     },
     "minute_cryptic": {
@@ -1966,9 +1987,9 @@
     },
     {
      "date": "2026-12-14",
-     "points": 2,
+     "points": 4,
      "place": 2,
-     "games": 2,
+     "games": 5,
      "roll": null,
      "finalized": false,
      "win": false
@@ -1976,19 +1997,19 @@
    ],
    "games": {
     "wordle": {
-     "played": 2,
+     "played": 3,
      "firsts": 1,
      "wins": 1,
      "points": 4,
-     "place_sum": 3,
+     "place_sum": 6,
      "best": "3/6"
     },
     "maptap": {
-     "played": 2,
-     "firsts": 0,
-     "wins": 0,
-     "points": 3,
-     "place_sum": 6,
+     "played": 3,
+     "firsts": 1,
+     "wins": 1,
+     "points": 5,
+     "place_sum": 7,
      "best": "874"
     },
     "krillion": {
@@ -2040,12 +2061,12 @@
      "best": "540"
     },
     "strands": {
-     "played": 2,
+     "played": 3,
      "firsts": 1,
      "wins": 0,
      "points": 0,
-     "place_sum": 3,
-     "best": "5 hints"
+     "place_sum": 5,
+     "best": "1 hint"
     },
     "connections": {
      "played": 1,
