@@ -23,6 +23,7 @@ GAMES = {
     "connections": "Connections",
     "nyt_mini": "NYT Mini",
     "nyt_midi": "NYT Midi",
+    "geoguessr": "GeoGuessr",
 }
 
 WORDLE_DAY0 = dt.date(2021, 6, 19)  # Wordle #0
@@ -280,6 +281,19 @@ def parse_nyt_mini(text: str, post_date: dt.date) -> Result | None:
     return Result(game, game_date, seconds, 0, shown)
 
 
+def parse_geoguessr(text: str, post_date: dt.date) -> Result | None:
+    """GeoGuessr Daily Challenge. Highest score (out of 25,000) wins."""
+    m = re.search(r"GeoGuessr Daily\s*\S\s*(\d{1,2})/(\d{1,2})/(\d{4})\s*\S\s*([\d,]+)", text, re.I)
+    if not m:
+        return None
+    try:
+        game_date = dt.date(int(m.group(3)), int(m.group(1)), int(m.group(2)))
+    except ValueError:
+        return None
+    value = _int(m.group(4))
+    return Result("geoguessr", game_date, -value, 0, f"{value:,}")
+
+
 def parse_all(
     text: str,
     post_date: dt.date,
@@ -300,5 +314,6 @@ def parse_all(
         parse_strands(text, post_date),
         parse_connections(text, post_date),
         parse_nyt_mini(text, post_date),
+        parse_geoguessr(text, post_date),
     ]
     return [r for r in found if r]
