@@ -15,7 +15,9 @@ const LeagueRegistry=(()=>{
  tightrope:{icon:"tightrope",url:"https://www.britannica.com/quiz/tightrope"},
  strands:{icon:"strands",url:"https://www.nytimes.com/games/strands"},
  connections:{icon:"connections",url:"https://www.nytimes.com/games/connections"},
- nyt_mini:{icon:"nyt_mini",url:"https://www.nytimes.com/crosswords/game/mini"}
+ nyt_mini:{icon:"nyt_mini",url:"https://www.nytimes.com/crosswords/game/mini"},
+ nyt_midi:{icon:"nyt_midi",url:"https://www.nytimes.com/crosswords/game/midi"},
+ geoguessr:{icon:"geoguessr",url:"https://www.geoguessr.com/"}
  });
  const characters=Object.freeze([
  {id:"dattboxx",name:"DattBoxx",aliases:[],art:"DattBoxx",role:"Box Rogue",color:"#b67b43",hair:false,beard:true,glasses:false,gear:"box"},
