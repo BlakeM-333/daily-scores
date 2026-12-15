@@ -16,8 +16,13 @@
   "nyt_mini": "NYT Mini",
   "nyt_midi": "NYT Midi"
  },
- "today": "2026-12-14",
+ "today": "2026-12-15",
  "days": {
+  "2026-12-15": {
+   "overall": [],
+   "roll_status": "provisional",
+   "games": {}
+  },
   "2026-12-14": {
    "overall": [
     {
@@ -25,7 +30,7 @@
      "name": "BigTurkey18",
      "profile_key": "22adae45a088922f9730f7e0",
      "points": 10,
-     "games": 11,
+     "games": 13,
      "counted": 4,
      "roll": 64
     },
@@ -34,7 +39,7 @@
      "name": "badgerjahr",
      "profile_key": "a84bb342064bf9ef07fe5520",
      "points": 10,
-     "games": 8,
+     "games": 9,
      "counted": 4,
      "roll": null
     },
@@ -57,7 +62,7 @@
      "roll": 364
     }
    ],
-   "roll_status": "provisional",
+   "roll_status": "final",
    "games": {
     "wordle": [
      {
@@ -202,6 +207,22 @@
       "points": 0
      }
     ],
+    "grey_is_odd": [
+     {
+      "place": 1,
+      "name": "BigTurkey18",
+      "profile_key": "22adae45a088922f9730f7e0",
+      "score": "5:26",
+      "points": 1
+     },
+     {
+      "place": 2,
+      "name": "badgerjahr",
+      "profile_key": "a84bb342064bf9ef07fe5520",
+      "score": "14:14",
+      "points": 0
+     }
+    ],
     "daily_tens": [
      {
       "place": 1,
@@ -321,6 +342,15 @@
       "name": "DattBoxx",
       "profile_key": "74950f186eaeb0c5110b82d3",
       "score": "3 mistakes",
+      "points": 0
+     }
+    ],
+    "nyt_mini": [
+     {
+      "place": 1,
+      "name": "BigTurkey18",
+      "profile_key": "22adae45a088922f9730f7e0",
+      "score": "2:40",
       "points": 0
      }
     ],
@@ -1552,7 +1582,7 @@
   {
    "points": 27,
    "days": 3,
-   "wins": 0,
+   "wins": 1,
    "name": "BigTurkey18",
    "profile_key": "22adae45a088922f9730f7e0"
   }
@@ -1612,7 +1642,7 @@
      "place": 4,
      "games": 10,
      "roll": 364,
-     "finalized": false,
+     "finalized": true,
      "win": false
     }
    ],
@@ -1758,9 +1788,9 @@
      "date": "2026-12-14",
      "points": 10,
      "place": 2,
-     "games": 8,
+     "games": 9,
      "roll": null,
-     "finalized": false,
+     "finalized": true,
      "win": false
     }
    ],
@@ -1830,11 +1860,11 @@
      "best": "310"
     },
     "grey_is_odd": {
-     "played": 2,
+     "played": 3,
      "firsts": 1,
      "wins": 1,
      "points": 1,
-     "place_sum": 3,
+     "place_sum": 5,
      "best": "1:46"
     }
    }
@@ -1884,7 +1914,7 @@
      "place": 3,
      "games": 8,
      "roll": 130,
-     "finalized": false,
+     "finalized": true,
      "win": false
     }
    ],
@@ -2087,10 +2117,10 @@
      "date": "2026-12-14",
      "points": 10,
      "place": 1,
-     "games": 11,
+     "games": 13,
      "roll": 64,
-     "finalized": false,
-     "win": false
+     "finalized": true,
+     "win": true
     }
    ],
    "games": {
@@ -2175,12 +2205,20 @@
      "best": "2 mistakes"
     },
     "nyt_mini": {
-     "played": 1,
-     "firsts": 1,
+     "played": 2,
+     "firsts": 2,
      "wins": 0,
      "points": 0,
-     "place_sum": 1,
+     "place_sum": 2,
      "best": "2:33"
+    },
+    "grey_is_odd": {
+     "played": 1,
+     "firsts": 1,
+     "wins": 1,
+     "points": 1,
+     "place_sum": 1,
+     "best": "5:26"
     },
     "nyt_midi": {
      "played": 1,
@@ -2205,12 +2243,16 @@
    }
   },
   "2026-12-14": {
-   "status": "provisional",
+   "status": "final",
    "rolls": {
     "74950f186eaeb0c5110b82d3": 364,
     "22adae45a088922f9730f7e0": 64,
     "3d26f99cc9c377b12748e505": 130
    }
+  },
+  "2026-12-15": {
+   "status": "provisional",
+   "rolls": {}
   }
  }
 }
