@@ -264,6 +264,9 @@ def image_results(message: dict, post_date: dt.date, by_key: dict) -> list:
             if (a.get("content_type") or "").startswith("image/")
             or (a.get("filename") or "").lower().endswith(IMAGE_EXTENSIONS)]
     urls += [e["image"]["url"] for e in embeds if (e.get("image") or {}).get("url")]
+    # A pasted image link shows as an "image" embed whose picture is in its thumbnail.
+    urls += [e["thumbnail"]["url"] for e in embeds
+             if e.get("type") in ("image", "gifv") and (e.get("thumbnail") or {}).get("url")]
     for url in urls[:3]:
         try:
             r = requests.get(url, timeout=20)
