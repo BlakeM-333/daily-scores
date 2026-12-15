@@ -21,7 +21,9 @@
   },
   "2026-12-15": {
    "status": "provisional",
-   "rolls": {}
+   "rolls": {
+    "74950f186eaeb0c5110b82d3": 153
+   }
   }
  }
 }
