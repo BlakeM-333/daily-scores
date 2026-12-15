@@ -69,9 +69,18 @@ Puzzle #1281
 https://www.nytimes.com/crosswords/game/mini""",
     "nyt_midi": """I solved the 12/14/2026 New York Times Midi Crossword in 8:22!
 https://www.nytimes.com/crosswords/game/midi""",
+    "geoguessr": """GeoGuessr Daily \u00b7 12/15/2026 \u00b7 16,780 \U0001F948
+\U0001F7E8\U0001F7E8\U0001F7E8\U0001F7E8\U0001F7E8\U0001F7E8\U0001F7E8\U0001F7E8\U0001F7E8\u2B1B
+\U0001F7EA\U0001F7EA\U0001F7EA\U0001F7EA\U0001F7EA\u2B1B\u2B1B\u2B1B\u2B1B\u2B1B
+\u2B1B\u2B1B\u2B1B\u2B1B\u2B1B\u2B1B\u2B1B\u2B1B\u2B1B\u2B1B
+\U0001F7E8\U0001F7E8\U0001F7E8\U0001F7E8\U0001F7E8\U0001F7E8\U0001F7E8\U0001F7E8\u2B1B\u2B1B
+\U0001F7E8\U0001F7E8\U0001F7E8\U0001F7E8\U0001F7E8\U0001F7E8\U0001F7E8\U0001F7E8\U0001F7E8\u2B1B
+\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500
+Now it's your turn! \U0001F447
+www.geoguessr.com/dc/b8e4a6p1""",
 }
 
-DATES = {"nyt_midi": dt.date(2026, 12, 14), "nyt_mini": dt.date(2026, 12, 13), "connections": dt.date(2026, 12, 13), "strands": dt.date(2026, 12, 12), "tightrope": dt.date(2026, 12, 10), "krillion": dt.date(2026, 12, 10), "draw_the_plot": dt.date(2026, 12, 10)}
+DATES = {"geoguessr": dt.date(2026, 12, 15), "nyt_midi": dt.date(2026, 12, 14), "nyt_mini": dt.date(2026, 12, 13), "connections": dt.date(2026, 12, 13), "strands": dt.date(2026, 12, 12), "tightrope": dt.date(2026, 12, 10), "krillion": dt.date(2026, 12, 10), "draw_the_plot": dt.date(2026, 12, 10)}
 
 
 def test_samples():
