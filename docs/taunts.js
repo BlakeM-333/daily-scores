@@ -1,12 +1,23 @@
 "use strict";
 window.Taunts=(()=>{
  const hero="74950f186eaeb0c5110b82d3";
- const clips={[hero]:{one:["Special Delivery","delivery.webp"],all:["Double Trouble","double.webp"]}};
+ // Stable IDs allow several variants per target type. Null actor means league-wide.
+ const catalog=[
+  {id:"speech",label:"Speech bubble",scope:"both",actor:null},
+  {id:"delivery",label:"Special Delivery",scope:"one",actor:hero,file:"delivery.webp"},
+  {id:"double",label:"Double Trouble",scope:"all",actor:hero,file:"double.webp"}
+ ];
+ function choices(actor,target){
+  const scope=target==="all"?"all":"one";
+  return catalog.filter(t=>(!t.actor||t.actor===actor)&&(t.scope==="both"||t.scope===scope));
+ }
  const clock=new Intl.DateTimeFormat("sv-SE",{timeZone:"America/Chicago",year:"numeric",month:"2-digit",day:"2-digit"});
  const today=()=>clock.format(new Date());
  let client,log=[],ready=false,version=0,busy=false,day=today(),shown="",timer;
  const modal=node("dialog","taunt-modal"),body=node("div"),open=node("button","taunt-open","✦ Champion taunts");
  modal.setAttribute("aria-label","Champion taunts");
+ open.setAttribute("aria-haspopup","dialog");
+ open.setAttribute("aria-label","Champion taunts");
  function button(label,fn,cls=""){const b=node("button",cls,label);b.type="button";b.onclick=fn;return b}
  modal.append(button("Close ×",()=>modal.close(),"taunt-close"),body);
  const name=k=>k==="all"?"Everyone":state.data.profiles[k]?.name||"Adventurer";
@@ -24,16 +35,13 @@ window.Taunts=(()=>{
   const frame=node("section","taunt-scene");
   frame.append(node("strong",null,name(e.actor)+" → "+name(e.target)));
   if(e.speech)frame.append(node("blockquote",null,e.speech));
-  const cast=node("div","taunt-cast"),clip=e.gesture&&clips[e.actor]?.[e.target==="all"?"all":"one"];
-  if(clip&&!matchMedia("(prefers-reduced-motion: reduce)").matches){
-   const img=node("img","taunt-film");img.alt=clip[0];img.src=clip[1]+"?play="+Date.now();
-   img.onerror=()=>img.replaceWith(avatar(name(e.actor),"","podium"));cast.append(img);
-  }else cast.append(avatar(name(e.actor),"","podium"));
+  const cast=node("div","taunt-cast");
+  cast.append(avatar(name(e.actor),"","podium"));
   const targets=node("div","taunt-targets");
   for(const key of e.target==="all"?Object.keys(state.data.profiles).filter(k=>k!==e.actor):[e.target])
     targets.append(avatar(name(key),name(key)));
   cast.append(targets);frame.append(cast);
-  if(clip)frame.append(node("b",null,clip[0]));
+
   return frame;
  }
  const stage=node("div","taunt-stage");
@@ -42,14 +50,14 @@ window.Taunts=(()=>{
   open.hidden=state.view!=="today"||!state.data;
   if(open.hidden||state.data.today!==day||!ready){stop();return}
   const leaders=visibleDay().overall.filter(r=>r.place===1).map(r=>r.profile_key);
-  const list=log.filter(e=>e.day===day&&leaders.includes(e.actor));
+  const list=log.filter(e=>e.day===day&&e.speech&&leaders.includes(e.actor));
   const id=list.map(e=>e.sent).join();
   if(id===shown)return;
   shown=id;stop();
   if(!list.length||modal.open||matchMedia("(prefers-reduced-motion: reduce)").matches)return;
   const play=()=>{const e=list.pop();if(!e)return stop();
    stage.replaceChildren(scene(e),button("Skip",stop));
-   timer=setTimeout(play,e.gesture?6500:4000)};
+   timer=setTimeout(play,5000)};
   play();
  }
  function accept(rows){
@@ -75,7 +83,7 @@ window.Taunts=(()=>{
    row.append(node("small",null,e.day+" · −"+e.cost+" pt"+(e.cost===1?"":"s")+" · "+(e.cost===2?"Both":e.gesture?"Gesture":"Speech")),
     node("div",null,name(e.actor)+" → "+name(e.target)));
    if(e.day===day&&e.speech)row.append(node("p",null,e.speech));
-   if(e.gesture||e.day===day)row.append(button("Replay",()=>{body.replaceChildren(scene(e),button("Back",()=>studio()))}));
+   if(e.speech&&e.day===day)row.append(button("Replay",()=>{body.replaceChildren(scene(e),button("Back",()=>studio()))}));
    list.append(row);
   }
   return list;
@@ -85,41 +93,50 @@ window.Taunts=(()=>{
   const rows=practice?Object.keys(state.data.profiles).sort((a,b)=>Number(b===hero)-Number(a===hero)).map((k,i)=>({profile_key:k,name:name(k),points:15-i,place:i+1})):visibleDay().overall;
   const me=rows.find(r=>r.profile_key===key);
   const mine=practice?[]:events(key);
-  const canTalk=!mine.some(e=>e.speech),canMove=!!clips[key]&&!mine.some(e=>e.gesture);
+  const canTalk=!mine.some(e=>e.speech);
   body.replaceChildren(node("h2",null,practice?"Free rehearsal":"Champion taunts"),
-    node("p",null,practice?"Sample standings · No points spent":"First place only · 1 point per effect, once each per Central day. Points stay spent even if you lose first."));
+    node("p",null,practice?"Sample standings · No points spent":"First place can send one speech bubble a day for 1 point. Messages expire at midnight Central."));
   if(!practice){
+   body.append(node("small","taunt-roadmap","Animations · In development"));
    body.append(button("Try a free rehearsal",()=>studio(true)),history());
-   const reason=!ready?"History unavailable. Reopen to retry.":!key?"Sign in with Discord to spend points.":state.data.today!==day||questIdentity.day!==day?"Waiting for today’s standings.":me?.place!==1?"Take first place to taunt.":me.points<1?"You need at least one point.":!canTalk&&!canMove?"No more effects available today.":"";
+   const reason=!ready?"History unavailable. Reopen to retry.":!key?"Sign in with Discord to spend points.":state.data.today!==day||questIdentity.day!==day?"Waiting for today’s standings.":me?.place!==1?"Take first place to taunt.":me.points<1?"You need at least one point.":!canTalk?"You’ve used today’s speech bubble.":"";
    if(reason){body.append(node("p",null,reason));if(!key)body.append(button("Sign in with Discord",()=>{modal.close();q("roll-login").click()}));return}
-   if(!clips[key])body.append(node("small",null,"Your gesture is still in development. Speech is available."));
   }else body.append(button("Back to live standings",()=>studio()));
-  const target=node("select"),input=node("input"),options=node("div","taunt-options"),summary=node("div"),preview=node("div");
-  target.setAttribute("aria-label","Target");
-  for(const k of ["all",...Object.keys(state.data.profiles).filter(k=>k!==key)])target.add(new Option(name(k),k));
-  input.placeholder="Your message · 40 characters";input.setAttribute("aria-label","Speech");input.maxLength=40;
-  const talk=node("input"),move=node("input");
-  for(const [box,label,allowed] of [[talk,"Speech",canTalk],[move,"Gesture",canMove]]){
-   box.type="checkbox";box.disabled=!allowed;
-   const line=node("label");line.append(box,label);options.append(line);
+  const target=node("select"),kind=node("select"),input=node("input"),summary=node("div","taunt-total"),preview=node("div");
+  function field(label,control){
+   const container=node("label","taunt-field",label);
+   control.setAttribute("aria-label",label);container.append(control);return container;
   }
-  move.checked=canMove;talk.checked=!canMove;
-  const action=button("",review,"taunt-buy"),play=button("Preview",()=>preview.replaceChildren(scene(draft())));
-  const draft=()=>({actor:key,target:target.value,speech:talk.checked?input.value.trim():null,gesture:move.checked,cost:+talk.checked + +move.checked,day});
+  for(const k of ["all",...Object.keys(state.data.profiles).filter(k=>k!==key)])target.add(new Option(name(k),k));
+  function populate(){
+   kind.replaceChildren();
+   const upcoming=node("optgroup");upcoming.label="Animations · In development";
+   for(const t of choices(key,target.value)){
+    const opt=new Option(t.label,t.id);
+    if(t.file){opt.disabled=true;upcoming.append(opt)}
+    else kind.add(opt);
+   }
+   if(!upcoming.children.length)upcoming.append(new Option("Character animations","pending"));
+   upcoming.disabled=true;kind.append(upcoming);
+  }
+  populate();
+  input.placeholder="Write your taunt";input.maxLength=40;
+  const count=node("small","taunt-count");
+  const action=button(practice?"Preview bubble":"Review · 1 pt",review,"taunt-buy");
+  const draft=()=>({actor:key,target:target.value,speech:input.value.trim(),gesture:false,cost:1,day});
+  const result=RollView.project(rows.map(r=>r===me?{...r,points:r.points-1}:r),new Map()).find(r=>r.profile_key===key);
+  summary.textContent=me.points+" → "+result.points+" pts   ·   #1 → #"+result.place;
   function update(){
-   const e=draft();preview.replaceChildren();input.hidden=!talk.checked;
-   const result=RollView.project(rows.map(r=>r===me?{...r,points:r.points-e.cost}:r),new Map()).find(r=>r.profile_key===key);
-   summary.textContent=me.points+" → "+result.points+" pts   ·   #1 → #"+result.place;
-   play.disabled=!e.cost||talk.checked&&!e.speech;
-   action.disabled=play.disabled||e.cost>me.points||busy;
-   action.textContent=practice?"Play rehearsal":"Review −"+e.cost+" pt"+(e.cost===1?"":"s");
+   preview.replaceChildren();
+   count.textContent=input.value.length+" / 40";
+   action.disabled=!input.value.trim()||kind.value!=="speech"||busy;
   }
   function review(){
    const e=draft();
-   if(practice){preview.replaceChildren(scene(e));return}
+   if(practice){preview.replaceChildren(scene(e));preview.scrollIntoView({block:"nearest"});return}
    body.replaceChildren(node("h2",null,"Confirm taunt"),scene(e),summary,
     node("p",null,"This deduction lasts until midnight Central and cannot be undone."),
-    button("Cancel",()=>studio()),button("Spend "+e.cost+" point"+(e.cost===1?"":"s"),async()=>{
+    button("Edit",()=>{studio();const pick=body.querySelector("select");pick.value=e.target;pick.onchange();const msg=body.querySelector("input");msg.value=e.speech;msg.oninput();msg.focus()}),button("Spend "+e.cost+" point"+(e.cost===1?"":"s"),async()=>{
      if(busy||key!==questIdentity?.key||e.day!==today())return studio();
      busy=true;version++;body.replaceChildren(node("p",null,"Checking first place…"));
      try{
@@ -133,8 +150,12 @@ window.Taunts=(()=>{
      }finally{busy=false}
     },"taunt-buy"));
   }
-  for(const el of [input,target,talk,move])el.oninput=update;
-  body.append(node("h3",null,"Choose your target"),target,options,input,summary,play,action,preview);update();
+  body.querySelector(".taunt-roadmap")?.remove();
+  target.onchange=()=>{populate();update()};
+  kind.onchange=input.oninput=update;
+  body.append(field("Target",target),field("Taunt",kind),
+   node("small","taunt-soon","Animations · In development"),
+   field("Message",input),count,summary,action,preview);update();
  }
  function connect(c){
   client=c;document.body.append(modal);

@@ -30,32 +30,39 @@ with sync_playwright() as pw:
    window.calls=0;let events=[];
    Taunts.connect({rpc:async(n,a)=>{
     if(n==='buy_taunt'){
-     calls++;events=[{actor:key,day,cost:2,target:a.p_target,speech:a.p_speech,gesture:a.p_gesture,sent:'now'}]
+     if(a.p_gesture||!a.p_speech)throw Error('invalid purchase');calls++;events=[{actor:key,day,cost:1,target:a.p_target,speech:a.p_speech,gesture:a.p_gesture,sent:'now'}]
     }
     return {data:events}
    }})
   }""",[hero,day])
   def click(s):p.get_by_role('button',name=s,exact=True).click()
-  click('✦ Champion taunts')
+  click('Champion taunts')
   click('Try a free rehearsal')
-  click('Play rehearsal')
-  p.wait_for_function('document.querySelector(".taunt-film")?.naturalWidth>0')
+  kind=p.get_by_label('Taunt',exact=True)
+  assert kind.input_value()=='speech'
+  assert kind.locator('option:disabled').all_text_contents()==['Double Trouble']
+  p.get_by_label('Message',exact=True).fill('Hello everyone')
+  click('Preview bubble')
+  assert p.locator('blockquote').inner_text()=='Hello everyone'
   assert not p.evaluate('calls')
   click('Back to live standings')
-  p.locator('.taunt-modal select').select_option(index=1)
-  p.locator('.taunt-options input').first.check()
-  p.locator('.taunt-modal input[placeholder]').fill('<b>test</b>')
-  click('Review −2 pts')
-  p.wait_for_function('document.querySelector(".taunt-film")?.naturalWidth>0')
+  assert p.get_by_role('button',name='Review · 1 pt').is_disabled()
+  p.get_by_label('Target',exact=True).select_option(index=1)
+  assert kind.locator('option:disabled').all_text_contents()==['Special Delivery']
+  p.get_by_label('Message',exact=True).fill('<b>test</b>')
+  click('Review · 1 pt')
+  click('Edit')
+  assert p.get_by_label('Message',exact=True).input_value()=='<b>test</b>'
+  click('Review · 1 pt')
   assert p.locator('blockquote').inner_text()=='<b>test</b>'
   assert p.evaluate('document.querySelector(".taunt-modal").scrollWidth<=document.querySelector(".taunt-modal").clientWidth')
-  click('Spend 2 points')
+  click('Spend 1 point')
   click('Back')
   p.locator('.taunt-modal summary').click()
   click('Replay')
   click('Back')
   assert p.evaluate('calls')==1
-  assert p.evaluate('k=>visibleDay().overall.find(r=>r.profile_key===k).points',hero)==13
+  assert p.evaluate('k=>visibleDay().overall.find(r=>r.profile_key===k).points',hero)==14
   assert not errors,errors
   print(width,'passed')
   p.close()
