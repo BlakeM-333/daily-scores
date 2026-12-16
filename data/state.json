@@ -36,5 +36,9 @@
    }
   }
  },
- "taunt_costs": {}
+ "taunt_costs": {
+  "2026-12-16": {
+   "d45242a7ccd6dc47ee58eba1": 1
+  }
+ }
 }

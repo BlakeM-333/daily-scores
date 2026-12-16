@@ -2682,5 +2682,27 @@
   "rank_key2": 1,
   "display": "2 hints (+1)",
   "created_at": "2026-12-16T19:12:40.472000+00:00"
+ },
+ {
+  "message_id": "1582839051562516581",
+  "user_id": "230903441671585792",
+  "user_name": "DattBoxx",
+  "game": "draw_the_plot",
+  "game_date": "2026-12-16",
+  "rank_key": -951,
+  "rank_key2": 0,
+  "display": "951",
+  "created_at": "2026-12-16T19:17:17.620000+00:00"
+ },
+ {
+  "message_id": "1582863866331795536",
+  "user_id": "230903441671585792",
+  "user_name": "DattBoxx",
+  "game": "nyt_mini",
+  "game_date": "2026-12-16",
+  "rank_key": 100,
+  "rank_key2": 0,
+  "display": "1:40",
+  "created_at": "2026-12-16T20:55:53.922000+00:00"
  }
 ]

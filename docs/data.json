@@ -26,7 +26,8 @@
      "place": 1,
      "name": "bettergod",
      "profile_key": "d45242a7ccd6dc47ee58eba1",
-     "points": 6,
+     "points": 5,
+     "gross": 6,
      "games": 8,
      "counted": 4,
      "roll": 127
@@ -45,7 +46,7 @@
      "name": "DattBoxx",
      "profile_key": "74950f186eaeb0c5110b82d3",
      "points": 4,
-     "games": 11,
+     "games": 13,
      "counted": 4,
      "roll": 396
     }
@@ -141,6 +142,15 @@
       "name": "DattBoxx",
       "profile_key": "74950f186eaeb0c5110b82d3",
       "score": "2 hints (+1)",
+      "points": 0
+     }
+    ],
+    "draw_the_plot": [
+     {
+      "place": 1,
+      "name": "DattBoxx",
+      "profile_key": "74950f186eaeb0c5110b82d3",
+      "score": "951",
       "points": 0
      }
     ],
@@ -244,6 +254,15 @@
       "name": "DattBoxx",
       "profile_key": "74950f186eaeb0c5110b82d3",
       "score": "Failed (0/4 groups)",
+      "points": 0
+     }
+    ],
+    "nyt_mini": [
+     {
+      "place": 1,
+      "name": "DattBoxx",
+      "profile_key": "74950f186eaeb0c5110b82d3",
+      "score": "1:40",
       "points": 0
      }
     ],
@@ -2245,7 +2264,7 @@
    "profile_key": "74950f186eaeb0c5110b82d3"
   },
   {
-   "points": 44,
+   "points": 43,
    "days": 6,
    "wins": 1,
    "name": "bettergod",
@@ -2330,7 +2349,7 @@
      "date": "2026-12-16",
      "points": 4,
      "place": 3,
-     "games": 11,
+     "games": 13,
      "roll": 396,
      "finalized": false,
      "win": false
@@ -2370,11 +2389,11 @@
      "best": "415"
     },
     "draw_the_plot": {
-     "played": 5,
-     "firsts": 2,
+     "played": 6,
+     "firsts": 3,
      "wins": 2,
      "points": 11,
-     "place_sum": 10,
+     "place_sum": 11,
      "best": "4,218"
     },
     "grey_is_odd": {
@@ -2434,12 +2453,12 @@
      "best": "6:11"
     },
     "nyt_mini": {
-     "played": 1,
-     "firsts": 1,
+     "played": 2,
+     "firsts": 2,
      "wins": 0,
      "points": 0,
-     "place_sum": 1,
-     "best": "5:24"
+     "place_sum": 2,
+     "best": "1:40"
     },
     "kabloom": {
      "played": 1,
@@ -2784,7 +2803,7 @@
     },
     {
      "date": "2026-12-16",
-     "points": 6,
+     "points": 5,
      "place": 1,
      "games": 8,
      "roll": 127,
