@@ -30,7 +30,7 @@ with sync_playwright() as pw:
    window.calls=0;let events=[];
    Taunts.connect({rpc:async(n,a)=>{
     if(n==='buy_taunt'){
-     if(a.p_gesture||!a.p_speech)throw Error('invalid purchase');calls++;events=[{actor:key,day,cost:1,target:a.p_target,speech:a.p_speech,gesture:a.p_gesture,sent:'now'}]
+     if(a.p_gesture||!a.p_speech)throw Error('invalid purchase');calls++;events=[{actor:key,day,cost:1,target:a.p_target,speech:a.p_speech,gesture:a.p_gesture,sent:'2026-12-16T14:00:00Z',first_loss:'2026-12-16T14:01:00Z'}]
     }
     return {data:events}
    }},dev)
@@ -89,6 +89,20 @@ with sync_playwright() as pw:
   click('Back')
   assert p.evaluate('calls')==1
   assert p.evaluate('k=>visibleDay().overall.find(r=>r.profile_key===k).points',hero)==14
+  click('Close taunts')
+  p.evaluate("""key=>{
+   const row={profile_key:key,name:'DattBoxx'};
+   const {p,full,career}=resolveProfile(row);
+   renderAchievements(p,full,career,key);
+  }""",hero)
+  assert p.locator('[data-achievement="taunt-karma"]').count()==1
+  assert p.locator('[data-achievement^="taunt-"]').count()==1
+  p.evaluate("""key=>{
+   setQuestIdentity(null);
+   const {p,full,career}=resolveProfile({profile_key:key,name:'DattBoxx'});
+   renderAchievements(p,full,career,key);
+  }""",hero)
+  assert p.locator('[data-achievement^="taunt-"]').count()==0
   assert not errors,errors
   print(width,'passed')
   p.close()

@@ -7,7 +7,7 @@ function renderAchievements(p,full,career,key){
   root.append(node("p","empty",questIdentity?"Only this player can view their awards.":"Sign in to discover your own awards."));
   return;
  }
- const earned=Achievements.evaluate({history:p.history,career,full,key,data:state.data,live:liveRollView}).filter(a=>a.earned);
+ const earned=Achievements.evaluate({history:p.history,career,full,key,data:state.data,live:liveRollView}).concat(window.Taunts?.awards?.(key)||[]).filter(a=>a.earned);
  count.textContent=earned.length+" unlocked";
  if(!earned.length)root.append(node("p","empty","Your first discovery awaits."));
  for(const category of new Set(earned.map(a=>a.category))){
