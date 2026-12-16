@@ -108,7 +108,7 @@ window.Taunts=(()=>{
   if(leader)banner.append(avatar(leader.name,""));
   info.append(node("small",null,practice?"Sample scores":leaders.length>1?"Tied for first":"Current leader"),
    node("strong",null,leaders.map(r=>r.name).join(" & ")||"Awaiting scores"));
-  banner.append(info,node("span",null,practice?"Free":"1 pt"));
+  banner.append(info,node("span",null,practice?"Free":"Cost 1 pt"));
   body.append(banner,node("p","taunt-rule",practice?"Practice only. No points will be spent.":"First place can send one bubble per day. Messages expire at midnight Central."));
   const footer=()=>body.append(node("small","taunt-soon","Animations in development"),history(),tools);
   if(!practice){

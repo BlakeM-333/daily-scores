@@ -39,6 +39,7 @@ with sync_playwright() as pw:
   assert p.locator('.taunt-open').bounding_box()['height']>=44
   click('Champion taunts')
   assert p.locator('.taunt-leader').is_visible()
+  assert p.locator(".taunt-leader span").inner_text()=="Cost 1 pt"
   assert p.evaluate('document.querySelector(".taunt-modal").scrollWidth<=document.querySelector(".taunt-modal").clientWidth')
   click('Close taunts')
   click('Champion taunts')
