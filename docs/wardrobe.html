@@ -1,0 +1,121 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex"><title>DattBoxx · Equipment Studio</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Silkscreen:wght@400;700&family=Nunito:wght@500;700;800;900&display=swap">
+<style>
+*{box-sizing:border-box}
+:root{color-scheme:dark;--gold:#ffdb8e;--edge:#415576;--muted:#b2c6e4;font:700 15px Nunito,system-ui,sans-serif}
+body{margin:0;color:#fff5df;background:radial-gradient(ellipse at top,#213555,#0d1629 70%);min-height:100vh}
+main{width:min(100% - 28px,960px);margin:auto;padding:22px 0}
+header,nav,.row,.actions{display:flex;justify-content:space-between;align-items:center;gap:8px}
+header{border-bottom:1px solid var(--edge);padding-bottom:14px}
+a{color:var(--muted);text-decoration:none}small,.eyebrow{color:#98e4e0;text-transform:uppercase;font-size:11px;font-weight:900;letter-spacing:1.6px}
+h1,h2,.name{font:700 24px Silkscreen,monospace;color:var(--gold);margin:0}
+h1{margin:16px 0}h2{font-size:17px}
+button,select{cursor:pointer;font:800 14px Nunito,system-ui,sans-serif;min-height:44px;color:#e3eefe;background:#1e3253;border:1px solid var(--edge);border-radius:7px;padding:8px 14px}
+button:hover,select:hover{border-color:#e9bf74}
+button:focus-visible,select:focus-visible{outline:3px solid #5ce4fd;outline-offset:2px}
+button[aria-pressed=true],#save{background:linear-gradient(#ffe5a1,#d39c4e);color:#182439;border-color:#ffdd92;box-shadow:0 3px #89602c}
+nav{justify-content:center;gap:5px;margin:0 auto 13px}nav button{flex:1}
+.panel{background:#152640;border:1px solid #526689;border-radius:12px;overflow:hidden;box-shadow:0 6px 18px #03061350}
+#work{display:grid;grid-template-columns:1.18fr 1fr;gap:16px}
+.stage{background:linear-gradient(#09133245,#16244b14 63%,#091731c7),url('assets/environment/living-world/night.webp') center 62%/cover;display:flex;align-items:flex-end;justify-content:center;position:relative;isolation:isolate}
+#stage{min-height:403px;height:100%;border:1px solid #a48352;border-radius:12px;overflow:hidden}
+#stage:before{content:'';position:absolute;inset:0;background:linear-gradient(#081028e0,transparent 26%,transparent 70%,#09162cec);z-index:-1}
+.hero{width:100%;height:auto;overflow:visible;display:block;filter:drop-shadow(0 0 11px var(--fx))}
+.actor{animation:sway 4s ease-in-out infinite;transform-origin:50% 96%}
+.friend{animation:float 3.2s ease-in-out infinite}
+.dust{animation:rise 3s linear infinite}
+.rain .dust{animation:drop 1.5s linear infinite}
+@keyframes sway{50%{transform:rotate(1deg) translateY(-3px)}}
+@keyframes float{50%{transform:translateY(-14px)}}
+@keyframes rise{0%,100%{opacity:0}50%{opacity:1}100%{transform:translateY(-78px)}}
+@keyframes drop{0%{opacity:0;transform:translate(18px,-55px)}40%{opacity:1}100%{opacity:0;transform:translate(-20px,65px)}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important}}
+.large{position:absolute;inset:50px 0 65px;margin:auto;width:100%}
+.large .hero{height:100%;width:100%}
+.nameplate{position:absolute;bottom:15px;text-align:center;width:100%;text-shadow:0 2px 3px #000}
+.name{font-size:19px}.nameplate span{display:block;font-size:14px}
+#controls{padding:19px}
+#controls p,footer{font-size:13px;color:var(--muted);margin:6px 0 13px;line-height:1.5}
+label{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:8px 0;border-top:1px solid #354762}
+select{width:58%;background:#0d1c34;font-size:16px;padding:8px}
+#save{flex:1}.actions{margin-top:12px}#status{display:block;font-size:13px;color:#a4e2de;min-height:19px;margin-top:10px}
+#looks{display:grid;grid-template-columns:repeat(5,1fr);gap:10px;margin-top:16px}
+.look{padding:0;overflow:hidden;display:flex;flex-direction:column;align-items:stretch;justify-content:space-between}
+.look .stage{padding:21px 4% 4px}
+.look span{min-height:45px;display:grid;place-content:center;padding:5px;line-height:1.2}
+#work[hidden],#looks[hidden]{display:none}
+#looks.compare{grid-template-columns:repeat(auto-fit,minmax(240px,1fr))}
+.podium{position:absolute;bottom:64px;display:flex;align-items:end;justify-content:center;gap:3px;width:100%;margin:auto}
+.player{flex:0 0 min(23vw,135px,calc((100% - 10px) / 3));max-width:30%}
+.player>img{width:100%;display:block}
+.plinth{background:linear-gradient(145deg,#23385c,#0c172e);border:3px solid #adc2d8;text-align:center;height:60px;font-size:12px;font-weight:900}
+.plinth b{display:block;padding:4px 0;font:700 15px Silkscreen,monospace}
+.player:nth-child(2) .plinth{height:83px;border-color:#ffcf72;color:#ffdc8d}
+.player:last-child .plinth{height:46px;border-color:#e39a68}
+footer{padding-top:16px}
+@media(max-width:720px){
+main{width:calc(100% - 20px);padding:10px 0}header{padding-bottom:8px}h1{font-size:19px;margin:10px 0}
+#work{grid-template-columns:1fr;gap:10px}#stage{height:clamp(238px,33vh,315px);min-height:0}
+.player{flex-basis:min(23vw,calc(clamp(238px,33vh,315px) - 165px))}.large{inset:28px 0 51px}.nameplate{bottom:7px}.name{font-size:15px}
+#controls{padding:13px}h2{font-size:15px}label{padding:5px 0}button{padding:6px 9px}
+#looks,#looks.compare{grid-template-columns:repeat(2,1fr);gap:8px}
+#looks .look:first-child{grid-column:1/-1;max-width:50%;justify-self:center;width:100%}
+#looks .look span{font-size:13px}
+#controls p{margin-bottom:6px}nav button{font-size:13px}
+}
+</style></head>
+<body><main>
+<header><a href="./">‹ Daily Scores</a><small>Development preview</small></header>
+<h1>Equipment Studio</h1>
+<nav aria-label="Display"><button data-mode="hero">Character</button><button data-mode="podium">Podium</button><button data-mode="compare">Compare all</button></nav>
+<section id="work">
+<div class="stage" id="stage"></div>
+<div class="panel" id="controls"><h2>Loadout</h2><p>Pick a starting look, then mix the four slots.</p>
+<div id="fields"></div>
+<div class="actions"><button id="reset">Reset</button><button id="restore" hidden>Restore</button><button id="save">Save on device</button></div>
+<output id="status" aria-live="polite"></output></div>
+</section>
+<div id="looks"></div>
+<footer>All items are open for testing. Saving affects only this browser. League scores, unlocks and your live character stay unchanged.</footer>
+</main><script src="wardrobe/gear.js?v=1"></script>
+<script>
+const el=id=>document.getElementById(id),keys=Object.keys(slots),storageKey="daily-scores:wardrobe:dattboxx:v1";
+let gear=sets[1].slice(1),mode="hero",saved=null;
+function valid(v){return Array.isArray(v)&&v.length===4&&v.every((n,i)=>Number.isInteger(n)&&n>=0&&n<slots[keys[i]].length-1)}
+try{const value=JSON.parse(localStorage.getItem(storageKey));if(valid(value)){saved=value;gear=value.slice()}}catch{}
+function field(title,id,values,handler){
+ const label=document.createElement('label'),control=document.createElement('select');control.id=id;
+ for(const [i,name] of values.entries())control.add(new Option(name,i));
+ control.onchange=()=>handler(+control.value);
+ label.append(title,control);el('fields').append(label);
+}
+function wear(i){if(!sets[i])return;gear=sets[i].slice(1);if(mode==='compare'){mode='hero';scrollTo(0,0)}paint()}
+field('Preset','preset',sets.map(s=>s[0]),wear);
+el('preset').add(new Option("Custom",-1));el('preset').lastChild.disabled=true;
+keys.forEach((k,i)=>field(slots[k][0],k,slots[k].slice(1),n=>{gear[i]=n;paint()}));
+for(const [i,set] of sets.entries()){
+ const b=document.createElement('button');b.className='look';b.innerHTML='<div class="stage">'+renderGear(set.slice(1))+'</div><span>'+set[0]+'</span>';
+ b.setAttribute('aria-label',set[0]);b.onclick=()=>wear(i);el('looks').append(b);
+}
+function paint(){
+ const selected=sets.findIndex(s=>s.slice(1).every((v,i)=>gear[i]===v));
+ el('preset').value=selected;keys.forEach((k,i)=>el(k).value=gear[i]);
+ document.querySelectorAll('[data-mode]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.mode===mode));
+ document.querySelectorAll('.look').forEach((b,i)=>b.setAttribute('aria-pressed',i===selected));
+ el('work').hidden=mode==='compare';el('looks').classList.toggle('compare',mode==='compare');
+ const title=sets[selected]?.[0]||'Custom loadout';
+ const hero=renderGear(gear);
+ const podium=['God','DattBoxx','bettergod'].map((name,i)=>'<div class="player">'+(i===1?hero:'<img src="assets/characters/'+name+'-podium.png" alt="'+name+'">')+'<div class="plinth"><b>'+[2,1,3][i]+'</b>'+name+'</div></div>').join('');
+ el('stage').innerHTML=(mode==='hero'?'<div class="large">'+hero+'</div>':'<div class="podium">'+podium+'</div>')+'<div class="nameplate"><div class="name">'+(mode==='hero'?'DattBoxx':'Sample podium')+'</div><span>'+title+'</span></div>';
+ el('restore').hidden=!saved;
+ el('status').textContent=saved&&gear.every((v,i)=>v===saved[i])?'Saved in this browser.':'Preview only';
+}
+document.querySelectorAll('[data-mode]').forEach(b=>b.onclick=()=>{mode=b.dataset.mode;paint()});
+el('reset').onclick=()=>wear(0);
+el('restore').onclick=()=>{gear=saved.slice();paint()};
+el('save').onclick=()=>{try{localStorage.setItem(storageKey,JSON.stringify(gear));saved=gear.slice();paint()}catch{el('status').textContent="Browser storage unavailable."}};
+paint();
+</script></body></html>
