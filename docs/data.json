@@ -20,9 +20,38 @@
  "today": "2026-12-16",
  "days": {
   "2026-12-16": {
-   "overall": [],
+   "overall": [
+    {
+     "place": 1,
+     "name": "bettergod",
+     "profile_key": "d45242a7ccd6dc47ee58eba1",
+     "points": 0,
+     "games": 2,
+     "counted": 2,
+     "roll": 127
+    }
+   ],
    "roll_status": "provisional",
-   "games": {}
+   "games": {
+    "maptap": [
+     {
+      "place": 1,
+      "name": "bettergod",
+      "profile_key": "d45242a7ccd6dc47ee58eba1",
+      "score": "797",
+      "points": 0
+     }
+    ],
+    "connections": [
+     {
+      "place": 1,
+      "name": "bettergod",
+      "profile_key": "d45242a7ccd6dc47ee58eba1",
+      "score": "3 mistakes",
+      "points": 0
+     }
+    ]
+   }
   },
   "2026-12-15": {
    "overall": [
@@ -2003,7 +2032,7 @@
   },
   {
    "points": 38,
-   "days": 5,
+   "days": 6,
    "wins": 1,
    "name": "bettergod",
    "profile_key": "d45242a7ccd6dc47ee58eba1"
@@ -2497,6 +2526,15 @@
      "roll": 384,
      "finalized": true,
      "win": false
+    },
+    {
+     "date": "2026-12-16",
+     "points": 0,
+     "place": 1,
+     "games": 2,
+     "roll": 127,
+     "finalized": false,
+     "win": false
     }
    ],
    "games": {
@@ -2509,11 +2547,11 @@
      "best": "4/6"
     },
     "maptap": {
-     "played": 5,
-     "firsts": 1,
+     "played": 6,
+     "firsts": 2,
      "wins": 1,
      "points": 5,
-     "place_sum": 17,
+     "place_sum": 18,
      "best": "928"
     },
     "krillion": {
@@ -2581,11 +2619,11 @@
      "best": "2 hints"
     },
     "connections": {
-     "played": 1,
-     "firsts": 1,
+     "played": 2,
+     "firsts": 2,
      "wins": 1,
      "points": 2,
-     "place_sum": 1,
+     "place_sum": 2,
      "best": "3 mistakes"
     }
    }
