@@ -138,23 +138,23 @@ def save(path: Path, data) -> bool:
 
 # ---------------------------------------------------------------- scoring
 
-def day_results(scores: list[dict], day: str, rolls=None):
+def day_results(scores: list[dict], day: str, rolls=None, costs=None):
     per_game: dict[str, list] = {}
     for game in GAMES:
         entries = [Entry(s["user_id"], s["user_name"], s["rank_key"], s["rank_key2"], s["display"])
                    for s in scores if s["game"] == game and s["game_date"] == day]
         if entries:
             per_game[game] = rank_game(entries)
-    return per_game, rank_overall(per_game, BEST_OF, rolls)
+    return per_game, rank_overall(per_game, BEST_OF, rolls, taunt_costs=costs)
 
 
 def pts(n: int) -> str:
     return f"{n} pt" if n == 1 else f"{n} pts"
 
 
-def recap_embed(scores: list[dict], day: dt.date, roll_days=None) -> dict | None:
+def recap_embed(scores: list[dict], day: dt.date, roll_days=None, costs=None) -> dict | None:
     snapshot = (roll_days or {}).get(day.isoformat(), {})
-    per_game, overall = day_results(scores, day.isoformat(), snapshot.get('rolls'))
+    per_game, overall = day_results(scores, day.isoformat(), snapshot.get('rolls'), costs)
     if not per_game:
         return None
 
@@ -164,7 +164,7 @@ def recap_embed(scores: list[dict], day: dt.date, roll_days=None) -> dict | None
         return f"{o.games} game" if o.games == 1 else f"{o.games} games"
 
     standings = "\n".join(
-        f"{MEDALS.get(o.place, f'{o.place}.')} {o.name}: **{pts(o.points)}** ({note(o)})" + (f" · Roll {o.roll}" if o.roll is not None else "") for o in overall
+        f"{MEDALS.get(o.place, f'{o.place}.')} {o.name}: **{pts(o.points)}** ({note(o)})" + (" · Text Taunt −1" if (costs or {}).get(profile_key(o.user_id)) else "") + (f" · Roll {o.roll}" if o.roll is not None else "") for o in overall
     )
     winners = []
     for game, placed in per_game.items():
@@ -187,9 +187,10 @@ def recap_embed(scores: list[dict], day: dt.date, roll_days=None) -> dict | None
     return embed
 
 
-def website_data(scores: list[dict], today: dt.date, roll_days=None, launch=None) -> dict:
+def website_data(scores: list[dict], today: dt.date, roll_days=None, launch=None, costs=None) -> dict:
+    costs = costs or {}
     roll_days = roll_days or {}
-    results = {d: day_results(scores, d, roll_days.get(d, {}).get('rolls')) for d in sorted({s["game_date"] for s in scores})}
+    results = {d: day_results(scores, d, roll_days.get(d, {}).get('rolls'), costs.get(d)) for d in sorted({s["game_date"] for s in scores})}
     def finalized(d):
         return not launch or d < launch or roll_days.get(d, {}).get('status') == 'final'
     days = {}
@@ -200,6 +201,7 @@ def website_data(scores: list[dict], today: dt.date, roll_days=None, launch=None
             continue
         days[d] = {
             "overall": [{"place": o.place, "name": o.name, "profile_key": profile_key(o.user_id), "points": o.points,
+                         **({"gross": o.points + costs[d][profile_key(o.user_id)]} if costs.get(d, {}).get(profile_key(o.user_id)) else {}),
                          "games": o.games, "counted": o.counted, "roll": o.roll} for o in overall],
             "roll_status": roll_days.get(d, {}).get("status", "unavailable" if launch and d >= launch else "legacy"),
             "games": {g: [{"place": p.place, "name": p.entry.name, "profile_key": profile_key(p.entry.user_id), "score": p.entry.display,
@@ -352,6 +354,24 @@ def unreact(message: dict, emoji: str) -> None:
         print(f"Couldn't remove reaction: {e}", file=sys.stderr)
 
 
+def taunt_costs(url, key):
+    # Keep only deductions in Scorekeeper. Message text expires in Supabase.
+    res = requests.post(url + "/rest/v1/rpc/taunt_log", headers={"apikey": key}, json={}, timeout=10)
+    res.raise_for_status()
+    rows = res.json()
+    if not isinstance(rows, list):
+        raise ValueError("Invalid taunt log")
+    ledger = {}
+    for row in rows:
+        day = dt.date.fromisoformat(row["day"]).isoformat()
+        actor = row["actor"]
+        bucket = ledger.setdefault(day, {})
+        if not isinstance(actor, str) or len(actor) != 24 or actor in bucket or row["cost"] != 1:
+            raise ValueError("Invalid taunt receipt")
+        bucket[actor] = 1
+    return ledger
+
+
 def main() -> None:
     now = dt.datetime.now(dt.timezone.utc)
     local_now = now.astimezone(TZ)
@@ -465,13 +485,25 @@ def main() -> None:
                                   launch, state.get("roll_snapshots", {}), url, os.getenv("DAILY_ROLL_KEY"))
         state["roll_snapshots"] = roll_days
 
+    costs = state.get("taunt_costs", {})
+    taunts_ready = not launch
+    if launch and not paused:
+        try:
+            fresh = taunt_costs(url, os.environ["DAILY_ROLL_KEY"])
+            if any(fresh.get(d, {}).get(k) != 1 for d in costs for k in costs[d]):
+                raise ValueError("Missing previous taunt receipt")
+            costs = state["taunt_costs"] = fresh
+            taunts_ready = True
+        except (requests.RequestException, ValueError, KeyError, TypeError):
+            print("Taunt ledger unavailable. Keeping saved deductions and deferring recap.", file=sys.stderr)
+
     # Daily recap: once per day, for the day that just ended.
     yesterday = local_now.date() - dt.timedelta(days=1)
     due = yesterday if local_now.time() >= RECAP_AFTER else yesterday - dt.timedelta(days=1)
     last = state.get("last_recap")
     if last is None:
         state["last_recap"] = due.isoformat()  # first run: don't repost a recap that already went out
-    elif last < due.isoformat() and not paused:
+    elif last < due.isoformat() and not paused and taunts_ready:
         # Process pending days in order; an unavailable roll day blocks final recap.
         cursor = dt.date.fromisoformat(last) + dt.timedelta(days=1) if launch else due
         while cursor <= due:
@@ -483,7 +515,7 @@ def main() -> None:
                 if roll_days.get(d, {}).get("status") != "final":
                     print("Recap deferred: roll source unavailable", file=sys.stderr)
                     break
-            embed = recap_embed(scores, cursor, roll_days)
+            embed = recap_embed(scores, cursor, roll_days, costs.get(d))
             if embed:
                 api("POST", f"/channels/{RECAP_CHANNEL_ID}/messages", json={"embeds": [embed]})
                 print(f"Posted recap for {cursor}")
@@ -492,7 +524,7 @@ def main() -> None:
 
     save(SCORES_FILE, scores)
     save(STATE_FILE, state)
-    save(SITE_FILE, website_data(scores, local_now.date(), roll_days, launch))
+    save(SITE_FILE, website_data(scores, local_now.date(), roll_days, launch, costs))
     save(ROLL_CONFIG_FILE, {"enabled": bool(launch and not paused), "launch": launch, "url": os.getenv("DAILY_ROLL_URL") if launch and not paused else None, "key": os.getenv("DAILY_ROLL_KEY") if launch and not paused else None, "live": not paused})
     print(f"Checked {len(messages)} posts: {added} new scores, {removed} removed.")
 
