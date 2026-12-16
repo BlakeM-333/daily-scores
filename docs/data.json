@@ -26,8 +26,8 @@
      "name": "bettergod",
      "profile_key": "d45242a7ccd6dc47ee58eba1",
      "points": 0,
-     "games": 2,
-     "counted": 2,
+     "games": 3,
+     "counted": 3,
      "roll": 127
     }
    ],
@@ -39,6 +39,15 @@
       "name": "bettergod",
       "profile_key": "d45242a7ccd6dc47ee58eba1",
       "score": "797",
+      "points": 0
+     }
+    ],
+    "daily_tens": [
+     {
+      "place": 1,
+      "name": "bettergod",
+      "profile_key": "d45242a7ccd6dc47ee58eba1",
+      "score": "9/10",
       "points": 0
      }
     ],
@@ -2531,7 +2540,7 @@
      "date": "2026-12-16",
      "points": 0,
      "place": 1,
-     "games": 2,
+     "games": 3,
      "roll": 127,
      "finalized": false,
      "win": false
@@ -2579,12 +2588,12 @@
      "best": "3,444"
     },
     "daily_tens": {
-     "played": 4,
-     "firsts": 1,
+     "played": 5,
+     "firsts": 2,
      "wins": 1,
      "points": 3,
-     "place_sum": 12,
-     "best": "8/10"
+     "place_sum": 13,
+     "best": "9/10"
     },
     "tightrope": {
      "played": 4,
