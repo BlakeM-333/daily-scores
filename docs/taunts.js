@@ -14,12 +14,17 @@ window.Taunts=(()=>{
  const clock=new Intl.DateTimeFormat("sv-SE",{timeZone:"America/Chicago",year:"numeric",month:"2-digit",day:"2-digit"});
  const today=()=>clock.format(new Date());
  let client,log=[],ready=false,version=0,busy=false,day=today(),shown="",timer;
- const modal=node("dialog","taunt-modal"),body=node("div"),open=node("button","taunt-open","✦ Champion taunts");
+ const modal=node("dialog","taunt-modal"),body=node("div"),open=node("button","taunt-open","Champion Taunts");
  modal.setAttribute("aria-label","Champion taunts");
  open.setAttribute("aria-haspopup","dialog");
  open.setAttribute("aria-label","Champion taunts");
  function button(label,fn,cls=""){const b=node("button",cls,label);b.type="button";b.onclick=fn;return b}
- modal.append(button("Close ×",()=>modal.close(),"taunt-close"),body);
+ const close=button("×",()=>modal.close(),"taunt-close");
+ close.setAttribute("aria-label","Close taunts");
+ modal.append(close,body);
+ body.className="taunt-body";
+ const icon=node("span","taunt-icon");icon.setAttribute("aria-hidden","true");open.prepend(icon);
+
  const name=k=>k==="all"?"Everyone":state.data.profiles[k]?.name||"Adventurer";
  const events=(k,d=day)=>log.filter(e=>e.actor===k&&e.day===d);
  function adjust(data,d){
@@ -96,13 +101,23 @@ window.Taunts=(()=>{
   const me=rows.find(r=>r.profile_key===key);
   const mine=practice?[]:events(key);
   const canTalk=!mine.some(e=>e.speech);
-  body.replaceChildren(node("h2",null,practice?"Taunt test":"Champion taunts"),
-    node("p",null,practice?"Sample standings · No points spent":"First place can send one speech bubble a day for 1 point. Messages expire at midnight Central."));
+  body.replaceChildren(node("h2",null,practice?"Taunt test":"Champion taunts"));
+  const leader=rows.find(r=>r.place===1);
+  const banner=node("div","taunt-leader"),info=node("div");
+  const leaders=rows.filter(r=>r.place===1);
+  if(leader)banner.append(avatar(leader.name,""));
+  info.append(node("small",null,practice?"Sample scores":leaders.length>1?"Tied for first":"Current leader"),
+   node("strong",null,leaders.map(r=>r.name).join(" & ")||"Awaiting scores"));
+  banner.append(info,node("span",null,practice?"Free":"1 pt"));
+  body.append(banner,node("p","taunt-rule",practice?"Practice only. No points will be spent.":"First place can send one bubble per day. Messages expire at midnight Central."));
+  const footer=()=>body.append(node("small","taunt-soon","Animations in development"),history(),tools);
   if(!practice){
-   body.append(node("small","taunt-roadmap","Animations · In development"));
-   body.append(history());
-   const reason=!ready?"History unavailable. Reopen to retry.":!key?"Sign in with Discord to spend points.":state.data.today!==day||questIdentity.day!==day?"Waiting for today’s standings.":me?.place!==1?"Take first place to taunt.":me.points<1?"You need at least one point.":!canTalk?"You’ve used today’s speech bubble.":"";
-   if(reason){body.append(node("p",null,reason));if(!key)body.append(button("Sign in with Discord",()=>{modal.close();q("roll-login").click()}));body.append(tools);return}
+   const reason=!ready?"History unavailable. Reopen to retry.":!key?"":state.data.today!==day||questIdentity.day!==day?"Waiting for today’s standings.":me?.place!==1?"Take first place to send a taunt.":!canTalk?"You’ve used today’s speech bubble.":me.points<1?"You need at least one point.":"";
+   if(reason||!key){
+    if(reason)body.append(node("p","taunt-status",reason));
+    if(!key)body.append(button("Sign in with Discord",()=>{modal.close();q("roll-login").click()},"taunt-buy"));
+    footer();return;
+   }
   }else body.append(button("Exit test",()=>studio()));
   const target=node("select"),kind=node("select"),input=node("input"),summary=node("div","taunt-total"),preview=node("div");
   function field(label,control){
@@ -130,7 +145,7 @@ window.Taunts=(()=>{
   const action=button(practice?"Show test bubble":"Review taunt",review,"taunt-buy");
   const draft=()=>({actor:key,target:target.value,speech:input.value.trim(),gesture:false,cost:1,day});
   const result=RollView.project(rows.map(r=>r===me?{...r,points:r.points-1}:r),new Map()).find(r=>r.profile_key===key);
-  summary.textContent=me.points+" → "+result.points+" pts   ·   #1 → #"+result.place;
+  summary.append(node("span",null,"Points  "+me.points+" → "+result.points),node("span",null,"Rank  #1 → #"+result.place));
   function update(){
    preview.replaceChildren();
    count.textContent=input.value.length+" / 40";
@@ -158,18 +173,19 @@ window.Taunts=(()=>{
      }finally{busy=false}
     },"taunt-buy"));
   }
-  body.querySelector(".taunt-roadmap")?.remove();
+
   target.onchange=()=>{populate();update()};
   kind.onchange=input.oninput=update;
   body.append(field("Target",target),field("Taunt",kind),
-   node("small","taunt-soon","Animations · In development"),
+
    message,count,summary,action,preview);
-  if(!practice)body.append(tools);
+  if(!practice)footer();
   update();if(edit)input.focus();
  }
  function connect(c){
   client=c;document.body.append(modal);
-  document.querySelector(".arena-actions").append(open,stage);
+  const actions=node("div","taunt-actions"),roll=q("daily-roll-action");
+  roll.before(actions);actions.append(roll,open);document.body.append(stage);
   open.onclick=async()=>{if(busy)return;stop();body.replaceChildren(node("p",null,"Loading…"));modal.showModal();await refresh();studio()};
   document.addEventListener("scoreboard:render",show);
   function reset(){

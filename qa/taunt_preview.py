@@ -11,7 +11,7 @@ rows=[dict(name=v['name'],profile_key=k,points=15 if k==hero else 14-i,place=1 i
 data.update(today=day,days={day:dict(overall=rows,games={})})
 with sync_playwright() as pw:
  b=pw.chromium.launch(args=['--no-sandbox'])
- for width in (390,1280):
+ for width in (320,390,1280):
   p=b.new_page(viewport=dict(width=width,height=844))
   p.set_default_timeout(3000)
   errors=[]
@@ -36,6 +36,11 @@ with sync_playwright() as pw:
    }})
   }""",[hero,day])
   def click(s):p.get_by_role('button',name=s,exact=True).click()
+  assert p.locator('.taunt-open').bounding_box()['height']>=44
+  click('Champion taunts')
+  assert p.locator('.taunt-leader').is_visible()
+  assert p.evaluate('document.querySelector(".taunt-modal").scrollWidth<=document.querySelector(".taunt-modal").clientWidth')
+  click('Close taunts')
   click('Champion taunts')
   assert not p.get_by_text('Test with sample scores').is_visible()
   p.locator('.taunt-tools summary').click()
