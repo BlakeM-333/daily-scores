@@ -30,3 +30,6 @@
 .taunt-total{font-variant-numeric:tabular-nums;margin:6px auto}
 .taunt-modal .taunt-buy{min-height:44px;min-width:55%}
 .taunt-modal button:focus-visible,.taunt-open:focus-visible{outline:3px solid #91dcff;outline-offset:2px}
+
+.taunt-modal [hidden]{display:none!important}
+.taunt-tools summary{font-size:13px}

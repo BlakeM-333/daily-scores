@@ -37,28 +37,39 @@ with sync_playwright() as pw:
   }""",[hero,day])
   def click(s):p.get_by_role('button',name=s,exact=True).click()
   click('Champion taunts')
-  click('Try a free rehearsal')
+  assert not p.get_by_text('Test with sample scores').is_visible()
+  p.locator('.taunt-tools summary').click()
+  click('Test with sample scores')
   kind=p.get_by_label('Taunt',exact=True)
-  assert kind.input_value()=='speech'
+  assert kind.input_value()==''
+  kind.select_option('speech')
   assert kind.locator('option:disabled').all_text_contents()==['Double Trouble']
   p.get_by_label('Message',exact=True).fill('Hello everyone')
-  click('Preview bubble')
+  click('Show test bubble')
   assert p.locator('blockquote').inner_text()=='Hello everyone'
   assert not p.evaluate('calls')
-  click('Back to live standings')
-  assert p.get_by_role('button',name='Review · 1 pt').is_disabled()
+  click('Exit test')
+  assert p.get_by_role('button',name='Review taunt').is_disabled()
+  assert kind.input_value()==''
+  assert not p.get_by_label('Message',exact=True).is_visible()
+  kind.select_option('speech')
+  p.get_by_label('Message',exact=True).fill('draft')
   p.get_by_label('Target',exact=True).select_option(index=1)
+  assert kind.input_value()==''
+  assert p.get_by_role('button',name='Review taunt').is_disabled()
+  assert not p.evaluate('calls')
+  kind.select_option('speech')
   assert kind.locator('option:disabled').all_text_contents()==['Special Delivery']
   p.get_by_label('Message',exact=True).fill('<b>test</b>')
-  click('Review · 1 pt')
+  click('Review taunt')
   click('Edit')
   assert p.get_by_label('Message',exact=True).input_value()=='<b>test</b>'
-  click('Review · 1 pt')
+  click('Review taunt')
   assert p.locator('blockquote').inner_text()=='<b>test</b>'
   assert p.evaluate('document.querySelector(".taunt-modal").scrollWidth<=document.querySelector(".taunt-modal").clientWidth')
   click('Spend 1 point')
   click('Back')
-  p.locator('.taunt-modal summary').click()
+  p.locator('.taunt-modal summary').filter(has_text='Taunt history').click()
   click('Replay')
   click('Back')
   assert p.evaluate('calls')==1
