@@ -23,21 +23,30 @@
    "overall": [
     {
      "place": 1,
+     "name": "bettergod",
+     "profile_key": "d45242a7ccd6dc47ee58eba1",
+     "points": 4,
+     "games": 8,
+     "counted": 4,
+     "roll": 384
+    },
+    {
+     "place": 2,
      "name": "badgerjahr",
      "profile_key": "a84bb342064bf9ef07fe5520",
      "points": 3,
-     "games": 9,
+     "games": 10,
      "counted": 4,
      "roll": null
     },
     {
      "place": 2,
-     "name": "bettergod",
-     "profile_key": "d45242a7ccd6dc47ee58eba1",
-     "points": 2,
-     "games": 7,
-     "counted": 4,
-     "roll": 384
+     "name": "BigTurkey18",
+     "profile_key": "22adae45a088922f9730f7e0",
+     "points": 3,
+     "games": 2,
+     "counted": 2,
+     "roll": null
     }
    ],
    "roll_status": "provisional",
@@ -61,13 +70,20 @@
     "maptap": [
      {
       "place": 1,
+      "name": "BigTurkey18",
+      "profile_key": "22adae45a088922f9730f7e0",
+      "score": "829",
+      "points": 2
+     },
+     {
+      "place": 2,
       "name": "badgerjahr",
       "profile_key": "a84bb342064bf9ef07fe5520",
       "score": "763",
       "points": 1
      },
      {
-      "place": 2,
+      "place": 3,
       "name": "bettergod",
       "profile_key": "d45242a7ccd6dc47ee58eba1",
       "score": "733",
@@ -103,6 +119,29 @@
       "name": "bettergod",
       "profile_key": "d45242a7ccd6dc47ee58eba1",
       "score": "0 hints (-1)",
+      "points": 0
+     }
+    ],
+    "draw_the_plot": [
+     {
+      "place": 1,
+      "name": "bettergod",
+      "profile_key": "d45242a7ccd6dc47ee58eba1",
+      "score": "2,651",
+      "points": 2
+     },
+     {
+      "place": 2,
+      "name": "BigTurkey18",
+      "profile_key": "22adae45a088922f9730f7e0",
+      "score": "2,180",
+      "points": 1
+     },
+     {
+      "place": 3,
+      "name": "badgerjahr",
+      "profile_key": "a84bb342064bf9ef07fe5520",
+      "score": "2,119",
       "points": 0
      }
     ],
@@ -1724,15 +1763,15 @@
    "profile_key": "74950f186eaeb0c5110b82d3"
   },
   {
-   "points": 29,
+   "points": 31,
    "days": 5,
    "wins": 1,
    "name": "bettergod",
    "profile_key": "d45242a7ccd6dc47ee58eba1"
   },
   {
-   "points": 27,
-   "days": 3,
+   "points": 30,
+   "days": 4,
    "wins": 1,
    "name": "BigTurkey18",
    "profile_key": "22adae45a088922f9730f7e0"
@@ -1947,8 +1986,8 @@
     {
      "date": "2026-12-15",
      "points": 3,
-     "place": 1,
-     "games": 9,
+     "place": 2,
+     "games": 10,
      "roll": null,
      "finalized": false,
      "win": false
@@ -1965,10 +2004,10 @@
     },
     "maptap": {
      "played": 6,
-     "firsts": 2,
-     "wins": 2,
+     "firsts": 1,
+     "wins": 1,
      "points": 8,
-     "place_sum": 15,
+     "place_sum": 16,
      "best": "895"
     },
     "minute_cryptic": {
@@ -1980,11 +2019,11 @@
      "best": "0 hints (-1)"
     },
     "draw_the_plot": {
-     "played": 4,
+     "played": 5,
      "firsts": 1,
      "wins": 1,
      "points": 4,
-     "place_sum": 12,
+     "place_sum": 15,
      "best": "3,782"
     },
     "daily_tens": {
@@ -2194,9 +2233,9 @@
     },
     {
      "date": "2026-12-15",
-     "points": 2,
-     "place": 2,
-     "games": 7,
+     "points": 4,
+     "place": 1,
+     "games": 8,
      "roll": 384,
      "finalized": false,
      "win": false
@@ -2216,7 +2255,7 @@
      "firsts": 1,
      "wins": 1,
      "points": 5,
-     "place_sum": 14,
+     "place_sum": 15,
      "best": "928"
     },
     "krillion": {
@@ -2236,11 +2275,11 @@
      "best": "0 hints (-1)"
     },
     "draw_the_plot": {
-     "played": 2,
-     "firsts": 0,
-     "wins": 0,
-     "points": 4,
-     "place_sum": 4,
+     "played": 3,
+     "firsts": 1,
+     "wins": 1,
+     "points": 6,
+     "place_sum": 5,
      "best": "3,444"
     },
     "daily_tens": {
@@ -2298,6 +2337,15 @@
      "roll": 64,
      "finalized": true,
      "win": true
+    },
+    {
+     "date": "2026-12-15",
+     "points": 3,
+     "place": 2,
+     "games": 2,
+     "roll": null,
+     "finalized": false,
+     "win": false
     }
    ],
    "games": {
@@ -2310,11 +2358,11 @@
      "best": "3/6"
     },
     "maptap": {
-     "played": 3,
-     "firsts": 1,
-     "wins": 1,
-     "points": 6,
-     "place_sum": 7,
+     "played": 4,
+     "firsts": 2,
+     "wins": 2,
+     "points": 8,
+     "place_sum": 8,
      "best": "874"
     },
     "krillion": {
@@ -2334,11 +2382,11 @@
      "best": "2 hints (+1)"
     },
     "draw_the_plot": {
-     "played": 3,
+     "played": 4,
      "firsts": 1,
      "wins": 1,
-     "points": 5,
-     "place_sum": 5,
+     "points": 6,
+     "place_sum": 7,
      "best": "4,269"
     },
     "daily_tens": {
