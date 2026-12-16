@@ -53,7 +53,7 @@ class OverallRow:
     roll: int | None = None
 
 
-def rank_overall(per_game: dict[str, list[Placed]], best_n: int = 4, rolls: dict[str, int] | None = None) -> list[OverallRow]:
+def rank_overall(per_game: dict[str, list[Placed]], best_n: int = 4, rolls: dict[str, int] | None = None, *, taunt_costs: dict[str, int] | None = None) -> list[OverallRow]:
     scores: dict[int, list[int]] = defaultdict(list)
     names: dict[int, str] = {}
     for placed in per_game.values():
@@ -62,6 +62,14 @@ def rank_overall(per_game: dict[str, list[Placed]], best_n: int = 4, rolls: dict
             names[p.entry.user_id] = p.entry.name
     totals = {u: sum(sorted(pts, reverse=True)[:best_n]) for u, pts in scores.items()}
     from profiles import profile_key
+    # Costs are the authoritative daily totals by profile key, never message text.
+    # Recompute from gross points on every refresh so a replay cannot charge twice.
+    if taunt_costs:
+        for user in totals:
+            cost = taunt_costs.get(profile_key(user), 0)
+            if type(cost) is not int or not 0 <= cost <= 2 or cost > totals[user]:
+                raise ValueError("Invalid daily taunt deduction")
+            totals[user] -= cost
     rolls = rolls or {}
     keys = {u: (totals[u], rolls.get(profile_key(u), 0)) for u in totals}
     ordered = sorted(totals, key=lambda u: (-keys[u][0], -keys[u][1], names[u].lower()))
