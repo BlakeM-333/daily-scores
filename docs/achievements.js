@@ -4,7 +4,7 @@ function renderAchievements(p,full,career,key){
  const root=q("profile-achievements");
  if(!root)return;
  if(key!==achievementProfile){achievementProfile=key;achievementFilter="all";achievementSignature="";}
- const awards=Achievements.evaluate({history:p.history,career,full,key,data:state.data,live:liveRollView});
+ const awards=Achievements.evaluate({history:p.history,career,full,key,data:state.data,live:liveRollView}).concat(window.Taunts?.awards?.(key)||[]);
  const totalEarned=awards.filter(a=>a.earned).length;
  q("profile-awards-count").textContent=totalEarned+" / "+awards.length+" unlocked";q("profile-awards-progress").max=awards.length;q("profile-awards-progress").value=totalEarned;
  const signature=JSON.stringify([key,achievementFilter,awards]);if(signature===achievementSignature&&root.children.length)return;achievementSignature=signature;

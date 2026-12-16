@@ -198,5 +198,6 @@ window.Taunts=(()=>{
   setInterval(()=>{if(!document.hidden&&!busy)refresh()},30000);
   show();refresh();
  }
- return {connect,adjust};
+ function awards(key){return key&&key===questIdentity?.key?TauntAwards.earned(key,state.data,log):[]}
+ return {connect,adjust,awards};
 })();

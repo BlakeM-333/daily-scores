@@ -1,0 +1,33 @@
+"use strict";
+const assert=require("node:assert/strict"),T=require("./docs/taunt-awards");
+const date="2026-12-16",sent=date+"T15:00:00Z";
+const event={actor:"a",target:"all",day:date,sent,cost:1};
+const victim={...event,actor:"b",target:"a"};
+const row=(points,place,roll=null)=>({date,points,place,roll,finalized:true,win:place===1&&points>0});
+function check(a,b,events,expected,today="2026-12-17"){
+ const data={today,profiles:{a:{history:[a].flat()},b:{history:[b].flat()}}};
+ assert.deepEqual(T.earned("a",data,events).map(r=>r.id.slice(6)).sort(),expected.sort());
+ assert.deepEqual(T.earned("outsider",data,events),[]);
+}
+check(row(4,2,50),row(5,1,40),[event],["costly","enemy"]);
+check(row(4,2,20),row(5,1,40),[event],["enemy"]);
+check(row(4,2,10),row(4,1,20),[{...event,target:"b"}],["costly"]);
+check(row(6,1),row(5,2),[event],["margin"]);
+check(row(6,1,77),row(6,2,76),[event],["calculated"]);
+check(row(6,1,77),row(6,1,77),[event],[]);
+check(row(6,1),row(4,2),[victim],["revenge"]);
+check(row(6,1),row(4,2),[{...victim,target:"all"}],[]);
+check(row(6,1),row(4,2),[{...event,first_loss:date+"T15:15:00Z"}],["karma","laugh"]);
+check(row(6,1),row(4,2),[{...event,first_loss:date+"T15:15:01Z"}],["laugh"]);
+check(row(6,1),row(5,2),[{...event,first_loss:sent}],["karma"],date);
+check({...row(6,1),finalized:false},row(5,2),[event,victim],[]);
+const days=Array.from({length:25},(_,i)=>new Date(Date.UTC(2026,10,1+i)).toISOString().slice(0,10));
+const many=(e,n)=>days.slice(0,n).map(day=>({...e,day}));
+check([],[],many(event,24),[]);
+check([],[],many(event,25),["hater"]);
+check([],[],many(victim,4),[]);
+check([],[],many(victim,5),["rent"]);
+const history=(n,r)=>days.slice(0,n).map(date=>({...r,date}));
+check(history(3,row(4,1)),history(3,row(3,2)),many(victim,3),["unbothered","revenge"]);
+check(history(2,row(4,1)),history(2,row(3,2)),many(victim,3),["revenge"]);
+console.log("All ten hidden taunt award rules passed");

@@ -1,6 +1,8 @@
 "use strict";
 let questIdentity=null,questFilter="remaining",questSignature="",breakdownDate="",expandedBreakdowns=new Set();
-function setQuestIdentity(key,name,roll,day){questIdentity=key?{key,name,roll,day}:null;renderQuest();}
+function setQuestIdentity(key,name,roll,day){questIdentity=key?{key,name,roll,day}:null;renderQuest();
+ if(activeProfile){const {p,full,career}=resolveProfile(activeProfile);renderAchievements(p,full,career,activeProfile.profile_key||null)}
+}
 function questIcon(game){return leagueGameIcon(game,"quest-icon");}
 function renderQuest(){
  const panel=q("quest-log");if(!panel||!state.data)return;
