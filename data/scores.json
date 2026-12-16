@@ -1815,28 +1815,6 @@
   "created_at": "2026-12-15T03:54:49.386000+00:00"
  },
  {
-  "message_id": "1582247844310679748",
-  "user_id": "692181004135432262",
-  "user_name": "BigTurkey18",
-  "game": "grey_is_odd",
-  "game_date": "2026-12-14",
-  "rank_key": 326,
-  "rank_key2": 1,
-  "display": "5:26",
-  "created_at": "2026-12-15T04:08:02.827000+00:00"
- },
- {
-  "message_id": "1582266284265967618",
-  "user_id": "321143647171117056",
-  "user_name": "badgerjahr",
-  "game": "grey_is_odd",
-  "game_date": "2026-12-14",
-  "rank_key": 854,
-  "rank_key2": 0,
-  "display": "14:14",
-  "created_at": "2026-12-15T05:21:19.255000+00:00"
- },
- {
   "message_id": "1582262443684659302",
   "user_id": "321143647171117056",
   "user_name": "badgerjahr",
@@ -2396,16 +2374,5 @@
   "rank_key2": 0,
   "display": "2:32",
   "created_at": "2026-12-16T03:39:49.492000+00:00"
- },
- {
-  "message_id": "1582608320215384198",
-  "user_id": "692181004135432262",
-  "user_name": "BigTurkey18",
-  "game": "grey_is_odd",
-  "game_date": "2026-12-15",
-  "rank_key": 109,
-  "rank_key2": 0,
-  "display": "1:49",
-  "created_at": "2026-12-16T04:00:26.980000+00:00"
  }
 ]
