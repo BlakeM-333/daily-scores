@@ -26,7 +26,7 @@
      "place": 1,
      "name": "bettergod",
      "profile_key": "d45242a7ccd6dc47ee58eba1",
-     "points": 2,
+     "points": 3,
      "games": 4,
      "counted": 4,
      "roll": 127
@@ -35,7 +35,7 @@
      "place": 2,
      "name": "badgerjahr",
      "profile_key": "a84bb342064bf9ef07fe5520",
-     "points": 1,
+     "points": 2,
      "games": 8,
      "counted": 4,
      "roll": null
@@ -44,9 +44,9 @@
      "place": 3,
      "name": "DattBoxx",
      "profile_key": "74950f186eaeb0c5110b82d3",
-     "points": 0,
-     "games": 1,
-     "counted": 1,
+     "points": 1,
+     "games": 4,
+     "counted": 4,
      "roll": null
     }
    ],
@@ -74,10 +74,17 @@
       "name": "badgerjahr",
       "profile_key": "a84bb342064bf9ef07fe5520",
       "score": "864",
-      "points": 1
+      "points": 2
      },
      {
       "place": 2,
+      "name": "DattBoxx",
+      "profile_key": "74950f186eaeb0c5110b82d3",
+      "score": "828",
+      "points": 1
+     },
+     {
+      "place": 3,
       "name": "bettergod",
       "profile_key": "d45242a7ccd6dc47ee58eba1",
       "score": "797",
@@ -143,12 +150,28 @@
       "points": 0
      }
     ],
+    "strands": [
+     {
+      "place": 1,
+      "name": "DattBoxx",
+      "profile_key": "74950f186eaeb0c5110b82d3",
+      "score": "0 hints",
+      "points": 0
+     }
+    ],
     "connections": [
      {
       "place": 1,
       "name": "bettergod",
       "profile_key": "d45242a7ccd6dc47ee58eba1",
       "score": "3 mistakes",
+      "points": 1
+     },
+     {
+      "place": 2,
+      "name": "DattBoxx",
+      "profile_key": "74950f186eaeb0c5110b82d3",
+      "score": "Failed (0/4 groups)",
       "points": 0
      }
     ],
@@ -2129,21 +2152,21 @@
    "profile_key": "3d26f99cc9c377b12748e505"
   },
   {
-   "points": 52,
+   "points": 53,
    "days": 7,
    "wins": 1,
    "name": "badgerjahr",
    "profile_key": "a84bb342064bf9ef07fe5520"
   },
   {
-   "points": 45,
+   "points": 46,
    "days": 8,
    "wins": 0,
    "name": "DattBoxx",
    "profile_key": "74950f186eaeb0c5110b82d3"
   },
   {
-   "points": 40,
+   "points": 41,
    "days": 6,
    "wins": 1,
    "name": "bettergod",
@@ -2226,9 +2249,9 @@
     },
     {
      "date": "2026-12-16",
-     "points": 0,
+     "points": 1,
      "place": 3,
-     "games": 1,
+     "games": 4,
      "roll": null,
      "finalized": false,
      "win": false
@@ -2244,11 +2267,11 @@
      "best": "3/6*"
     },
     "maptap": {
-     "played": 6,
+     "played": 7,
      "firsts": 1,
      "wins": 0,
-     "points": 6,
-     "place_sum": 16,
+     "points": 7,
+     "place_sum": 18,
      "best": "912"
     },
     "minute_cryptic": {
@@ -2308,19 +2331,19 @@
      "best": "1,840"
     },
     "strands": {
-     "played": 3,
-     "firsts": 3,
+     "played": 4,
+     "firsts": 4,
      "wins": 3,
      "points": 4,
-     "place_sum": 3,
+     "place_sum": 4,
      "best": "0 hints"
     },
     "connections": {
-     "played": 2,
+     "played": 3,
      "firsts": 0,
      "wins": 0,
      "points": 0,
-     "place_sum": 4,
+     "place_sum": 6,
      "best": "3 mistakes"
     },
     "nyt_midi": {
@@ -2400,7 +2423,7 @@
     },
     {
      "date": "2026-12-16",
-     "points": 1,
+     "points": 2,
      "place": 2,
      "games": 8,
      "roll": null,
@@ -2421,7 +2444,7 @@
      "played": 7,
      "firsts": 2,
      "wins": 2,
-     "points": 9,
+     "points": 10,
      "place_sum": 19,
      "best": "895"
     },
@@ -2674,7 +2697,7 @@
     },
     {
      "date": "2026-12-16",
-     "points": 2,
+     "points": 3,
      "place": 1,
      "games": 4,
      "roll": 127,
@@ -2696,7 +2719,7 @@
      "firsts": 1,
      "wins": 1,
      "points": 5,
-     "place_sum": 19,
+     "place_sum": 20,
      "best": "928"
     },
     "krillion": {
@@ -2766,8 +2789,8 @@
     "connections": {
      "played": 2,
      "firsts": 2,
-     "wins": 1,
-     "points": 2,
+     "wins": 2,
+     "points": 3,
      "place_sum": 2,
      "best": "3 mistakes"
     }
