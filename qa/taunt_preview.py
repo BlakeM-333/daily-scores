@@ -15,7 +15,7 @@ with sync_playwright() as pw:
   p=b.new_page(viewport=dict(width=width,height=844))
   p.set_default_timeout(3000)
   errors=[]
-  p.on('pageerror',lambda e:errors.append(str([key,day,dev])))
+  p.on('pageerror',lambda e:errors.append(str(e)))
   def serve(r):
    file=r.request.url.split('?')[0].split('/')[-1] or 'index.html'
    if file=='data.json':return r.fulfill(json=data)
@@ -25,7 +25,7 @@ with sync_playwright() as pw:
   p.route('**/*',serve)
   p.goto('https://localhost/')
   p.wait_for_function('state.data!==null')
-  p.evaluate("""([key,day])=>{
+  p.evaluate("""([key,day,dev])=>{
    setQuestIdentity(key,'DattBoxx',null,day);
    window.calls=0;let events=[];
    Taunts.connect({rpc:async(n,a)=>{
