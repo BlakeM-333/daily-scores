@@ -16,6 +16,7 @@ async function mount(page,{signed=true,saved=null}={}){
   window.supabase={createClient:()=>({auth:{getSession:async()=>({data:{session:qa.signed?{user:{id:'synthetic-qa'}}:null},error:null}),onAuthStateChange:fn=>qa.authEvents.push(fn),signOut:async()=>{qa.signed=false;qa.authEvents.forEach(fn=>fn());return {error:null};},signInWithOAuth:async()=>{qa.signed=true;qa.authEvents.forEach(fn=>fn());return {error:null};}},rpc:async(name,args)=>{
    qa.rpcCalls.push(name);if(qa.fail)return {error:{message:'Synthetic outage'},data:null};
    if(name==='daily_roll_status')return {error:null,data:qa.signed?[record(qa.day,qa.rolls[qa.day]??null)]:[]};
+   if(name==='fortune_history')return {data:qa.fortune??{count:0,rows:[]},error:null};
    if(name==='daily_roll_results')return {error:null,data:qa.rolls[args.p_date]===undefined?[]:[record(args.p_date,qa.rolls[args.p_date])]};
    if(name==='submit_daily_roll'&&qa.signed){qa.writes++;qa.rolls[qa.day]??=318;return {error:null,data:[record(qa.day,qa.rolls[qa.day])]};}
    return {error:{message:'Unexpected RPC'},data:null};

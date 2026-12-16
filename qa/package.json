@@ -1,7 +1,7 @@
 {
   "private": true,
   "scripts": {
-    "test": "playwright test --config=playwright.config.js"
+    "test": "node ../test_fortune.js && playwright test --config=playwright.config.js"
   },
   "devDependencies": {
     "@playwright/test": "1.57.0"
