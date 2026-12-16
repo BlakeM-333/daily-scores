@@ -51,4 +51,19 @@ class TauntScoring(unittest.TestCase):
         self.assertEqual((rows[1]["gross"], rows[1]["points"]), (2,1))
         self.assertEqual(export["profiles"][self.a]["history"][0]["points"], 1)
         self.assertEqual(next(r["points"] for r in export["all_time"] if r["profile_key"]==self.a), 1)
-        self.assertIn("Text Taunt −1", recap_embed(scores, day, rolls, costs)["fields"][0]["value"])
+        self.assertIn("Taunts −1", recap_embed(scores, day, rolls, costs)["fields"][0]["value"])
+
+    def test_combined_and_separate_receipts(self):
+        import os
+        from unittest.mock import patch
+        with patch.dict(os.environ, DISCORD_TOKEN='test', CHANNEL_ID='test'):
+            from run import taunt_costs
+        with patch('run.requests.post') as post:
+            day='2026-12-16'
+            for costs in ([1,1],[2],[1,2]):
+                post.return_value.json.return_value=[dict(actor=self.a,day=day,cost=c) for c in costs]
+                if sum(costs)>2:
+                    with self.assertRaises(ValueError):
+                        taunt_costs('https://example.invalid','test')
+                else:
+                    self.assertEqual(taunt_costs('https://example.invalid','test'),{day:{self.a:2}})

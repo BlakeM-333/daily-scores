@@ -46,3 +46,6 @@ body:has(.taunt-modal[open]){overflow:hidden}
 .taunt-cast>img{max-height:174px;width:60%;height:174px;object-fit:contain;object-position:center bottom}
 .taunt-targets{display:grid;grid-template-columns:repeat(2,minmax(0,44px));gap:3px}
 .taunt-targets img.avatar{width:100%;height:auto}
+/* Frame the approved 480px GIF around the performer and keep the live target portraits. */
+.chicken-window{position:relative;width:min(60%,182px);aspect-ratio:190/266;overflow:hidden;display:grid;place-items:center;border-radius:6px}
+.chicken-window .chicken-film{position:absolute;width:252.632%;height:auto;max-width:none;left:-76.316%;top:-12.782%;margin:0}

@@ -11,7 +11,12 @@ rows=[dict(name=v['name'],profile_key=k,points=15 if k==hero else 14-i,place=1 i
 data.update(today=day,days={day:dict(overall=rows,games={})})
 with sync_playwright() as pw:
  b=pw.chromium.launch(args=['--no-sandbox'])
- for width in (320,390,1280,375):
+ for width in (320,390,1280,375,360,414):
+  dance=width in (360,414)
+  if dance:
+   hero="d45242a7ccd6dc47ee58eba1"
+   for row in rows:
+    row.update(points=15 if row["profile_key"]==hero else 10,place=1 if row["profile_key"]==hero else 2)
   p=b.new_page(viewport=dict(width=width,height=844))
   p.set_default_timeout(3000)
   errors=[]
@@ -30,6 +35,10 @@ with sync_playwright() as pw:
    window.calls=0;let events=[];
    Taunts.connect({rpc:async(n,a)=>{
     if(n==='buy_taunt'){
+     if(key==='d45242a7ccd6dc47ee58eba1'){
+      calls++;events.push({actor:key,day,cost:Number(a.p_gesture)+Number(!!a.p_speech),target:a.p_target,speech:a.p_speech,gesture:a.p_gesture,sent:day+'T14:00:0'+calls+'Z'})
+      return {data:events.slice()}
+     }
      if(a.p_gesture||!a.p_speech)throw Error('invalid purchase');calls++;events=[{actor:key,day,cost:1,target:a.p_target,speech:a.p_speech,gesture:a.p_gesture,sent:'2026-12-16T14:00:00Z',first_loss:'2026-12-16T14:01:00Z'}]
     }
     return {data:events}
@@ -44,6 +53,36 @@ with sync_playwright() as pw:
   click('Close taunts')
   click('Champion taunts')
   assert not p.get_by_text('Test with sample scores').is_visible()
+  if dance:
+   kind=p.get_by_label('Taunt',exact=True)
+   assert kind.input_value()==''
+   if width==360:p.get_by_label('Target',exact=True).select_option(index=1)
+   kind.select_option('both' if width==414 else 'chicken')
+   if width==414:p.get_by_label('Message',exact=True).fill('Cluck')
+   else:assert not p.get_by_label('Message',exact=True).is_visible()
+   click('Review taunt')
+   p.wait_for_function("document.querySelector('.chicken-film')?.naturalWidth===480")
+   assert p.evaluate('calls')==0
+   click('Spend 2 points' if width==414 else 'Spend 1 point')
+   click('Back')
+   if width==360:
+    assert kind.locator('option[value=chicken]').count()==0
+    assert p.get_by_label('Target',exact=True).is_disabled()
+    kind.select_option('speech')
+    p.get_by_label('Message',exact=True).fill('Cluck')
+    click('Review taunt')
+    click('Spend 1 point')
+    click('Back')
+   p.locator('.taunt-modal summary').filter(has_text='Taunt history').click()
+   p.get_by_role('button',name='Replay',exact=True).first.click()
+   p.wait_for_function("document.querySelector('.chicken-film')?.naturalWidth===480")
+   assert p.evaluate('calls')==(1 if width==414 else 2)
+   assert p.evaluate('k=>visibleDay().overall.find(r=>r.profile_key===k).points',hero)==13
+   assert not errors,errors
+   print('Chicken passed',width)
+   p.close()
+   continue
+  assert not p.locator('option[value=chicken]').count()
   if width==375:
    assert not p.locator('.taunt-tools').count()
    assert p.get_by_label('Taunt',exact=True).input_value()==''

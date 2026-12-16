@@ -1,9 +1,12 @@
 "use strict";
 window.Taunts=(()=>{
+ const chicken="d45242a7ccd6dc47ee58eba1";
  const hero="74950f186eaeb0c5110b82d3";
  // Stable IDs allow several variants per target type. Null actor means league-wide.
  const catalog=[
   {id:"speech",label:"Text Taunt",scope:"both",actor:null},
+  {id:"chicken",label:"Chicken Taunt · 1 pt",scope:"both",actor:chicken},
+  {id:"both",label:"Chicken + Text · 2 pts",scope:"both",actor:chicken},
   {id:"delivery",label:"Special Delivery",scope:"one",actor:hero,file:"delivery.webp"},
   {id:"double",label:"Double Trouble",scope:"all",actor:hero,file:"double.webp"}
  ];
@@ -41,7 +44,19 @@ window.Taunts=(()=>{
   frame.append(node("strong",null,name(e.actor)+" → "+name(e.target)));
   if(e.speech)frame.append(node("blockquote",null,e.speech));
   const cast=node("div","taunt-cast");
-  cast.append(avatar(name(e.actor),"","podium"));
+  if(e.gesture&&e.actor===chicken){
+   const crop=node("div","chicken-window");
+   const play=()=>{
+    const film=node("img","chicken-film");
+    film.alt="bettergod performing the Chicken Taunt";
+    film.onerror=()=>crop.replaceChildren(node("span",null,"Animation unavailable"));
+    film.src="chicken.gif?play="+Date.now();
+    crop.replaceChildren(film);
+   };
+   if(matchMedia("(prefers-reduced-motion: reduce)").matches)crop.append(button("Play Chicken Taunt",play));
+   else play();
+   cast.append(crop);
+  }else cast.append(avatar(name(e.actor),"","podium"));
   const targets=node("div","taunt-targets");
   for(const key of e.target==="all"?Object.keys(state.data.profiles).filter(k=>k!==e.actor):[e.target])
     targets.append(avatar(name(key),name(key)));
@@ -55,14 +70,19 @@ window.Taunts=(()=>{
   open.hidden=state.view!=="today"||!state.data;
   if(open.hidden||state.data.today!==day||!ready){stop();return}
   const leaders=visibleDay().overall.filter(r=>r.place===1).map(r=>r.profile_key);
-  const list=log.filter(e=>e.day===day&&e.speech&&leaders.includes(e.actor));
+  const list=[];
+  for(const e of log.filter(e=>e.day===day&&(e.speech||e.gesture)&&leaders.includes(e.actor))){
+   const prior=list.find(t=>t.actor===e.actor&&t.target===e.target);
+   if(prior){prior.gesture||=e.gesture;prior.speech||=e.speech;prior.sent+=":"+e.sent}
+   else list.push({...e});
+  }
   const id=list.map(e=>e.sent).join();
   if(id===shown)return;
   shown=id;stop();
   if(!list.length||modal.open||matchMedia("(prefers-reduced-motion: reduce)").matches)return;
   const play=()=>{const e=list.pop();if(!e)return stop();
    stage.replaceChildren(scene(e),button("Skip",stop));
-   timer=setTimeout(play,5000)};
+   timer=setTimeout(play,e.gesture?5800:5000)};
   play();
  }
  function accept(rows){
@@ -85,10 +105,10 @@ window.Taunts=(()=>{
   if(!log.length)list.append(node("p",null,"No taunts yet."));
   for(const e of log){
    const row=node("article");
-   row.append(node("small",null,e.day+" · −"+e.cost+" pt"+(e.cost===1?"":"s")+" · "+(e.cost===2?"Both":e.gesture?"Gesture":"Text Taunt")),
+   row.append(node("small",null,e.day+" · −"+e.cost+" pt"+(e.cost===1?"":"s")+" · "+(e.cost===2?"Chicken + Text":e.gesture?"Chicken Taunt":"Text Taunt")),
     node("div",null,name(e.actor)+" → "+name(e.target)));
    if(e.day===day&&e.speech)row.append(node("p",null,e.speech));
-   if(e.speech&&e.day===day)row.append(button("Replay",()=>{body.replaceChildren(scene(e),button("Back",()=>studio()))}));
+   if(e.gesture||(e.speech&&e.day===day))row.append(button("Replay",()=>{body.replaceChildren(scene(e),button("Back",()=>studio()))}));
    list.append(row);
   }
   return list;
@@ -101,6 +121,7 @@ window.Taunts=(()=>{
   const me=rows.find(r=>r.profile_key===key);
   const mine=practice?[]:events(key);
   const canTalk=!mine.some(e=>e.speech);
+  const canDance=key===chicken&&!mine.some(e=>e.gesture);
   body.replaceChildren(node("h2",null,practice?"Taunt test":"Champion taunts"));
   const leader=rows.find(r=>r.place===1);
   const banner=node("div","taunt-leader"),info=node("div");
@@ -108,11 +129,12 @@ window.Taunts=(()=>{
   if(leader)banner.append(avatar(leader.name,""));
   info.append(node("small",null,practice?"Sample scores":leaders.length>1?"Tied for first":"Current leader"),
    node("strong",null,leaders.map(r=>r.name).join(" & ")||"Awaiting scores"));
-  banner.append(info,node("span",null,practice?"Free":"Cost 1 pt"));
-  body.append(banner,node("p","taunt-rule",practice?"Practice only. No points will be spent.":"First place can send one Text Taunt per day. Messages expire at midnight Central."));
-  const footer=()=>body.append(node("small","taunt-soon","Animations in development"),history(),...(development?[tools]:[]));
+  const badge=node("span",null,practice?"Free":"Cost 1 pt");
+  banner.append(info,badge);
+  body.append(banner,node("p","taunt-rule",practice?"Practice only. No points will be spent.":key===chicken?"First place only. Text and Chicken cost 1 point each, once per day. Both use the same target.": "First place can send one Text Taunt per day. Messages expire at midnight Central."));
+  const footer=()=>body.append(node("small","taunt-soon","More gestures in development"),history(),...(development?[tools]:[]));
   if(!practice){
-   const reason=!ready?"History unavailable. Reopen to retry.":!key?"":state.data.today!==day||questIdentity.day!==day?"Waiting for today’s standings.":me?.place!==1?"Take first place to send a taunt.":!canTalk?"You’ve used today’s Text Taunt.":me.points<1?"You need at least one point.":"";
+   const reason=!ready?"History unavailable. Reopen to retry.":!key?"":state.data.today!==day||questIdentity.day!==day?"Waiting for today’s standings.":me?.place!==1?"Take first place to send a taunt.":!canTalk&&!canDance?"You’ve used today’s available taunts.":me.points<1?"You need at least one point.":"";
    if(reason||!key){
     if(reason)body.append(node("p","taunt-status",reason));
     if(!key)body.append(button("Sign in with Discord",()=>{modal.close();q("roll-login").click()},"taunt-buy"));
@@ -126,11 +148,14 @@ window.Taunts=(()=>{
   }
   for(const k of ["all",...Object.keys(state.data.profiles).filter(k=>k!==key)])target.add(new Option(name(k),k));
   if(edit)target.value=edit.target;
+  if(mine.length){target.value=mine[0].target;target.disabled=true}
   function populate(){
    kind.replaceChildren(new Option("Choose a taunt…","",true,true));
    const upcoming=node("optgroup");upcoming.label="Animations · In development";
    for(const t of choices(key,target.value)){
+    if(t.id==="speech"&&!canTalk||t.id==="chicken"&&!canDance||t.id==="both"&&(!canTalk||!canDance))continue;
     const opt=new Option(t.label,t.id);
+    if(t.id==="both"&&me.points<2)opt.disabled=true;
     if(t.file){opt.disabled=true;upcoming.append(opt)}
     else kind.add(opt);
    }
@@ -138,27 +163,30 @@ window.Taunts=(()=>{
    upcoming.disabled=true;kind.append(upcoming);
   }
   populate();
-  if(edit){kind.value="speech";input.value=edit.speech}
+  if(edit){kind.value=edit.gesture?(edit.speech?"both":"chicken"):"speech";input.value=edit.speech||""}
   const message=field("Message",input);
   input.placeholder="Write your taunt";input.maxLength=40;
   const count=node("small","taunt-count");
   const action=button(practice?"Show test taunt":"Review taunt",review,"taunt-buy");
-  const draft=()=>({actor:key,target:target.value,speech:input.value.trim(),gesture:false,cost:1,day});
-  const result=RollView.project(rows.map(r=>r===me?{...r,points:r.points-1}:r),new Map()).find(r=>r.profile_key===key);
-  summary.append(node("span",null,"Points  "+me.points+" → "+result.points),node("span",null,"Rank  #1 → #"+result.place));
+  const draft=()=>({actor:key,target:target.value,speech:kind.value==="chicken"?null:input.value.trim(),gesture:["chicken","both"].includes(kind.value),cost:kind.value==="both"?2:1,day});
   function update(){
    preview.replaceChildren();
+   const e=draft(),selected=["speech","chicken","both"].includes(kind.value);
    count.textContent=input.value.length+" / 40";
-   const selected=kind.value==="speech";
-   message.hidden=count.hidden=summary.hidden=!selected;
-   action.disabled=!selected||!input.value.trim()||busy;
+   message.hidden=count.hidden=!selected||e.speech===null;
+   summary.hidden=!selected;
+   if(!practice)badge.textContent=e.cost===2?"Cost 2 pts":"Cost 1 pt";
+   const result=RollView.project(rows.map(r=>r===me?{...r,points:r.points-e.cost}:r),new Map()).find(r=>r.profile_key===key);
+   summary.replaceChildren(node("span",null,"Points  "+me.points+" → "+result.points),node("span",null,"Rank  #1 → #"+result.place));
+   action.disabled=!selected||e.cost>me.points||e.speech===""||busy||(e.gesture&&!canDance)||(e.speech!==null&&!canTalk);
   }
   function review(){
-   if(action.disabled||kind.value!=="speech"||!input.value.trim())return;
+   update();
+   if(action.disabled)return;
    const e=draft();
    if(practice){preview.replaceChildren(scene(e));preview.scrollIntoView({block:"nearest"});return}
    body.replaceChildren(node("h2",null,"Confirm taunt"),scene(e),summary,
-    node("p",null,"This deduction lasts until midnight Central and cannot be undone."),
+    node("p",null,(e.gesture?"Chicken Taunt · ":"")+"This deduction lasts until midnight Central and cannot be undone."),
     button("Edit",()=>studio(false,e)),button("Spend "+e.cost+" point"+(e.cost===1?"":"s"),async()=>{
      if(busy||key!==questIdentity?.key||e.day!==today())return studio();
      busy=true;version++;body.replaceChildren(node("p",null,"Checking first place…"));

@@ -164,7 +164,7 @@ def recap_embed(scores: list[dict], day: dt.date, roll_days=None, costs=None) ->
         return f"{o.games} game" if o.games == 1 else f"{o.games} games"
 
     standings = "\n".join(
-        f"{MEDALS.get(o.place, f'{o.place}.')} {o.name}: **{pts(o.points)}** ({note(o)})" + (" · Text Taunt −1" if (costs or {}).get(profile_key(o.user_id)) else "") + (f" · Roll {o.roll}" if o.roll is not None else "") for o in overall
+        f"{MEDALS.get(o.place, f'{o.place}.')} {o.name}: **{pts(o.points)}** ({note(o)})" + (f" · Taunts −{costs[profile_key(o.user_id)]}" if (costs or {}).get(profile_key(o.user_id)) else "") + (f" · Roll {o.roll}" if o.roll is not None else "") for o in overall
     )
     winners = []
     for game, placed in per_game.items():
@@ -366,9 +366,11 @@ def taunt_costs(url, key):
         day = dt.date.fromisoformat(row["day"]).isoformat()
         actor = row["actor"]
         bucket = ledger.setdefault(day, {})
-        if not isinstance(actor, str) or len(actor) != 24 or actor in bucket or row["cost"] != 1:
+        if not isinstance(actor, str) or len(actor) != 24 or type(row["cost"]) is not int or row["cost"] not in (1, 2):
             raise ValueError("Invalid taunt receipt")
-        bucket[actor] = 1
+        bucket[actor] = bucket.get(actor, 0) + row["cost"]
+        if bucket[actor] > 2:
+            raise ValueError("Daily taunt limit exceeded")
     return ledger
 
 
@@ -490,7 +492,7 @@ def main() -> None:
     if launch and not paused:
         try:
             fresh = taunt_costs(url, os.environ["DAILY_ROLL_KEY"])
-            if any(fresh.get(d, {}).get(k) != 1 for d in costs for k in costs[d]):
+            if any(fresh.get(d, {}).get(k, 0) < costs[d][k] for d in costs for k in costs[d]):
                 raise ValueError("Missing previous taunt receipt")
             costs = state["taunt_costs"] = fresh
             taunts_ready = True
