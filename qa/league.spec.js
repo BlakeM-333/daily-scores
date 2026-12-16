@@ -150,6 +150,12 @@ test('profile tabs isolate content, support keyboard, stay sticky and reset on r
  await expect(tabs.getByRole('tab',{name:'Awards'})).toHaveAttribute('aria-selected','true');
  await expect(dialog.locator('#profile-achievements')).toBeVisible();
  await expect(dialog.locator('#profile-stats')).toBeHidden();
+ // The earned-only collection may fit without scrolling. Simulate a long collection.
+ await dialog.locator('#profile-achievements').evaluate(root=>{
+  const grid=root.querySelector('.achievement-grid');
+  if(!grid)throw Error('Expected an earned award');
+  while(root.scrollHeight<window.innerHeight*2 && root.children.length<60)root.append(grid.cloneNode(true));
+ });
  const initial=await tabs.boundingBox();
  await dialog.evaluate(el=>{el.scrollTop=el.scrollHeight;});
  await expect.poll(()=>dialog.evaluate(el=>el.scrollTop)).toBeGreaterThan(0);
