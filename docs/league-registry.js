@@ -17,6 +17,7 @@ const LeagueRegistry=(()=>{
  connections:{icon:"connections",url:"https://www.nytimes.com/games/connections"},
  nyt_midi:{icon:"nyt_midi",format:"svg",url:"https://www.nytimes.com/crosswords/game/midi"},
  geoguessr:{icon:"geoguessr",format:"svg",url:"https://www.geoguessr.com/daily-challenges"},
+ kabloom:{icon:"kabloom",format:"svg",url:"https://kabloom.io/"},
  nyt_mini:{icon:"nyt_mini",url:"https://www.nytimes.com/crosswords/game/mini"}
  });
  const characters=Object.freeze([
