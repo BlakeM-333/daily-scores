@@ -16,7 +16,8 @@
   "nyt_mini": "NYT Mini",
   "nyt_midi": "NYT Midi",
   "geoguessr": "GeoGuessr",
-  "kabloom": "Kabloom"
+  "kabloom": "Kabloom",
+  "shrimply_countries": "Shrimply Countries"
  },
  "today": "2026-12-16",
  "days": {
@@ -46,7 +47,7 @@
      "name": "DattBoxx",
      "profile_key": "74950f186eaeb0c5110b82d3",
      "points": 4,
-     "games": 13,
+     "games": 14,
      "counted": 4,
      "roll": 396
     }
@@ -279,6 +280,15 @@
       "name": "badgerjahr",
       "profile_key": "a84bb342064bf9ef07fe5520",
       "score": "7/8",
+      "points": 0
+     }
+    ],
+    "shrimply_countries": [
+     {
+      "place": 1,
+      "name": "DattBoxx",
+      "profile_key": "74950f186eaeb0c5110b82d3",
+      "score": "2/6",
       "points": 0
      }
     ]
@@ -2349,7 +2359,7 @@
      "date": "2026-12-16",
      "points": 4,
      "place": 3,
-     "games": 13,
+     "games": 14,
      "roll": 396,
      "finalized": false,
      "win": false
@@ -2467,6 +2477,14 @@
      "points": 1,
      "place_sum": 1,
      "best": "8/8"
+    },
+    "shrimply_countries": {
+     "played": 1,
+     "firsts": 1,
+     "wins": 0,
+     "points": 0,
+     "place_sum": 1,
+     "best": "2/6"
     }
    }
   },
