@@ -26,26 +26,26 @@
      "place": 1,
      "name": "bettergod",
      "profile_key": "d45242a7ccd6dc47ee58eba1",
-     "points": 3,
-     "games": 4,
+     "points": 6,
+     "games": 7,
      "counted": 4,
      "roll": 127
     },
     {
      "place": 2,
+     "name": "DattBoxx",
+     "profile_key": "74950f186eaeb0c5110b82d3",
+     "points": 4,
+     "games": 7,
+     "counted": 4,
+     "roll": 396
+    },
+    {
+     "place": 3,
      "name": "badgerjahr",
      "profile_key": "a84bb342064bf9ef07fe5520",
      "points": 2,
      "games": 8,
-     "counted": 4,
-     "roll": null
-    },
-    {
-     "place": 3,
-     "name": "DattBoxx",
-     "profile_key": "74950f186eaeb0c5110b82d3",
-     "points": 1,
-     "games": 4,
      "counted": 4,
      "roll": null
     }
@@ -57,6 +57,13 @@
       "place": 1,
       "name": "badgerjahr",
       "profile_key": "a84bb342064bf9ef07fe5520",
+      "score": "4/6",
+      "points": 0
+     },
+     {
+      "place": 1,
+      "name": "bettergod",
+      "profile_key": "d45242a7ccd6dc47ee58eba1",
       "score": "4/6",
       "points": 0
      },
@@ -97,10 +104,17 @@
       "name": "bettergod",
       "profile_key": "d45242a7ccd6dc47ee58eba1",
       "score": "385",
-      "points": 1
+      "points": 2
      },
      {
       "place": 2,
+      "name": "DattBoxx",
+      "profile_key": "74950f186eaeb0c5110b82d3",
+      "score": "300",
+      "points": 1
+     },
+     {
+      "place": 3,
       "name": "badgerjahr",
       "profile_key": "a84bb342064bf9ef07fe5520",
       "score": "230",
@@ -114,6 +128,13 @@
       "profile_key": "a84bb342064bf9ef07fe5520",
       "score": "0 hints (-1)",
       "points": 0
+     },
+     {
+      "place": 1,
+      "name": "bettergod",
+      "profile_key": "d45242a7ccd6dc47ee58eba1",
+      "score": "0 hints (-1)",
+      "points": 0
      }
     ],
     "daily_tens": [
@@ -122,10 +143,17 @@
       "name": "bettergod",
       "profile_key": "d45242a7ccd6dc47ee58eba1",
       "score": "9/10",
-      "points": 1
+      "points": 2
      },
      {
       "place": 2,
+      "name": "DattBoxx",
+      "profile_key": "74950f186eaeb0c5110b82d3",
+      "score": "7/10",
+      "points": 1
+     },
+     {
+      "place": 3,
       "name": "badgerjahr",
       "profile_key": "a84bb342064bf9ef07fe5520",
       "score": "5/10",
@@ -153,6 +181,13 @@
     "strands": [
      {
       "place": 1,
+      "name": "bettergod",
+      "profile_key": "d45242a7ccd6dc47ee58eba1",
+      "score": "0 hints",
+      "points": 1
+     },
+     {
+      "place": 2,
       "name": "DattBoxx",
       "profile_key": "74950f186eaeb0c5110b82d3",
       "score": "0 hints",
@@ -178,6 +213,13 @@
     "kabloom": [
      {
       "place": 1,
+      "name": "DattBoxx",
+      "profile_key": "74950f186eaeb0c5110b82d3",
+      "score": "8/8",
+      "points": 1
+     },
+     {
+      "place": 2,
       "name": "badgerjahr",
       "profile_key": "a84bb342064bf9ef07fe5520",
       "score": "7/8",
@@ -2159,14 +2201,14 @@
    "profile_key": "a84bb342064bf9ef07fe5520"
   },
   {
-   "points": 46,
+   "points": 49,
    "days": 8,
    "wins": 0,
    "name": "DattBoxx",
    "profile_key": "74950f186eaeb0c5110b82d3"
   },
   {
-   "points": 41,
+   "points": 44,
    "days": 6,
    "wins": 1,
    "name": "bettergod",
@@ -2249,10 +2291,10 @@
     },
     {
      "date": "2026-12-16",
-     "points": 1,
-     "place": 3,
-     "games": 4,
-     "roll": null,
+     "points": 4,
+     "place": 2,
+     "games": 7,
+     "roll": 396,
      "finalized": false,
      "win": false
     }
@@ -2283,11 +2325,11 @@
      "best": "0 hints (-2)"
     },
     "krillion": {
-     "played": 6,
+     "played": 7,
      "firsts": 1,
      "wins": 1,
-     "points": 8,
-     "place_sum": 16,
+     "points": 9,
+     "place_sum": 18,
      "best": "415"
     },
     "draw_the_plot": {
@@ -2307,11 +2349,11 @@
      "best": "1:17"
     },
     "daily_tens": {
-     "played": 6,
+     "played": 7,
      "firsts": 2,
      "wins": 2,
-     "points": 10,
-     "place_sum": 13,
+     "points": 11,
+     "place_sum": 15,
      "best": "8/10"
     },
     "quizl": {
@@ -2332,10 +2374,10 @@
     },
     "strands": {
      "played": 4,
-     "firsts": 4,
+     "firsts": 3,
      "wins": 3,
      "points": 4,
-     "place_sum": 4,
+     "place_sum": 5,
      "best": "0 hints"
     },
     "connections": {
@@ -2361,6 +2403,14 @@
      "points": 0,
      "place_sum": 1,
      "best": "5:24"
+    },
+    "kabloom": {
+     "played": 1,
+     "firsts": 1,
+     "wins": 1,
+     "points": 1,
+     "place_sum": 1,
+     "best": "8/8"
     }
    }
   },
@@ -2424,7 +2474,7 @@
     {
      "date": "2026-12-16",
      "points": 2,
-     "place": 2,
+     "place": 3,
      "games": 8,
      "roll": null,
      "finalized": false,
@@ -2469,7 +2519,7 @@
      "firsts": 1,
      "wins": 1,
      "points": 6,
-     "place_sum": 20,
+     "place_sum": 21,
      "best": "8/10"
     },
     "quizl": {
@@ -2493,7 +2543,7 @@
      "firsts": 2,
      "wins": 2,
      "points": 9,
-     "place_sum": 11,
+     "place_sum": 12,
      "best": "370"
     },
     "grey_is_odd": {
@@ -2514,10 +2564,10 @@
     },
     "kabloom": {
      "played": 2,
-     "firsts": 2,
+     "firsts": 1,
      "wins": 0,
      "points": 0,
-     "place_sum": 2,
+     "place_sum": 3,
      "best": "7/8"
     }
    }
@@ -2697,9 +2747,9 @@
     },
     {
      "date": "2026-12-16",
-     "points": 3,
+     "points": 6,
      "place": 1,
-     "games": 4,
+     "games": 7,
      "roll": 127,
      "finalized": false,
      "win": false
@@ -2707,11 +2757,11 @@
    ],
    "games": {
     "wordle": {
-     "played": 3,
-     "firsts": 0,
+     "played": 4,
+     "firsts": 1,
      "wins": 0,
      "points": 2,
-     "place_sum": 9,
+     "place_sum": 10,
      "best": "4/6"
     },
     "maptap": {
@@ -2726,16 +2776,16 @@
      "played": 6,
      "firsts": 3,
      "wins": 3,
-     "points": 12,
+     "points": 13,
      "place_sum": 10,
      "best": "385"
     },
     "minute_cryptic": {
-     "played": 4,
-     "firsts": 1,
+     "played": 5,
+     "firsts": 2,
      "wins": 1,
      "points": 5,
-     "place_sum": 8,
+     "place_sum": 9,
      "best": "0 hints (-1)"
     },
     "draw_the_plot": {
@@ -2750,7 +2800,7 @@
      "played": 5,
      "firsts": 2,
      "wins": 2,
-     "points": 4,
+     "points": 5,
      "place_sum": 13,
      "best": "9/10"
     },
@@ -2779,12 +2829,12 @@
      "best": "2:32"
     },
     "strands": {
-     "played": 1,
-     "firsts": 0,
-     "wins": 0,
-     "points": 0,
-     "place_sum": 3,
-     "best": "2 hints"
+     "played": 2,
+     "firsts": 1,
+     "wins": 1,
+     "points": 1,
+     "place_sum": 4,
+     "best": "0 hints"
     },
     "connections": {
      "played": 2,
@@ -2967,7 +3017,8 @@
   "2026-12-16": {
    "status": "provisional",
    "rolls": {
-    "d45242a7ccd6dc47ee58eba1": 127
+    "d45242a7ccd6dc47ee58eba1": 127,
+    "74950f186eaeb0c5110b82d3": 396
    }
   }
  }

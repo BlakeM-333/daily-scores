@@ -2561,5 +2561,71 @@
   "rank_key2": 3,
   "display": "0 hints",
   "created_at": "2026-12-16T17:51:41.744000+00:00"
+ },
+ {
+  "message_id": "1582826530332082407",
+  "user_id": "403393615776317441",
+  "user_name": "bettergod",
+  "game": "wordle",
+  "game_date": "2026-12-16",
+  "rank_key": 4,
+  "rank_key2": 1,
+  "display": "4/6",
+  "created_at": "2026-12-16T18:27:32.326000+00:00"
+ },
+ {
+  "message_id": "1582827666082635888",
+  "user_id": "403393615776317441",
+  "user_name": "bettergod",
+  "game": "strands",
+  "game_date": "2026-12-16",
+  "rank_key": 0,
+  "rank_key2": 2,
+  "display": "0 hints",
+  "created_at": "2026-12-16T18:32:03.110000+00:00"
+ },
+ {
+  "message_id": "1582831926811688960",
+  "user_id": "403393615776317441",
+  "user_name": "bettergod",
+  "game": "minute_cryptic",
+  "game_date": "2026-12-16",
+  "rank_key": 0,
+  "rank_key2": -1,
+  "display": "0 hints (-1)",
+  "created_at": "2026-12-16T18:48:58.947000+00:00"
+ },
+ {
+  "message_id": "1582831971120193638",
+  "user_id": "230903441671585792",
+  "user_name": "DattBoxx",
+  "game": "daily_tens",
+  "game_date": "2026-12-16",
+  "rank_key": -7,
+  "rank_key2": 0,
+  "display": "7/10",
+  "created_at": "2026-12-16T18:49:09.511000+00:00"
+ },
+ {
+  "message_id": "1582832730146607296",
+  "user_id": "230903441671585792",
+  "user_name": "DattBoxx",
+  "game": "krillion",
+  "game_date": "2026-12-16",
+  "rank_key": -300,
+  "rank_key2": 0,
+  "display": "300",
+  "created_at": "2026-12-16T18:52:10.477000+00:00"
+ },
+ {
+  "message_id": "1582833504809517167",
+  "user_id": "230903441671585792",
+  "user_name": "DattBoxx",
+  "game": "kabloom",
+  "game_date": "2026-12-16",
+  "rank_key": -8,
+  "rank_key2": 0,
+  "display": "8/8",
+  "created_at": "2026-12-16T18:55:15.171000+00:00"
  }
 ]
