@@ -12,6 +12,7 @@ Scores are kept in data/scores.json, which the workflow commits back to the repo
 from __future__ import annotations
 
 import datetime as dt
+from dataclasses import replace
 import json
 import os
 import sys
@@ -48,7 +49,7 @@ ROLL_CONFIG_FILE = ROOT / "docs" / "roll-config.json"
 
 API = "https://discord.com/api/v10"
 MEDALS = {1: "\U0001F947", 2: "\U0001F948", 3: "\U0001F949"}
-CHECK, REPEAT, CLOCK = "✅", "\U0001F501", "⏰"
+CHECK, REPEAT, CLOCK, NOT_DAILY = "✅", "\U0001F501", "⏰", "\U0001F6AB"
 
 session = requests.Session()
 session.headers.update({
@@ -305,6 +306,52 @@ def describe_skipped(message: dict) -> None:
     print("Skipped post with media:", json.dumps(info))
 
 
+GREY_DAILY_URL = "https://www.greyisodd.com/data/daily.json"
+_grey_daily: dict | None = None
+_grey_daily_failed = False
+
+
+def grey_daily() -> dict | None:
+    """Grey is Odd's published daily puzzles, keyed by puzzle number. None if it can't be loaded."""
+    global _grey_daily, _grey_daily_failed
+    if _grey_daily is None and not _grey_daily_failed:
+        try:
+            r = requests.get(GREY_DAILY_URL, timeout=20)
+            r.raise_for_status()
+            _grey_daily = {int(d["id"]): d for d in r.json() if isinstance(d, dict) and "id" in d and "date" in d}
+        except (requests.RequestException, ValueError, TypeError, KeyError) as e:
+            print(f"Couldn't load the Grey is Odd daily list: {e}", file=sys.stderr)
+            _grey_daily_failed = True
+    return _grey_daily
+
+
+def check_grey_daily(result):
+    """('ok', result dated to its daily), ('not_daily', None), or ('unknown', None) if the list is unavailable."""
+    daily = grey_daily()
+    if daily is None:
+        return "unknown", None
+    if not result.puzzle:
+        return "not_daily", None
+    size, level, number = result.puzzle.split("|")
+    entry = daily.get(int(number))
+    if (not entry or str(entry.get("size", "")).lower().replace(" ", "") != size.lower()
+            or str(entry.get("level", "")).lower().replace(" ", "") != level.lower()):
+        return "not_daily", None
+    try:
+        return "ok", replace(result, game_date=dt.date.fromisoformat(entry["date"]))
+    except ValueError:
+        return "not_daily", None
+
+
+def unreact(message: dict, emoji: str) -> None:
+    if not any(r.get("me") and r["emoji"].get("name") == emoji for r in message.get("reactions", [])):
+        return
+    try:
+        api("DELETE", f"/channels/{CHANNEL_ID}/messages/{message['id']}/reactions/{requests.utils.quote(emoji)}/@me")
+    except RuntimeError as e:
+        print(f"Couldn't remove reaction: {e}", file=sys.stderr)
+
+
 def main() -> None:
     now = dt.datetime.now(dt.timezone.utc)
     local_now = now.astimezone(TZ)
@@ -346,6 +393,18 @@ def main() -> None:
             continue
         statuses = set()
         for r in results:
+            if r.game == "grey_is_odd":  # only the site's daily puzzle counts
+                verdict, checked = check_grey_daily(r)
+                if verdict == "unknown":
+                    continue  # daily list unavailable; try again next run
+                if verdict == "not_daily":
+                    statuses.add("not_daily")
+                    stale = by_key.pop((m["id"], r.game), None)
+                    if stale:
+                        scores = [s for s in scores if s is not stale]
+                        removed += 1
+                    continue
+                r = checked
             if abs((r.game_date - post_date).days) > 1:
                 statuses.add("old")
                 continue
@@ -376,6 +435,10 @@ def main() -> None:
             react(m, CHECK)
         if "dup" in statuses:
             react(m, REPEAT)
+        if "not_daily" in statuses:
+            react(m, NOT_DAILY)  # a Grey is Odd puzzle that isn't the day's daily
+            if "ok" not in statuses:
+                unreact(m, CHECK)
         if "old" in statuses:
             react(m, CLOCK)
 
