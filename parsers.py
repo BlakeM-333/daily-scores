@@ -25,6 +25,7 @@ GAMES = {
     "nyt_midi": "NYT Midi",
     "geoguessr": "GeoGuessr",
     "kabloom": "Kabloom",
+    "shrimply_countries": "Shrimply Countries",
 }
 
 WORDLE_DAY0 = dt.date(2021, 6, 19)  # Wordle #0
@@ -315,6 +316,19 @@ def parse_kabloom(text: str, post_date: dt.date) -> Result | None:
     return Result("kabloom", post_date, -reached, 0, f"{reached}/{total}")
 
 
+def parse_shrimply_countries(text: str, post_date: dt.date) -> Result | None:
+    """Shrimply Countries. Fewest guesses wins; X/6 ranks below every solve. Dated by post day."""
+    m = re.search(r"Shrimply Countries\s*#\s*([\d,]+)[^\n\dXx]*([1-9]|[Xx])\s*/\s*(\d+)", text, re.I)
+    if not m:
+        return None
+    total = int(m.group(3))
+    failed = m.group(2).upper() == "X"
+    guesses = total + 1 if failed else int(m.group(2))
+    if guesses < 1 or (not failed and guesses > total):
+        return None
+    return Result("shrimply_countries", post_date, guesses, 0, f"{'X' if failed else guesses}/{total}")
+
+
 def parse_all(
     text: str,
     post_date: dt.date,
@@ -337,5 +351,6 @@ def parse_all(
         parse_nyt_mini(text, post_date),
         parse_geoguessr(text, post_date),
         parse_kabloom(text, post_date),
+        parse_shrimply_countries(text, post_date),
     ]
     return [r for r in found if r]
