@@ -78,6 +78,10 @@ https://www.nytimes.com/crosswords/game/midi""",
 \u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500
 Now it's your turn! \U0001F447
 www.geoguessr.com/dc/b8e4a6p1""",
+    "kabloom": """Kabloom #52 \U0001F30B 7/8
+\U0001F7E9\U0001F7E9\U0001F7E9\U0001F7E9\U0001F7E9\U0001F525\U0001F7E9\U0001F4A5
+Burned my answer at Q6. Needed it at Q8.
+Beat my climb \U0001F449 https://kabloom.io/#beat=52-7""",
 }
 
 DATES = {"geoguessr": dt.date(2026, 12, 15), "nyt_midi": dt.date(2026, 12, 14), "nyt_mini": dt.date(2026, 12, 13), "connections": dt.date(2026, 12, 13), "strands": dt.date(2026, 12, 12), "tightrope": dt.date(2026, 12, 10), "krillion": dt.date(2026, 12, 10), "draw_the_plot": dt.date(2026, 12, 10)}

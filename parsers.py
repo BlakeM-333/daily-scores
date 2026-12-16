@@ -24,6 +24,7 @@ GAMES = {
     "nyt_mini": "NYT Mini",
     "nyt_midi": "NYT Midi",
     "geoguessr": "GeoGuessr",
+    "kabloom": "Kabloom",
 }
 
 WORDLE_DAY0 = dt.date(2021, 6, 19)  # Wordle #0
@@ -303,6 +304,17 @@ def parse_geoguessr(text: str, post_date: dt.date) -> Result | None:
     return Result("geoguessr", game_date, -value, 0, f"{value:,}")
 
 
+def parse_kabloom(text: str, post_date: dt.date) -> Result | None:
+    """Kabloom. Highest climb (questions reached, such as 7/8) wins. Dated by post day."""
+    m = re.search(r"Kabloom\s*#\s*([\d,]+)[^\n\d]*(\d+)\s*/\s*(\d+)", text, re.I)
+    if not m:
+        return None
+    reached, total = int(m.group(2)), int(m.group(3))
+    if not 0 <= reached <= total:
+        return None
+    return Result("kabloom", post_date, -reached, 0, f"{reached}/{total}")
+
+
 def parse_all(
     text: str,
     post_date: dt.date,
@@ -324,5 +336,6 @@ def parse_all(
         parse_connections(text, post_date),
         parse_nyt_mini(text, post_date),
         parse_geoguessr(text, post_date),
+        parse_kabloom(text, post_date),
     ]
     return [r for r in found if r]
