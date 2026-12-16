@@ -1,0 +1,61 @@
+"""Run from repository root with Python Playwright and Chromium. No network writes."""
+from playwright.sync_api import sync_playwright
+from pathlib import Path
+import json
+from datetime import datetime
+from zoneinfo import ZoneInfo
+day=datetime.now(ZoneInfo("America/Chicago")).date().isoformat()
+data=json.loads(Path("docs/data.json").read_text())
+hero='74950f186eaeb0c5110b82d3'
+rows=[dict(name=v['name'],profile_key=k,points=15 if k==hero else 14-i,place=1 if k==hero else i+1,games=0,counted=0) for i,(k,v) in enumerate(data['profiles'].items())]
+data.update(today=day,days={day:dict(overall=rows,games={})})
+with sync_playwright() as pw:
+ b=pw.chromium.launch(args=['--no-sandbox'])
+ for width in (390,1280):
+  p=b.new_page(viewport=dict(width=width,height=844))
+  p.set_default_timeout(3000)
+  errors=[]
+  p.on('pageerror',lambda e:errors.append(str(e)))
+  def serve(r):
+   file=r.request.url.split('?')[0].split('/')[-1] or 'index.html'
+   if file=='data.json':return r.fulfill(json=data)
+   if file=='roll.js':return r.fulfill(body='',content_type='application/javascript')
+   if (Path("docs")/file).is_file():return r.fulfill(path='docs/'+file)
+   r.abort()
+  p.route('**/*',serve)
+  p.goto('https://localhost/')
+  p.wait_for_function('state.data!==null')
+  p.evaluate("""([key,day])=>{
+   setQuestIdentity(key,'DattBoxx',null,day);
+   window.calls=0;let events=[];
+   Taunts.connect({rpc:async(n,a)=>{
+    if(n==='buy_taunt'){
+     calls++;events=[{actor:key,day,cost:2,target:a.p_target,speech:a.p_speech,gesture:a.p_gesture,sent:'now'}]
+    }
+    return {data:events}
+   }})
+  }""",[hero,day])
+  def click(s):p.get_by_role('button',name=s,exact=True).click()
+  click('✦ Champion taunts')
+  click('Try a free rehearsal')
+  click('Play rehearsal')
+  p.wait_for_function('document.querySelector(".taunt-film")?.naturalWidth>0')
+  assert not p.evaluate('calls')
+  click('Back to live standings')
+  p.locator('.taunt-modal select').select_option(index=1)
+  p.locator('.taunt-options input').first.check()
+  p.locator('.taunt-modal input[placeholder]').fill('<b>test</b>')
+  click('Review −2 pts')
+  p.wait_for_function('document.querySelector(".taunt-film")?.naturalWidth>0')
+  assert p.locator('blockquote').inner_text()=='<b>test</b>'
+  assert p.evaluate('document.querySelector(".taunt-modal").scrollWidth<=document.querySelector(".taunt-modal").clientWidth')
+  click('Spend 2 points')
+  click('Back')
+  p.locator('.taunt-modal summary').click()
+  click('Replay')
+  click('Back')
+  assert p.evaluate('calls')==1
+  assert p.evaluate('k=>visibleDay().overall.find(r=>r.profile_key===k).points',hero)==13
+  assert not errors,errors
+  print(width,'passed')
+  p.close()

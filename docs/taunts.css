@@ -1,0 +1,23 @@
+.taunt-modal,.taunt-stage:not(:empty){background:#142640;color:#fff3d4;border:2px solid #edc16d;border-radius:14px;padding:18px;box-shadow:0 8px 0 #0a1428,0 20px 50px #0008;text-align:center;width:min(394px,94vw);font:700 15px/1.45 Nunito,sans-serif;overflow-wrap:anywhere}
+.taunt-modal{margin:auto;max-height:88dvh;overscroll-behavior:contain}
+.taunt-modal::backdrop{background:#070f20c9}
+.taunt-modal h2,.taunt-modal h3,.taunt-scene b{color:#ffda88;margin:10px 0}
+.taunt-modal h2{font:700 16px Silkscreen,monospace;clear:both}
+.taunt-modal p,.taunt-modal details,.taunt-modal article{margin:12px 0}
+.taunt-modal details,.taunt-modal article{border-top:1px solid #52637a;padding-top:10px}
+.taunt-modal summary{cursor:pointer;color:#9fd6ee}
+.taunt-modal button,.taunt-open,.taunt-stage button,.taunt-modal label{border:1px solid #8caccb;border-radius:8px;background:#213c60;color:#f7ecd0;font:800 14px Nunito,sans-serif;min-height:40px;padding:8px 12px;cursor:pointer;margin:5px}
+.taunt-open{color:#ffdc89;min-height:34px;margin:0}
+.taunt-modal .taunt-buy{background:#ffda88;color:#13243d}
+.taunt-modal button:disabled,.taunt-modal label:has(:disabled){opacity:.48}
+.taunt-modal .taunt-close{float:right;margin:0}
+.taunt-modal select,.taunt-modal input:not([type=checkbox]){background:#0e1e36;border:1px solid #83a1b9;color:white;width:100%;padding:11px;font-size:16px;border-radius:7px;margin:6px 0}
+.taunt-options{display:flex;justify-content:center}
+.taunt-options input{margin-right:6px;accent-color:#e4be75}
+.taunt-scene{padding:12px 4px;margin:10px 0;background:linear-gradient(#201c39,#372342,#1b1c38);border-radius:10px}
+.taunt-scene blockquote{background:#fff2cf;color:#15243a;border-radius:12px;padding:9px;margin:8px 6px}
+.taunt-cast{display:flex;align-items:end;justify-content:center;gap:5px;margin:7px auto}
+.taunt-cast>img{max-height:174px;width:60%;height:174px;object-fit:contain;object-position:center bottom}
+.taunt-targets{display:grid;grid-template-columns:repeat(2,minmax(0,44px));gap:3px}
+.taunt-targets img.avatar{width:100%;height:auto}
+.taunt-stage:not(:empty){position:fixed;z-index:1000;inset:50% auto auto 50%;transform:translate(-50%,-50%)}

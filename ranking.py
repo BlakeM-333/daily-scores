@@ -67,7 +67,7 @@ def rank_overall(per_game: dict[str, list[Placed]], best_n: int = 4, rolls: dict
     if taunt_costs:
         for user in totals:
             cost = taunt_costs.get(profile_key(user), 0)
-            if type(cost) is not int or not 0 <= cost <= 2 or cost > totals[user]:
+            if type(cost) is not int or not 0 <= cost <= 2:
                 raise ValueError("Invalid daily taunt deduction")
             totals[user] -= cost
     rolls = rolls or {}

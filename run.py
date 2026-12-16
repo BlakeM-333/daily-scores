@@ -137,14 +137,14 @@ def save(path: Path, data) -> bool:
 
 # ---------------------------------------------------------------- scoring
 
-def day_results(scores: list[dict], day: str, rolls=None):
+def day_results(scores: list[dict], day: str, rolls=None, costs=None):
     per_game: dict[str, list] = {}
     for game in GAMES:
         entries = [Entry(s["user_id"], s["user_name"], s["rank_key"], s["rank_key2"], s["display"])
                    for s in scores if s["game"] == game and s["game_date"] == day]
         if entries:
             per_game[game] = rank_game(entries)
-    return per_game, rank_overall(per_game, BEST_OF, rolls)
+    return per_game, rank_overall(per_game, BEST_OF, rolls, taunt_costs=costs)
 
 
 def pts(n: int) -> str:
@@ -186,9 +186,10 @@ def recap_embed(scores: list[dict], day: dt.date, roll_days=None) -> dict | None
     return embed
 
 
-def website_data(scores: list[dict], today: dt.date, roll_days=None, launch=None) -> dict:
+def website_data(scores: list[dict], today: dt.date, roll_days=None, launch=None, costs=None) -> dict:
+    costs = costs or {}
     roll_days = roll_days or {}
-    results = {d: day_results(scores, d, roll_days.get(d, {}).get('rolls')) for d in sorted({s["game_date"] for s in scores})}
+    results = {d: day_results(scores, d, roll_days.get(d, {}).get('rolls'), costs.get(d)) for d in sorted({s["game_date"] for s in scores})}
     def finalized(d):
         return not launch or d < launch or roll_days.get(d, {}).get('status') == 'final'
     days = {}
@@ -199,6 +200,7 @@ def website_data(scores: list[dict], today: dt.date, roll_days=None, launch=None
             continue
         days[d] = {
             "overall": [{"place": o.place, "name": o.name, "profile_key": profile_key(o.user_id), "points": o.points,
+                         **({"gross": o.points + costs[d][profile_key(o.user_id)]} if costs.get(d, {}).get(profile_key(o.user_id)) else {}),
                          "games": o.games, "counted": o.counted, "roll": o.roll} for o in overall],
             "roll_status": roll_days.get(d, {}).get("status", "unavailable" if launch and d >= launch else "legacy"),
             "games": {g: [{"place": p.place, "name": p.entry.name, "profile_key": profile_key(p.entry.user_id), "score": p.entry.display,

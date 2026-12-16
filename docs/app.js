@@ -1,7 +1,7 @@
 "use strict";
 const state={data:null,view:"today",date:null};
 let liveRollView=null;
-function visibleDay(){const day=dayData();if(!liveRollView||!RollView.current(state.data,state.view,currentDate(),liveRollView))return day;return {...day,overall:RollView.project(day.overall,liveRollView.values),roll_status:liveRollView.status};}
+function visibleDay(){const day=window.Taunts?.adjust(dayData(),currentDate())??dayData();if(!liveRollView||!RollView.current(state.data,state.view,currentDate(),liveRollView))return day;return {...day,overall:RollView.project(day.overall,liveRollView.values),roll_status:liveRollView.status};}
 const q=id=>document.getElementById(id);
 const node=(tag,cls,value)=>{const n=document.createElement(tag);if(cls)n.className=cls;if(value!==undefined)n.textContent=String(value);return n};
 function cfg(name){return LeagueRegistry.character(name)}

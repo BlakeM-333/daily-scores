@@ -31,13 +31,14 @@ function appendBreakdown(target,line,row,day){
  const date=currentDate();if(breakdownDate!==date){expandedBreakdowns.clear();breakdownDate=date;}
  const key=row.profile_key||row.name,wrap=node("div","quest-standing"),toggle=node("button","breakdown-toggle"),panel=node("div","breakdown-panel");
  toggle.type="button";toggle.setAttribute("aria-label","Score breakdown for "+row.name);panel.id="breakdown-"+Array.from(target.children).length;toggle.setAttribute("aria-controls",panel.id);
- const data=QuestData.breakdown(day,state.data.games,row,state.data.best_of);
+ const data=QuestData.breakdown(day,state.data.games,{...row,points:row.gross??row.points},state.data.best_of);
  if(!data.valid)panel.append(node("p","quest-note","Score details unavailable or awaiting refresh. Official total: "+row.points));
  else{
   const header=node("div","breakdown-header");header.append(node("span",null,"GAME / SCORE"),node("span",null,"PLACE"),node("span",null,"POINTS"));panel.append(header);
   for(const g of data.games){const item=node("div","breakdown-game "+(g.counted?"counted":"excluded"));const label=node("div","breakdown-label");label.append(questIcon(g.game));const text=node("div");text.append(node("strong",null,g.label),node("small",null,g.score.score+" · "+(g.counted?"Counted":"Not counted")));label.append(text);item.append(label,node("span",null,"#"+g.score.place),node("strong",null,"+"+g.score.points));panel.append(item);}
   const total=node("div","breakdown-total");total.append(node("strong",null,"Best "+state.data.best_of+" total"),node("strong",null,data.total+" pts"));panel.append(total,node("p","quest-note","Excluded game points: "+data.excluded+". Equal-point games at the cutoff follow game-list order. Daily Roll is separate."));
  }
+ if(row.gross>row.points)panel.append(node("strong",null,"Taunts −"+(row.gross-row.points)+" · Net "+row.points+" pts"));
  function refresh(){const open=expandedBreakdowns.has(key);toggle.textContent=open?"⌃":"⌄";toggle.setAttribute("aria-expanded",String(open));panel.hidden=!open;}
  toggle.onclick=()=>{if(expandedBreakdowns.has(key))expandedBreakdowns.delete(key);else expandedBreakdowns.add(key);refresh();};refresh();
  const top=node("div","breakdown-top");top.append(line,toggle);wrap.append(top,panel);target.append(wrap);
