@@ -12,6 +12,7 @@ Scores are kept in data/scores.json, which the workflow commits back to the repo
 from __future__ import annotations
 
 import datetime as dt
+from dataclasses import replace
 import json
 import os
 import sys
@@ -48,7 +49,7 @@ ROLL_CONFIG_FILE = ROOT / "docs" / "roll-config.json"
 
 API = "https://discord.com/api/v10"
 MEDALS = {1: "\U0001F947", 2: "\U0001F948", 3: "\U0001F949"}
-CHECK, REPEAT, CLOCK = "✅", "\U0001F501", "⏰"
+CHECK, REPEAT, CLOCK, NOT_DAILY = "✅", "\U0001F501", "⏰", "\U0001F6AB"
 
 session = requests.Session()
 session.headers.update({
@@ -151,9 +152,9 @@ def pts(n: int) -> str:
     return f"{n} pt" if n == 1 else f"{n} pts"
 
 
-def recap_embed(scores: list[dict], day: dt.date, roll_days=None) -> dict | None:
+def recap_embed(scores: list[dict], day: dt.date, roll_days=None, costs=None) -> dict | None:
     snapshot = (roll_days or {}).get(day.isoformat(), {})
-    per_game, overall = day_results(scores, day.isoformat(), snapshot.get('rolls'))
+    per_game, overall = day_results(scores, day.isoformat(), snapshot.get('rolls'), costs)
     if not per_game:
         return None
 
@@ -163,7 +164,7 @@ def recap_embed(scores: list[dict], day: dt.date, roll_days=None) -> dict | None
         return f"{o.games} game" if o.games == 1 else f"{o.games} games"
 
     standings = "\n".join(
-        f"{MEDALS.get(o.place, f'{o.place}.')} {o.name}: **{pts(o.points)}** ({note(o)})" + (f" · Roll {o.roll}" if o.roll is not None else "") for o in overall
+        f"{MEDALS.get(o.place, f'{o.place}.')} {o.name}: **{pts(o.points)}** ({note(o)})" + (" · Text Taunt −1" if (costs or {}).get(profile_key(o.user_id)) else "") + (f" · Roll {o.roll}" if o.roll is not None else "") for o in overall
     )
     winners = []
     for game, placed in per_game.items():
@@ -307,6 +308,70 @@ def describe_skipped(message: dict) -> None:
     print("Skipped post with media:", json.dumps(info))
 
 
+GREY_DAILY_URL = "https://www.greyisodd.com/data/daily.json"
+_grey_daily: dict | None = None
+_grey_daily_failed = False
+
+
+def grey_daily() -> dict | None:
+    """Grey is Odd's published daily puzzles, keyed by puzzle number. None if it can't be loaded."""
+    global _grey_daily, _grey_daily_failed
+    if _grey_daily is None and not _grey_daily_failed:
+        try:
+            r = requests.get(GREY_DAILY_URL, timeout=20)
+            r.raise_for_status()
+            _grey_daily = {int(d["id"]): d for d in r.json() if isinstance(d, dict) and "id" in d and "date" in d}
+        except (requests.RequestException, ValueError, TypeError, KeyError) as e:
+            print(f"Couldn't load the Grey is Odd daily list: {e}", file=sys.stderr)
+            _grey_daily_failed = True
+    return _grey_daily
+
+
+def check_grey_daily(result):
+    """('ok', result dated to its daily), ('not_daily', None), or ('unknown', None) if the list is unavailable."""
+    daily = grey_daily()
+    if daily is None:
+        return "unknown", None
+    if not result.puzzle:
+        return "not_daily", None
+    size, level, number = result.puzzle.split("|")
+    entry = daily.get(int(number))
+    if (not entry or str(entry.get("size", "")).lower().replace(" ", "") != size.lower()
+            or str(entry.get("level", "")).lower().replace(" ", "") != level.lower()):
+        return "not_daily", None
+    try:
+        return "ok", replace(result, game_date=dt.date.fromisoformat(entry["date"]))
+    except ValueError:
+        return "not_daily", None
+
+
+def unreact(message: dict, emoji: str) -> None:
+    if not any(r.get("me") and r["emoji"].get("name") == emoji for r in message.get("reactions", [])):
+        return
+    try:
+        api("DELETE", f"/channels/{CHANNEL_ID}/messages/{message['id']}/reactions/{requests.utils.quote(emoji)}/@me")
+    except RuntimeError as e:
+        print(f"Couldn't remove reaction: {e}", file=sys.stderr)
+
+
+def taunt_costs(url, key):
+    # Keep only deductions in Scorekeeper. Message text expires in Supabase.
+    res = requests.post(url + "/rest/v1/rpc/taunt_log", headers={"apikey": key}, json={}, timeout=10)
+    res.raise_for_status()
+    rows = res.json()
+    if not isinstance(rows, list):
+        raise ValueError("Invalid taunt log")
+    ledger = {}
+    for row in rows:
+        day = dt.date.fromisoformat(row["day"]).isoformat()
+        actor = row["actor"]
+        bucket = ledger.setdefault(day, {})
+        if not isinstance(actor, str) or len(actor) != 24 or actor in bucket or row["cost"] != 1:
+            raise ValueError("Invalid taunt receipt")
+        bucket[actor] = 1
+    return ledger
+
+
 def main() -> None:
     now = dt.datetime.now(dt.timezone.utc)
     local_now = now.astimezone(TZ)
@@ -348,6 +413,18 @@ def main() -> None:
             continue
         statuses = set()
         for r in results:
+            if r.game == "grey_is_odd":  # only the site's daily puzzle counts
+                verdict, checked = check_grey_daily(r)
+                if verdict == "unknown":
+                    continue  # daily list unavailable; try again next run
+                if verdict == "not_daily":
+                    statuses.add("not_daily")
+                    stale = by_key.pop((m["id"], r.game), None)
+                    if stale:
+                        scores = [s for s in scores if s is not stale]
+                        removed += 1
+                    continue
+                r = checked
             if abs((r.game_date - post_date).days) > 1:
                 statuses.add("old")
                 continue
@@ -378,6 +455,10 @@ def main() -> None:
             react(m, CHECK)
         if "dup" in statuses:
             react(m, REPEAT)
+        if "not_daily" in statuses:
+            react(m, NOT_DAILY)  # a Grey is Odd puzzle that isn't the day's daily
+            if "ok" not in statuses:
+                unreact(m, CHECK)
         if "old" in statuses:
             react(m, CLOCK)
 
@@ -404,13 +485,25 @@ def main() -> None:
                                   launch, state.get("roll_snapshots", {}), url, os.getenv("DAILY_ROLL_KEY"))
         state["roll_snapshots"] = roll_days
 
+    costs = state.get("taunt_costs", {})
+    taunts_ready = not launch
+    if launch and not paused:
+        try:
+            fresh = taunt_costs(url, os.environ["DAILY_ROLL_KEY"])
+            if any(fresh.get(d, {}).get(k) != 1 for d in costs for k in costs[d]):
+                raise ValueError("Missing previous taunt receipt")
+            costs = state["taunt_costs"] = fresh
+            taunts_ready = True
+        except (requests.RequestException, ValueError, KeyError, TypeError):
+            print("Taunt ledger unavailable. Keeping saved deductions and deferring recap.", file=sys.stderr)
+
     # Daily recap: once per day, for the day that just ended.
     yesterday = local_now.date() - dt.timedelta(days=1)
     due = yesterday if local_now.time() >= RECAP_AFTER else yesterday - dt.timedelta(days=1)
     last = state.get("last_recap")
     if last is None:
         state["last_recap"] = due.isoformat()  # first run: don't repost a recap that already went out
-    elif last < due.isoformat() and not paused:
+    elif last < due.isoformat() and not paused and taunts_ready:
         # Process pending days in order; an unavailable roll day blocks final recap.
         cursor = dt.date.fromisoformat(last) + dt.timedelta(days=1) if launch else due
         while cursor <= due:
@@ -422,7 +515,7 @@ def main() -> None:
                 if roll_days.get(d, {}).get("status") != "final":
                     print("Recap deferred: roll source unavailable", file=sys.stderr)
                     break
-            embed = recap_embed(scores, cursor, roll_days)
+            embed = recap_embed(scores, cursor, roll_days, costs.get(d))
             if embed:
                 api("POST", f"/channels/{RECAP_CHANNEL_ID}/messages", json={"embeds": [embed]})
                 print(f"Posted recap for {cursor}")
@@ -431,7 +524,7 @@ def main() -> None:
 
     save(SCORES_FILE, scores)
     save(STATE_FILE, state)
-    save(SITE_FILE, website_data(scores, local_now.date(), roll_days, launch))
+    save(SITE_FILE, website_data(scores, local_now.date(), roll_days, launch, costs))
     save(ROLL_CONFIG_FILE, {"enabled": bool(launch and not paused), "launch": launch, "url": os.getenv("DAILY_ROLL_URL") if launch and not paused else None, "key": os.getenv("DAILY_ROLL_KEY") if launch and not paused else None, "live": not paused})
     print(f"Checked {len(messages)} posts: {added} new scores, {removed} removed.")
 

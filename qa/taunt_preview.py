@@ -11,11 +11,11 @@ rows=[dict(name=v['name'],profile_key=k,points=15 if k==hero else 14-i,place=1 i
 data.update(today=day,days={day:dict(overall=rows,games={})})
 with sync_playwright() as pw:
  b=pw.chromium.launch(args=['--no-sandbox'])
- for width in (320,390,1280):
+ for width in (320,390,1280,375):
   p=b.new_page(viewport=dict(width=width,height=844))
   p.set_default_timeout(3000)
   errors=[]
-  p.on('pageerror',lambda e:errors.append(str(e)))
+  p.on('pageerror',lambda e:errors.append(str([key,day,dev])))
   def serve(r):
    file=r.request.url.split('?')[0].split('/')[-1] or 'index.html'
    if file=='data.json':return r.fulfill(json=data)
@@ -33,8 +33,8 @@ with sync_playwright() as pw:
      if(a.p_gesture||!a.p_speech)throw Error('invalid purchase');calls++;events=[{actor:key,day,cost:1,target:a.p_target,speech:a.p_speech,gesture:a.p_gesture,sent:'now'}]
     }
     return {data:events}
-   }})
-  }""",[hero,day])
+   }},dev)
+  }""",[hero,day,width!=375])
   def click(s):p.get_by_role('button',name=s,exact=True).click()
   assert p.locator('.taunt-open').bounding_box()['height']>=44
   click('Champion taunts')
@@ -44,24 +44,33 @@ with sync_playwright() as pw:
   click('Close taunts')
   click('Champion taunts')
   assert not p.get_by_text('Test with sample scores').is_visible()
+  if width==375:
+   assert not p.locator('.taunt-tools').count()
+   assert p.get_by_label('Taunt',exact=True).input_value()==''
+   print('Production controls passed')
+   p.close()
+   continue
   p.locator('.taunt-tools summary').click()
   click('Test with sample scores')
   kind=p.get_by_label('Taunt',exact=True)
   assert kind.input_value()==''
+  assert kind.locator('option[value=speech]').inner_text()=='Text Taunt'
   kind.select_option('speech')
   assert kind.locator('option:disabled').all_text_contents()==['Double Trouble']
   p.get_by_label('Message',exact=True).fill('Hello everyone')
-  click('Show test bubble')
+  click('Show test taunt')
   assert p.locator('blockquote').inner_text()=='Hello everyone'
   assert not p.evaluate('calls')
   click('Exit test')
   assert p.get_by_role('button',name='Review taunt').is_disabled()
   assert kind.input_value()==''
+  assert kind.locator('option[value=speech]').inner_text()=='Text Taunt'
   assert not p.get_by_label('Message',exact=True).is_visible()
   kind.select_option('speech')
   p.get_by_label('Message',exact=True).fill('draft')
   p.get_by_label('Target',exact=True).select_option(index=1)
   assert kind.input_value()==''
+  assert kind.locator('option[value=speech]').inner_text()=='Text Taunt'
   assert p.get_by_role('button',name='Review taunt').is_disabled()
   assert not p.evaluate('calls')
   kind.select_option('speech')

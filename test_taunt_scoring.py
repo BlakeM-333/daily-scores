@@ -32,3 +32,23 @@ class TauntScoring(unittest.TestCase):
         for cost in (-1, 3, True, 1.5):
             with self.assertRaises(ValueError):
                 rank_overall(self.games, taunt_costs={self.a: cost})
+
+    def test_text_taunt_export_and_recap(self):
+        import datetime as dt
+        import os
+        from unittest.mock import patch
+        with patch.dict(os.environ, DISCORD_TOKEN='test', CHANNEL_ID='test'):
+            from run import website_data, recap_embed
+        day = dt.date(2026, 12, 16)
+        d = day.isoformat()
+        scores = [dict(game_date=d, game="wordle", user_id=i, user_name=str(i),
+                       rank_key=i, rank_key2=0, display=str(i), created_at=d) for i in (1,2,3)]
+        costs = {self.a: 1}
+        rolls = {d: {"rolls": {self.a: 12, self.b: 99}, "status": "final"}}
+        export = website_data(scores, day, rolls, d, {d: costs})
+        rows = export["days"][d]["overall"]
+        self.assertEqual(rows[0]["profile_key"], self.b)
+        self.assertEqual((rows[1]["gross"], rows[1]["points"]), (2,1))
+        self.assertEqual(export["profiles"][self.a]["history"][0]["points"], 1)
+        self.assertEqual(next(r["points"] for r in export["all_time"] if r["profile_key"]==self.a), 1)
+        self.assertIn("Text Taunt −1", recap_embed(scores, day, rolls, costs)["fields"][0]["value"])
