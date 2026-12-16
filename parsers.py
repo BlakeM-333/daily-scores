@@ -46,6 +46,7 @@ class Result:
     rank_key: float    # lower is better
     rank_key2: float   # tiebreak, lower is better
     display: str       # what the leaderboard shows
+    puzzle: str | None = None  # which puzzle was played, where a game has several (Grey is Odd)
 
 
 def _int(s: str) -> int:
@@ -158,7 +159,11 @@ def parse_draw_the_plot(text: str, post_date: dt.date) -> Result | None:
 
 
 def parse_grey_is_odd(text: str, post_date: dt.date) -> Result | None:
-    """Fastest time wins; fewer restarts + undos breaks ties. Dated by post day."""
+    """Fastest time wins; fewer restarts + undos breaks ties.
+
+    Records which puzzle was played (size, level, number) so the bot can check
+    it against the site's daily puzzle list.
+    """
     head = re.search(r"Gr[ae]y is Odd\s*[-\u2013\u2014]?\s*([^\n#]*?)\s*#\s*(\d+)", text, re.I)
     if not head:
         return None
@@ -173,7 +178,11 @@ def parse_grey_is_odd(text: str, post_date: dt.date) -> Result | None:
         if m:
             extra += int(m.group(1))
     shown = f"{hours}:{int(t.group(2)):02d}:{t.group(3)}" if hours else f"{int(t.group(2))}:{t.group(3)}"
-    return Result("grey_is_odd", post_date, seconds, extra, shown)
+    kind = re.search(r"(\d+)\s*x\s*(\d+)\s+(liv\s*\d+)", head.group(1), re.I)
+    puzzle = None
+    if kind:
+        puzzle = f"{kind.group(1)}x{kind.group(2)}|{kind.group(3).replace(' ', '').lower()}|{int(head.group(2))}"
+    return Result("grey_is_odd", post_date, seconds, extra, shown, puzzle)
 
 
 def parse_daily_tens(text: str, post_date: dt.date) -> Result | None:
