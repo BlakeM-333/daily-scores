@@ -261,7 +261,7 @@ test('central registries discover new games, preserve score totals and provide c
  env=await mount(page);
  await expect(page.locator('#quest-summary')).toContainText('6 completed');
  await page.evaluate(()=>{
-  state.data.games.connections='Connections';state.data.games.nyt_mini='NYT Mini';state.data.games.future_game='Future Game';
+  state.data.games.nyt_midi='NYT Midi';state.data.games.geoguessr='GeoGuessr';state.data.games.connections='Connections';state.data.games.nyt_mini='NYT Mini';state.data.games.future_game='Future Game';
   const day=state.data.days[state.data.today],row=day.overall[0];
   for(const game of ['connections','nyt_mini','future_game'])day.games[game]=[{name:row.name,profile_key:row.profile_key,place:1,points:0,score:'Test'}];
   row.games+=3;render();
@@ -273,7 +273,7 @@ test('central registries discover new games, preserve score totals and provide c
  await expect(quest.locator('img')).toHaveAttribute('src','assets/environment/connections.png');
  await expect(quest.locator('a')).toHaveAttribute('href','https://www.nytimes.com/games/connections');
  const audit=await page.evaluate(async()=>{const games=LeagueRegistry.audit(state.data.games);return Promise.all(games.filter(g=>g.registered).map(async g=>{const img=new Image();img.src=g.icon;await img.decode();return {key:g.key,loaded:img.naturalWidth>0,link:new URL(g.url).protocol==='https:'};}));});
- expect(audit).toHaveLength(12);expect(audit.every(g=>g.loaded&&g.link)).toBe(true);
+ expect(audit).toHaveLength(14);expect(audit.every(g=>g.loaded&&g.link)).toBe(true);
  await page.getByRole('button',{name:'Score breakdown for DattBoxx'}).click();
  await expect(page.locator('.breakdown-panel:visible .breakdown-total')).toContainText('10 pts');
  await expect(page.locator('.breakdown-panel:visible .breakdown-game').filter({hasText:'Future Game'}).locator('img')).toHaveAttribute('src','assets/environment/game-fallback.svg');
@@ -286,4 +286,32 @@ test('central registries discover new games, preserve score totals and provide c
  expect(await page.evaluate(()=>LeagueRegistry.characterArt('LukeBearLord','podium'))).toBe('assets/characters/BigTurkey18-podium.png');
  expect(await page.evaluate(()=>window.__qa.writes)).toBe(0);
  await page.screenshot({path:test.info().outputPath('registry-audit.png'),fullPage:true});
+});
+
+test('Fortune boards, profile records and incomplete feed',async({page})=>{
+ env=await mount(page,{signed:false});
+ await page.evaluate(({key,today})=>{
+  window.__qa.fortune={count:3,rows:[
+   {profile_key:key,game_date:today,value:420,sequence:1},
+   {profile_key:'b'.repeat(24),game_date:today,value:420,sequence:2},
+   {profile_key:key,game_date:'2026-12-01',value:1,sequence:1}]};
+ },{key,today});
+ await page.locator('#fortune summary').click();
+ const rows=page.locator('.fortune-row');
+ await expect(rows).toHaveCount(3);
+ await expect(rows.first()).toContainText('God');
+ for(const [id,count,first] of [['bottom',3,'DattBoxx'],['highs',2,'God'],['lows',2,'DattBoxx'],['top',3,'God']]){
+  await page.locator('[data-board="'+id+'"]').click();
+  await expect(rows).toHaveCount(count);
+  await expect(rows.first()).toContainText(first);
+ }
+ expect(await page.locator('#fortune').evaluate(e=>e.scrollWidth<=e.clientWidth+1)).toBe(true);
+ await page.locator('#standings .standing-row').filter({hasText:'DattBoxx'}).click();
+ await expect(page.locator('#fortune-profile')).toContainText('210.5');
+ await page.locator('#profile-close').click();
+ await page.evaluate(()=>window.__qa.fortune.count++);
+ await page.locator('#fortune-refresh').click();
+ await expect(rows).toHaveCount(0);
+ await expect(page.locator('#fortune-status')).toContainText('incomplete');
+ expect(await page.evaluate(()=>window.__qa.writes)).toBe(0);
 });

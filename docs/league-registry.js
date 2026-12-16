@@ -15,6 +15,8 @@ const LeagueRegistry=(()=>{
  tightrope:{icon:"tightrope",url:"https://www.britannica.com/quiz/tightrope"},
  strands:{icon:"strands",url:"https://www.nytimes.com/games/strands"},
  connections:{icon:"connections",url:"https://www.nytimes.com/games/connections"},
+ nyt_midi:{icon:"nyt_midi",format:"svg",url:"https://www.nytimes.com/crosswords/game/midi"},
+ geoguessr:{icon:"geoguessr",format:"svg",url:"https://www.geoguessr.com/daily-challenges"},
  nyt_mini:{icon:"nyt_mini",url:"https://www.nytimes.com/crosswords/game/mini"}
  });
  const characters=Object.freeze([
@@ -28,7 +30,7 @@ const LeagueRegistry=(()=>{
  const byAlias=new Map();for(const c of characters)for(const name of [c.name,...c.aliases])byAlias.set(name.toLowerCase(),c);
  function character(name){return byAlias.get(String(name).toLowerCase())||fallback;}
  function characterArt(name,kind){const p=character(name).poses;return own(p,kind)?p[kind]:null;}
- function game(key,label){const m=own(games,key)?games[key]:null;return {key,label:label||key,icon:m?.icon?"assets/environment/"+m.icon+".png":null,url:m?.url||null,registered:!!m};}
+ function game(key,label){const m=own(games,key)?games[key]:null;return {key,label:label||key,icon:m?.icon?"assets/environment/"+m.icon+"."+(m.format||"png"):null,url:m?.url||null,registered:!!m};}
  function gameKeys(roster,extras=[]){return [...new Set([...Object.keys(roster||{}),...extras])];}
  function audit(roster,extras=[]){return gameKeys(roster,extras).map(key=>{const g=game(key,own(roster||{},key)?roster[key]:null);return {...g,missing:[...(!g.registered?["metadata"]:[]),...(!g.icon?["artwork"]:[]),...(!g.url?["play link"]:[])]};});}
  return Object.freeze({games,characters,character,characterArt,game,gameKeys,audit});

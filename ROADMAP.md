@@ -6,6 +6,7 @@ Working roadmap approved December 13, 2026. Future scope is provisional; every p
 |---|---|
 | V1.4 | Released: dynamic time-of-day environments, Winter Festival, champion effects |
 | V1.5A | Centralized presentation registries, game integration audit, onboarding playbooks |
+| V1.5E | Current priority before V1.5B — Hall of Fortune, four official roll boards and profile statistics. Apply fortune_history.sql separately in each authorized environment before release. |
 | V1.5B | Five existing characters: custom victory and humorous inactive poses |
 | V1.5C | Lightweight idle and victory animation, pose selection, inactive players outside the ranked race |
 | V1.5D | Rare dominant-victory Easter eggs; calibrate against historical margins; preserve scoring |

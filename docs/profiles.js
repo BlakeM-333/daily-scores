@@ -30,7 +30,7 @@ function resolveProfile(row){
   }return {p:{name:row.name,history,games},full:false,career:data.all_time.find(r=>r.name===row.name)};
 }
 function openProfile(row,trigger,byKeyboard=false){
-  activeProfile=row;profileTrigger=trigger;profileByKeyboard=byKeyboard;const dialog=q("profile-dialog");q("profile-range").value="30";q("profile-metric").value="daily";q("profile-games").replaceChildren();q("profile-chart").replaceChildren();achievementFilter="all";achievementSignature="";selectProfileTab("overview");renderProfile();if(!dialog.open){dialog.showModal();dialog.scrollTop=0;}
+  activeProfile=row;profileTrigger=trigger;profileByKeyboard=byKeyboard;const dialog=q("profile-dialog");q("profile-range").value="30";q("profile-metric").value="daily";q("profile-games").replaceChildren();q("profile-chart").replaceChildren();achievementFilter="all";achievementSignature="";selectProfileTab("overview");renderProfile();Fortune.refresh();if(!dialog.open){dialog.showModal();dialog.scrollTop=0;}
 }
 function renderProfile(){
   if(!activeProfile)return;const {p,full,career}=resolveProfile(activeProfile),history=p.history;
