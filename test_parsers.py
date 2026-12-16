@@ -82,6 +82,9 @@ www.geoguessr.com/dc/b8e4a6p1""",
 \U0001F7E9\U0001F7E9\U0001F7E9\U0001F7E9\U0001F7E9\U0001F525\U0001F7E9\U0001F4A5
 Burned my answer at Q6. Needed it at Q8.
 Beat my climb \U0001F449 https://kabloom.io/#beat=52-7""",
+    "shrimply_countries": """Shrimply Countries #84 \u00b7 2/6
+\U0001F40B\U0001F7E7\U0001F990
+https://shrimply.andromeda-projects.com""",
 }
 
 DATES = {"geoguessr": dt.date(2026, 12, 15), "nyt_midi": dt.date(2026, 12, 14), "nyt_mini": dt.date(2026, 12, 13), "connections": dt.date(2026, 12, 13), "strands": dt.date(2026, 12, 12), "tightrope": dt.date(2026, 12, 10), "krillion": dt.date(2026, 12, 10), "draw_the_plot": dt.date(2026, 12, 10)}
@@ -139,6 +142,13 @@ def test_nyt_mini():
     assert (slow.rank_key, slow.display) == (3725, "1:02:05")
 
 
+def test_shrimply_countries():
+    r = parse_all(SAMPLES["shrimply_countries"], DAY, K1)[0]
+    assert (r.rank_key, r.display) == (2, "2/6")
+    fail = parse_all("Shrimply Countries #85 \u00b7 X/6\n\U0001F40B\U0001F40B", DAY, K1)[0]
+    assert (fail.rank_key, fail.display) == (7, "X/6") and fail.rank_key > r.rank_key
+
+
 def test_ranking():
     w = rank_game([Entry(1, "Sam", 3, 0, "3/6*"), Entry(2, "Blake", 3, 1, "3/6"),
                    Entry(3, "Jo", 4, 1, "4/6"), Entry(4, "Alex", 4, 1, "4/6")])
@@ -173,6 +183,7 @@ if __name__ == "__main__":
     test_strands()
     test_connections()
     test_nyt_mini()
+    test_shrimply_countries()
     test_ranking()
     test_best_of()
     print("All tests passed")
