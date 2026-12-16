@@ -261,7 +261,7 @@ test('central registries discover new games, preserve score totals and provide c
  env=await mount(page);
  await expect(page.locator('#quest-summary')).toContainText('6 completed');
  await page.evaluate(()=>{
-  state.data.games.connections='Connections';state.data.games.nyt_mini='NYT Mini';state.data.games.future_game='Future Game';
+  state.data.games.nyt_midi='NYT Midi';state.data.games.geoguessr='GeoGuessr';state.data.games.connections='Connections';state.data.games.nyt_mini='NYT Mini';state.data.games.future_game='Future Game';
   const day=state.data.days[state.data.today],row=day.overall[0];
   for(const game of ['connections','nyt_mini','future_game'])day.games[game]=[{name:row.name,profile_key:row.profile_key,place:1,points:0,score:'Test'}];
   row.games+=3;render();
@@ -273,7 +273,7 @@ test('central registries discover new games, preserve score totals and provide c
  await expect(quest.locator('img')).toHaveAttribute('src','assets/environment/connections.png');
  await expect(quest.locator('a')).toHaveAttribute('href','https://www.nytimes.com/games/connections');
  const audit=await page.evaluate(async()=>{const games=LeagueRegistry.audit(state.data.games);return Promise.all(games.filter(g=>g.registered).map(async g=>{const img=new Image();img.src=g.icon;await img.decode();return {key:g.key,loaded:img.naturalWidth>0,link:new URL(g.url).protocol==='https:'};}));});
- expect(audit).toHaveLength(12);expect(audit.every(g=>g.loaded&&g.link)).toBe(true);
+ expect(audit).toHaveLength(14);expect(audit.every(g=>g.loaded&&g.link)).toBe(true);
  await page.getByRole('button',{name:'Score breakdown for DattBoxx'}).click();
  await expect(page.locator('.breakdown-panel:visible .breakdown-total')).toContainText('10 pts');
  await expect(page.locator('.breakdown-panel:visible .breakdown-game').filter({hasText:'Future Game'}).locator('img')).toHaveAttribute('src','assets/environment/game-fallback.svg');
