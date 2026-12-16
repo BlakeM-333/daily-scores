@@ -108,25 +108,29 @@ test('backend outage leaves score breakdown available and clears unverified iden
  expect(await page.evaluate(()=>window.__qa.writes)).toBe(0);
 });
 
-test('achievement catalog, filters, historical progress and official luck',async({page})=>{
+test('earned awards only, identity changes and other profiles',async({page})=>{
  env=await mount(page,{saved:420});
  await expect(page.locator('#quest-summary')).toContainText('6 completed');
  await expect(page.locator('#roll-replay')).toContainText('420');
  await page.locator('#standings .standing-row').filter({hasText:'DattBoxx'}).click();
  await page.getByRole('tab',{name:'Awards',exact:true}).click();
  const root=page.locator('#profile-achievements');
- await expect(root.locator('.achievement-tile')).toHaveCount(16);
+ 
  await expect(root.locator('[data-achievement="first-adventure"]')).toHaveClass(/earned/);
  await expect(root.locator('[data-achievement="blaze-of-glory"]')).toHaveClass(/earned/);
- await expect(root.locator('[data-achievement="natural-disaster"]')).toHaveClass(/locked/);
- await expect(root.locator('[data-achievement="century-club"]')).toHaveClass(/locked/);
- await root.getByRole('button',{name:'Unlocked',exact:true}).click();
- await expect(root.locator('.achievement-tile.locked')).toHaveCount(0);
- await root.getByRole('button',{name:'Locked',exact:true}).click();
- await expect(root.locator('.achievement-tile.earned')).toHaveCount(0);
- await root.getByRole('button',{name:'All',exact:true}).click();
- await expect(root.locator('.achievement-tile')).toHaveCount(16);
- await expect(root.locator('.achievement-summary')).toContainText('/ 16 unlocked');
+ await expect(root.locator('[data-achievement="natural-disaster"],[data-achievement="century-club"],progress,.achievement-filters,.locked')).toHaveCount(0);
+ await expect(root).not.toContainText('Natural Disaster');
+ await expect(page.locator('#profile-awards-summary progress')).toHaveCount(0);
+ await page.evaluate(()=>setQuestIdentity(null));
+ await expect(root.locator('.achievement-tile')).toHaveCount(0);
+ await expect(root).toContainText('Sign in');
+ await page.evaluate(key=>setQuestIdentity(key,'DattBoxx',420,'2026-12-13'),key);
+ await expect(root.locator('.achievement-tile').first()).toBeVisible();
+ await page.locator('#profile-close').click();
+ await page.locator('#standings .standing-row').filter({hasText:/^.*God/}).first().click();
+ await page.getByRole('tab',{name:'Awards',exact:true}).click();
+ await expect(root.locator('.achievement-tile')).toHaveCount(0);
+ await expect(root).toContainText('Only this player');
  expect(await page.evaluate(()=>window.__qa.writes)).toBe(0);
  await page.screenshot({path:test.info().outputPath('achievements.png'),fullPage:true});
 });
@@ -141,7 +145,7 @@ test('profile tabs isolate content, support keyboard, stay sticky and reset on r
  await expect(dialog.locator('#profile-achievements')).toBeHidden();
  await expect(dialog.locator('#profile-chart')).toBeHidden();
  await expect(dialog.locator('#profile-games')).toBeHidden();
- await expect(dialog.locator('#profile-awards-count')).toContainText('/ 16 unlocked');
+ await expect(dialog.locator('#profile-awards-count')).toHaveText(/^\d+ unlocked$/);
  await dialog.locator('#profile-awards-summary').click();
  await expect(tabs.getByRole('tab',{name:'Awards'})).toHaveAttribute('aria-selected','true');
  await expect(dialog.locator('#profile-achievements')).toBeVisible();
