@@ -11,10 +11,13 @@ rows=[dict(name=v['name'],profile_key=k,points=15 if k==hero else 14-i,place=1 i
 data.update(today=day,days={day:dict(overall=rows,games={})})
 with sync_playwright() as pw:
  b=pw.chromium.launch(args=['--no-sandbox'])
- for width in (320,390,1280,375,360,414):
-  dance=width in (360,414)
+ for width in (320,390,1280,375,393,430,360,414):
+  turkey=width in (393,430)
+  dance=turkey or width in (360,414)
+  combo=width in (430,414)
+  effect="turkey" if turkey else "chicken"
   if dance:
-   hero="d45242a7ccd6dc47ee58eba1"
+   hero="22adae45a088922f9730f7e0" if turkey else "d45242a7ccd6dc47ee58eba1"
    for row in rows:
     row.update(points=15 if row["profile_key"]==hero else 10,place=1 if row["profile_key"]==hero else 2)
   p=b.new_page(viewport=dict(width=width,height=844))
@@ -35,7 +38,7 @@ with sync_playwright() as pw:
    window.calls=0;let events=[];
    Taunts.connect({rpc:async(n,a)=>{
     if(n==='buy_taunt'){
-     if(key==='d45242a7ccd6dc47ee58eba1'){
+     if(['22adae45a088922f9730f7e0','d45242a7ccd6dc47ee58eba1'].includes(key)){
       calls++;events.push({actor:key,day,cost:Number(a.p_gesture)+Number(!!a.p_speech),target:a.p_target,speech:a.p_speech,gesture:a.p_gesture,sent:day+'T14:00:0'+calls+'Z'})
       return {data:events.slice()}
      }
@@ -56,17 +59,19 @@ with sync_playwright() as pw:
   if dance:
    kind=p.get_by_label('Taunt',exact=True)
    assert kind.input_value()==''
-   if width==360:p.get_by_label('Target',exact=True).select_option(index=1)
-   kind.select_option('both' if width==414 else 'chicken')
-   if width==414:p.get_by_label('Message',exact=True).fill('Cluck')
+   if not combo:p.get_by_label('Target',exact=True).select_option(index=1)
+   assert kind.locator('option[value='+('chicken' if turkey else 'turkey')+']').count()==0
+   if turkey:assert 'Stone Cold Turkey' in kind.locator('option[value=turkey]').inner_text()
+   kind.select_option('both' if combo else effect)
+   if combo:p.get_by_label('Message',exact=True).fill('Cluck')
    else:assert not p.get_by_label('Message',exact=True).is_visible()
    click('Review taunt')
    p.wait_for_function("document.querySelector('.chicken-film')?.dataset.ready==='true'")
    assert p.evaluate('calls')==0
-   click('Spend 2 points' if width==414 else 'Spend 1 point')
+   click('Spend 2 points' if combo else 'Spend 1 point')
    click('Back')
-   if width==360:
-    assert kind.locator('option[value=chicken]').count()==0
+   if not combo:
+    assert kind.locator('option[value='+effect+']').count()==0
     assert p.get_by_label('Target',exact=True).is_disabled()
     kind.select_option('speech')
     p.get_by_label('Message',exact=True).fill('Cluck')
@@ -76,12 +81,13 @@ with sync_playwright() as pw:
    p.locator('.taunt-modal summary').filter(has_text='Taunt history').click()
    p.get_by_role('button',name='Replay',exact=True).first.click()
    p.wait_for_function("document.querySelector('.chicken-film')?.dataset.ready==='true'")
-   assert p.evaluate('calls')==(1 if width==414 else 2)
+   assert p.evaluate('calls')==(1 if combo else 2)
    assert p.evaluate('k=>visibleDay().overall.find(r=>r.profile_key===k).points',hero)==13
    assert not errors,errors
    click('Close taunts')
    canvas=p.locator('.champion .podium-gesture')
    canvas.wait_for()
+   assert canvas.get_attribute('data-gesture')==effect
    assert not p.locator('.taunt-stage').count()
    assert p.locator('.podium-speech').inner_text().endswith('Cluck')
    assert not p.locator('.champion .champion-art').is_visible()
@@ -92,7 +98,7 @@ with sync_playwright() as pw:
    assert p.locator('.champion .champion-art').is_visible()
    assert not p.locator('.podium-speech').count()
    assert not errors,errors
-   print('Chicken passed',width)
+   print(effect,'passed',width)
    p.close()
    continue
   assert not p.locator('option[value=chicken]').count()
