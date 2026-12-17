@@ -25,6 +25,15 @@
    "overall": [
     {
      "place": 1,
+     "name": "bettergod",
+     "profile_key": "d45242a7ccd6dc47ee58eba1",
+     "points": 0,
+     "games": 3,
+     "counted": 3,
+     "roll": 118
+    },
+    {
+     "place": 2,
      "name": "BigTurkey18",
      "profile_key": "22adae45a088922f9730f7e0",
      "points": 0,
@@ -35,6 +44,33 @@
    ],
    "roll_status": "provisional",
    "games": {
+    "maptap": [
+     {
+      "place": 1,
+      "name": "bettergod",
+      "profile_key": "d45242a7ccd6dc47ee58eba1",
+      "score": "843",
+      "points": 0
+     }
+    ],
+    "strands": [
+     {
+      "place": 1,
+      "name": "bettergod",
+      "profile_key": "d45242a7ccd6dc47ee58eba1",
+      "score": "0 hints",
+      "points": 0
+     }
+    ],
+    "connections": [
+     {
+      "place": 1,
+      "name": "bettergod",
+      "profile_key": "d45242a7ccd6dc47ee58eba1",
+      "score": "Perfect",
+      "points": 0
+     }
+    ],
     "geoguessr": [
      {
       "place": 1,
@@ -2481,7 +2517,7 @@
   },
   {
    "points": 50,
-   "days": 6,
+   "days": 7,
    "wins": 1,
    "name": "bettergod",
    "profile_key": "d45242a7ccd6dc47ee58eba1"
@@ -3042,6 +3078,15 @@
      "roll": 127,
      "finalized": true,
      "win": false
+    },
+    {
+     "date": "2026-12-17",
+     "points": 0,
+     "place": 1,
+     "games": 3,
+     "roll": 118,
+     "finalized": false,
+     "win": false
     }
    ],
    "games": {
@@ -3054,11 +3099,11 @@
      "best": "4/6"
     },
     "maptap": {
-     "played": 6,
-     "firsts": 1,
+     "played": 7,
+     "firsts": 2,
      "wins": 1,
      "points": 6,
-     "place_sum": 21,
+     "place_sum": 22,
      "best": "928"
     },
     "krillion": {
@@ -3118,20 +3163,20 @@
      "best": "2:32"
     },
     "strands": {
-     "played": 2,
-     "firsts": 1,
+     "played": 3,
+     "firsts": 2,
      "wins": 1,
      "points": 1,
-     "place_sum": 4,
+     "place_sum": 5,
      "best": "0 hints"
     },
     "connections": {
-     "played": 2,
-     "firsts": 2,
+     "played": 3,
+     "firsts": 3,
      "wins": 2,
      "points": 3,
-     "place_sum": 2,
-     "best": "3 mistakes"
+     "place_sum": 3,
+     "best": "Perfect"
     },
     "shrimply_countries": {
      "played": 1,
@@ -3194,7 +3239,7 @@
     {
      "date": "2026-12-17",
      "points": 0,
-     "place": 1,
+     "place": 2,
      "games": 1,
      "roll": null,
      "finalized": false,
@@ -3364,7 +3409,9 @@
   },
   "2026-12-17": {
    "status": "provisional",
-   "rolls": {}
+   "rolls": {
+    "d45242a7ccd6dc47ee58eba1": 118
+   }
   }
  }
 }
