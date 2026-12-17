@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex">
+<title>Stone Cold Turkey · Daily Scores</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#09182e;color:#ffedbf;text-align:center;font:700 16px system-ui;min-height:100svh;display:grid;place-items:center}main{width:min(100%,490px);padding:18px 16px}small{color:#96d7ef;letter-spacing:2px;font-size:11px}h1{font:900 clamp(25px,7vw,35px) Georgia;margin:9px 0 16px;color:#ffdb81;text-shadow:0 3px #71321b}
+section{position:relative;border:3px solid #ecbc60;box-shadow:0 0 0 3px #493123,0 14px 40px #0006;overflow:hidden;border-radius:12px;background:linear-gradient(#17396b22,#09182e55),url(assets/environment/living-world/winter-mobile.webp) center/cover,#43668b}
+canvas{display:block;width:100%;position:relative;z-index:1;filter:drop-shadow(1px 3px 2px #0c142280)}
+section:before{content:"";position:absolute;left:16%;right:16%;height:10%;bottom:4%;border:3px solid #6f371a;box-shadow:inset 0 4px #fff3a5,inset 0 -6px #824618,0 4px 0 #321f20;background:linear-gradient(90deg,#8d4a16,#f2ad31 12%,#ffdf75 49%,#e39827 88%,#8b4415);border-radius:10px}
+b{position:absolute;z-index:2;bottom:5%;left:50%;transform:translateX(-50%);background:#18284a;border:2px solid #ffd478;border-radius:4px;padding:3px 16px;font-size:14px}button{color:#14213a;background:linear-gradient(#ffe69b,#edb448);padding:12px 26px;border:2px solid #ffe4a2;border-radius:8px;font:900 16px system-ui;margin:22px 0 8px;box-shadow:0 4px #8b4c21;cursor:pointer}button:active{transform:translateY(2px)}p{font-size:13px;color:#bcd5ef;margin:8px}
+</style></head><body><main><small>DAILY SCORES · GESTURE PREVIEW · V2</small><h1>Stone Cold Turkey</h1>
+<section><canvas width="720" height="800" aria-label="BigTurkey18 smashes two cans together, pours them out and tosses them aside"></canvas><b>BigTurkey18</b></section>
+<button disabled>Loading…</button><p>Development only · No points spent</p></main>
+<script>
+const c=document.querySelector('canvas').getContext('2d'),btn=document.querySelector('button'),between=new Image(),art=new Image(),idle=new Image();
+between.src='turkey-poses.webp';art.src='turkey.webp';idle.src='assets/characters/BigTurkey18-podium.png';
+const poses=[[208,368],[625,368],[1044,368],[208,812],[625,812],[1044,812],[208,1242],[625,1242],[1044,1242]];
+// Each entry marks the end of a hold in milliseconds. Poses 9–14 are in-betweens.
+const additions=[[257,479],[767,479],[1273,479],[256,1004],[761,1004],[1274,1004]];
+const beats=[
+ [280,-1],[510,0],[620,9],[750,1],[860,10],[1290,2],
+ [1420,11],[1490,3],[1630,4],[1710,3],[1810,11],[1930,5],
+ [2040,12],[2260,6],[2520,7],[2780,6],[3070,7],[3270,6],
+ [3360,12],[3440,5],[3520,11],[3620,2],[3730,13],
+ [4350,8],[4530,14],[4970,-1]
+];
+function sparks(t,x,y,n,power){
+ if(t<0||t>.8)return;
+ c.save();c.globalAlpha=1-t/.8;
+ for(let i=0;i<n;i++){
+  const vx=Math.sin(i*14.7)*power,vy=-(.35+.65*(i%9)/8)*power;
+  c.fillStyle=['#fff7dd','#ffc240','#fff'][i%3];
+  c.fillRect(x+vx*t,y+vy*t+475*t*t,3+i%5,5+i%6);
+ }
+ c.restore();
+}
+function draw(ms){
+ c.clearRect(0,0,720,800);
+ let id=beats.find(([end])=>ms<end)?.[1]??-1;
+ if(id<0)c.drawImage(idle,85,152,550,550);
+ else if(id>=9){
+  const [x,y]=additions[id-9],h=id<12?479:489,scale=1.16;
+  c.drawImage(between,x-240,y-h,480,h+6,360-240*scale,686-h*scale,480*scale,(h+6)*scale);
+ }else{
+  const [x,y]=poses[id],h=id<3?368:id<6?429:417;
+  c.drawImage(art,x-200,y-h,400,h+4,60,686-h*1.5,600,(h+4)*1.5);
+ }
+ sparks((ms-280)/1000,350,490,25,240);
+ sparks((ms-1490)/1000,360,122,54,340);
+ if(ms>1960&&ms<3550)for(let i=0;i<7;i++)sparks((ms-1960)/1000-i*.18,360,226,14,130);
+ for(let side of [-1,1]){
+  const t=(ms-3730)/1000;
+  if(t>=0&&t<.65){
+   c.save();c.translate(360+side*(228+325*t),280-560*t+1050*t*t);c.rotate(side*(12*t));
+   c.fillStyle='#29233c';c.fillRect(-22,-38,44,76);
+   c.fillStyle='#e7e3d4';c.fillRect(-19,-35,38,70);
+   c.fillStyle='#c3372a';c.fillRect(-19,-14,38,28);
+   c.fillStyle='#24233755';c.fillRect(10,-35,9,70);
+   c.fillStyle='#fff9';c.fillRect(-14,-33,5,66);c.restore();
+  }
+ }
+ sparks((ms-4480)/1000,354,485,28,250);
+}
+let raf;
+function play(){
+ cancelAnimationFrame(raf);btn.textContent='↻ Replay celebration';
+ let start;
+ function frame(t){start??=t;draw(t-start);if(t-start<4970)raf=requestAnimationFrame(frame)}
+ raf=requestAnimationFrame(frame);
+}
+Promise.all([art.decode(),between.decode(),idle.decode()]).then(()=>{btn.disabled=false;btn.onclick=play;btn.textContent='Play celebration';draw(0);if(!matchMedia('(prefers-reduced-motion: reduce)').matches)play()}).catch(()=>btn.textContent='Reload to retry');
+</script></body></html>
