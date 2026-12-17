@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex">
+<title>Stone Cold Turkey · Daily Scores</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#09182e;color:#ffedbf;text-align:center;font:700 16px system-ui;min-height:100svh;display:grid;place-items:center}main{width:min(100%,490px);padding:18px 16px}small{color:#96d7ef;letter-spacing:2px;font-size:11px}h1{font:900 clamp(25px,7vw,35px) Georgia;margin:9px 0 16px;color:#ffdb81;text-shadow:0 3px #71321b}
+section{position:relative;border:3px solid #ecbc60;box-shadow:0 0 0 3px #493123,0 14px 40px #0006;overflow:hidden;border-radius:12px;background:linear-gradient(#17396b22,#09182e55),url(assets/environment/living-world/winter-mobile.webp) center/cover,#43668b}
+canvas{display:block;width:100%;position:relative;z-index:1;filter:drop-shadow(1px 3px 2px #0c142280)}
+section:before{content:"";position:absolute;left:16%;right:16%;height:10%;bottom:4%;border:3px solid #6f371a;box-shadow:inset 0 4px #fff3a5,inset 0 -6px #824618,0 4px 0 #321f20;background:linear-gradient(90deg,#8d4a16,#f2ad31 12%,#ffdf75 49%,#e39827 88%,#8b4415);border-radius:10px}
+b{position:absolute;z-index:2;bottom:5%;left:50%;transform:translateX(-50%);background:#18284a;border:2px solid #ffd478;border-radius:4px;padding:3px 16px;font-size:14px}button{color:#14213a;background:linear-gradient(#ffe69b,#edb448);padding:12px 26px;border:2px solid #ffe4a2;border-radius:8px;font:900 16px system-ui;margin:22px 0 8px;box-shadow:0 4px #8b4c21;cursor:pointer}button:active{transform:translateY(2px)}p{font-size:13px;color:#bcd5ef;margin:8px}
+</style></head><body><main><small>DAILY SCORES · GESTURE PREVIEW · V3</small><h1>Stone Cold Turkey</h1>
+<section><canvas width="720" height="800" aria-label="BigTurkey18 smashes two cans together, pours them out and tosses them aside"></canvas><b>BigTurkey18</b></section>
+<button disabled>Loading…</button><p>Development only · No points spent</p></main>
+<script>
+const c=document.querySelector('canvas').getContext('2d'),btn=document.querySelector('button'),art=new Image();
+art.src='turkey-v3.webp';
+// All holds, including idle, use one sheet. Anchors are the midpoint between
+// the soles, so changing the reach of the arms never recenters the sprite.
+const poses=[
+ [182,302],[496,302],[807,302],[1118,302],[1432,302],
+ [181,630],[496,630],[808,630],[1119,630],[1433,630],
+ [180,957],[494,957],[803,957],[1116,957],[1431,957]
+];
+const beats=[
+ [280,14],[490,0],[615,1],[745,2],[885,3],[1260,4],
+ [1430,5],[1570,6],[1720,7],[1880,8],[2090,9],[2320,10],
+ [2570,11],[2760,10],[3050,11],[3220,10],[3350,9],
+ [3440,8],[3540,4],[3710,12],[4390,13],[4970,14]
+];
+function sparks(t,x,y,n,power){
+ if(t<0||t>.8)return;
+ c.save();c.globalAlpha=1-t/.8;
+ for(let i=0;i<n;i++){
+  const vx=Math.sin(i*14.7)*power,vy=-(.35+.65*(i%9)/8)*power;
+  c.fillStyle=['#fff7dd','#ffc240','#fff'][i%3];
+  c.fillRect(x+vx*t,y+vy*t+475*t*t,3+i%5,5+i%6);
+ }
+ c.restore();
+}
+function draw(ms){
+ c.clearRect(0,0,720,800);
+ const id=beats.find(([end])=>ms<end)?.[1]??14;
+ const [x,y]=poses[id],h=id<5?302:317,k=1.84;
+ c.drawImage(art,x-150,y-h,300,h+4,360-150*k,686-h*k,300*k,(h+4)*k);
+ sparks((ms-280)/1000,350,490,25,240);
+ sparks((ms-1430)/1000,360,162,54,340);
+ if(ms>1880&&ms<3490)for(let i=0;i<7;i++)sparks((ms-1880)/1000-i*.18,360,232,14,130);
+ for(let side of [-1,1]){
+  const t=(ms-3710)/1000;
+  if(t>=0&&t<.65){
+   c.save();c.translate(360+side*(207+369*t),268-560*t+1050*t*t);c.rotate(side*(12*t));
+   c.fillStyle='#29233c';c.fillRect(-22,-38,44,76);
+   c.fillStyle='#e7e3d4';c.fillRect(-19,-35,38,70);
+   c.fillStyle='#c3372a';c.fillRect(-19,-14,38,28);
+   c.fillStyle='#24233755';c.fillRect(10,-35,9,70);
+   c.fillStyle='#fff9';c.fillRect(-14,-33,5,66);c.restore();
+  }
+ }
+ sparks((ms-4390)/1000,354,485,28,250);
+}
+let raf;
+function play(){
+ cancelAnimationFrame(raf);btn.textContent='↻ Replay celebration';
+ let start;
+ function frame(t){start??=t;draw(t-start);if(t-start<4970)raf=requestAnimationFrame(frame)}
+ raf=requestAnimationFrame(frame);
+}
+art.decode().then(()=>{btn.disabled=false;btn.onclick=play;btn.textContent='Play celebration';draw(0);if(!matchMedia('(prefers-reduced-motion: reduce)').matches)play()}).catch(()=>btn.textContent='Reload to retry');
+</script></body></html>
