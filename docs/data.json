@@ -54,9 +54,9 @@
      "place": 4,
      "name": "BigTurkey18",
      "profile_key": "22adae45a088922f9730f7e0",
-     "points": 0,
-     "games": 1,
-     "counted": 1,
+     "points": 2,
+     "games": 2,
+     "counted": 2,
      "roll": null
     }
    ],
@@ -65,13 +65,20 @@
     "wordle": [
      {
       "place": 1,
+      "name": "BigTurkey18",
+      "profile_key": "22adae45a088922f9730f7e0",
+      "score": "3/6",
+      "points": 2
+     },
+     {
+      "place": 2,
       "name": "DattBoxx",
       "profile_key": "74950f186eaeb0c5110b82d3",
       "score": "5/6",
       "points": 1
      },
      {
-      "place": 2,
+      "place": 3,
       "name": "badgerjahr",
       "profile_key": "a84bb342064bf9ef07fe5520",
       "score": "6/6",
@@ -2685,7 +2692,7 @@
    "profile_key": "d45242a7ccd6dc47ee58eba1"
   },
   {
-   "points": 46,
+   "points": 48,
    "days": 6,
    "wins": 2,
    "name": "BigTurkey18",
@@ -2781,10 +2788,10 @@
    "games": {
     "wordle": {
      "played": 9,
-     "firsts": 5,
-     "wins": 4,
+     "firsts": 4,
+     "wins": 3,
      "points": 8,
-     "place_sum": 18,
+     "place_sum": 19,
      "best": "3/6*"
     },
     "maptap": {
@@ -2983,7 +2990,7 @@
      "firsts": 1,
      "wins": 1,
      "points": 5,
-     "place_sum": 18,
+     "place_sum": 19,
      "best": "4/6"
     },
     "maptap": {
@@ -3418,9 +3425,9 @@
     },
     {
      "date": "2026-12-17",
-     "points": 0,
+     "points": 2,
      "place": 4,
-     "games": 1,
+     "games": 2,
      "roll": null,
      "finalized": false,
      "win": false
@@ -3428,11 +3435,11 @@
    ],
    "games": {
     "wordle": {
-     "played": 5,
-     "firsts": 2,
-     "wins": 2,
-     "points": 8,
-     "place_sum": 13,
+     "played": 6,
+     "firsts": 3,
+     "wins": 3,
+     "points": 10,
+     "place_sum": 14,
      "best": "3/6"
     },
     "maptap": {
