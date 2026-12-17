@@ -135,7 +135,7 @@ with sync_playwright() as pw:
      let hand=-1,feet=-1;
      for(let i=0;i<a.length;i+=4)if(a[i+3]>128){
       feet=Math.floor(i/960);
-      if(i/4%240>=205)hand=feet;
+      if(i/4%240>=195)hand=feet;
      }
      return [hand,feet];
     }""")
