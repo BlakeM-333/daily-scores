@@ -47,7 +47,7 @@ body:has(.taunt-modal[open]){overflow:hidden}
 .taunt-targets img.avatar{width:100%;height:auto}
 /* Frame the approved 480px GIF around the performer and keep the live target portraits. */
 .chicken-window{position:relative;width:min(60%,182px);aspect-ratio:190/266;overflow:hidden;display:grid;place-items:center;border-radius:6px}
-.chicken-window .chicken-film{position:absolute;width:252.632%;height:auto;max-width:none;left:-76.316%;top:-12.782%;margin:0}
+.chicken-window .chicken-film{position:absolute;width:100%;height:100%;inset:0;margin:0}
 .champion-figure.performing{position:relative;overflow:visible}
 .performing .champion-art{visibility:hidden}
 .podium-gesture{position:absolute;left:50%;transform:translateX(-50%);pointer-events:none;height:auto;max-width:none;filter:drop-shadow(0 3px 1px #17231d88)}

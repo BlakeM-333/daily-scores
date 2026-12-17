@@ -47,11 +47,22 @@ window.Taunts=(()=>{
   if(e.gesture&&e.actor===chicken){
    const crop=node("div","chicken-window");
    const play=()=>{
-    const film=node("img","chicken-film");
-    film.alt="bettergod performing the Chicken Taunt";
-    film.onerror=()=>crop.replaceChildren(node("span",null,"Animation unavailable"));
-    film.src="chicken.gif?play="+Date.now();
+    const film=node("canvas","chicken-film");
+    film.width=190;film.height=266;
+    film.setAttribute("role","img");
+    film.setAttribute("aria-label","bettergod performing the Chicken Taunt");
     crop.replaceChildren(film);
+    loadChicken().then(()=>{
+     let start;
+     function draw(now){
+      if(!film.isConnected||!modal.open)return;
+      start??=now;
+      paintChicken(film,Math.min(4799,now-start));
+      film.dataset.ready="true";
+      if(now-start<4800)requestAnimationFrame(draw);
+     }
+     requestAnimationFrame(draw);
+    }).catch(()=>crop.replaceChildren(node("span",null,"Animation unavailable")));
    };
    if(matchMedia("(prefers-reduced-motion: reduce)").matches)crop.append(button("Play Chicken Taunt",play));
    else play();
@@ -64,8 +75,53 @@ window.Taunts=(()=>{
 
   return frame;
  }
- const frames=[[50,0],[100,1],[150,2],[200,3],[250,4],[300,5],[400,6],[450,7],[500,8],[550,9],[600,10],[650,11],[730,12],[750,13],[780,14],[800,15],[830,16],[850,17],[880,18],[900,19],[930,20],[950,21],[980,22],[1000,23],[1030,24],[1130,18],[1230,25],[1350,26],[1380,27],[1400,28],[1430,29],[1450,30],[1480,31],[1500,32],[1600,26],[1700,25],[1830,18],[1850,33],[1880,34],[1900,35],[1930,36],[1950,37],[1980,38],[2080,18],[2180,25],[2300,26],[2330,27],[2350,28],[2380,29],[2400,30],[2430,31],[2450,32],[2550,26],[2650,25],[2780,18],[2800,33],[2830,34],[2850,35],[2880,36],[2900,37],[2930,38],[3030,18],[3130,25],[3250,26],[3280,27],[3300,28],[3330,29],[3350,30],[3380,31],[3550,32],[3600,39],[3650,40],[3700,41],[3750,42],[3800,43],[3850,44],[3900,45],[3950,46],[4000,47],[4050,48],[4100,49],[4150,50],[4200,51],[4250,52],[4300,53],[4350,6],[4400,5],[4450,4],[4500,3],[4550,2],[4600,1],[4750,0],[4800,54]];
+ // Hold the six clean wing poses. The old intervening frames threw feathers
+ // across a fixed scene, which doesn't line up with a responsive podium.
+ const frames=[
+  [50,0],[100,1],[150,2],[200,3],[250,4],[300,5],[650,6],
+  [880,18],[1030,38],[1130,18],[1230,25],
+  [1350,26],[1500,32],[1600,26],[1700,25],
+  [1830,18],[1980,38],[2080,18],[2180,25],
+  [2300,26],[2450,32],[2550,26],[2650,25],
+  [2780,18],[2930,38],[3030,18],[3130,25],
+  [3250,26],[3780,32],[4350,6],
+  [4400,5],[4450,4],[4500,3],[4550,2],[4600,1],[4750,0],[4800,54]
+ ];
  const atlas=new Image();
+ function loadChicken(){
+  if(!atlas.src)atlas.src="chicken-atlas.webp";
+  return atlas.decode();
+ }
+ function paintChicken(canvas,t){
+  const ctx=canvas.getContext("2d");
+  const idx=frames.find(([end])=>end>t)[1];
+  ctx.clearRect(0,0,190,266);
+  ctx.drawImage(atlas,idx%10*190,Math.floor(idx/10)*266,190,266,0,0,190,266);
+  // A compact costume change, contained entirely inside the character bounds.
+  const p=(t-(t<2000?400:3530))/500;
+  if(p<=0||p>=1)return;
+  const scale=Math.sin(Math.PI*p),turn=p*1.2;
+  ctx.save();
+  ctx.translate(95,142-22*p);
+  ctx.globalAlpha=Math.min(1,scale*2);
+  function puff(x,y,r,color){
+   ctx.fillStyle=color;ctx.beginPath();ctx.arc(x,y,r,0,2*Math.PI);ctx.fill();
+  }
+  puff(0,0,58*scale,"#fff0cb");
+  for(let i=0;i<9;i++){
+   const a=i*2*Math.PI/9+turn,x=Math.cos(a)*52*scale,y=Math.sin(a)*68*scale;
+   puff(x,y,29*scale,"#fff0cb");
+   puff(x,y-5*scale,24*scale,"#ffce71");
+  }
+  for(let i=0;i<7;i++){
+   const a=i*2*Math.PI/7+turn;
+   ctx.save();ctx.translate(Math.cos(a)*(55+28*p),Math.sin(a)*(63+35*p));
+   ctx.rotate(a+1.15);
+   ctx.fillStyle="#fff5d8";ctx.beginPath();ctx.ellipse(0,0,11,4,0,0,Math.PI*2);ctx.fill();
+   ctx.fillStyle="#cf8036";ctx.fillRect(-10,-1,15,2);ctx.restore();
+  }
+  ctx.restore();
+ }
  let active=null;
  function stop(){
 
@@ -86,7 +142,7 @@ window.Taunts=(()=>{
   if(e.target!=="all")bubble.prepend(node("strong",null,"@"+name(e.target)+" "));
   const play=active={canvas,bubble};
   const dance=e.gesture&&e.actor===chicken;
-  let start,last=-1;
+  let start;
   function tick(now){
    if(active!==play)return;
    const figure=locate(e.actor);
@@ -101,13 +157,7 @@ window.Taunts=(()=>{
    }
    const rect=figure.getBoundingClientRect(),unit=Math.min(rect.width,rect.height)/220;
    if(dance){
-    const idx=frames.find(([end])=>end>t)[1];
-    if(idx!==last){
-     const ctx=canvas.getContext("2d");
-     ctx.clearRect(0,0,190,266);
-     ctx.drawImage(atlas,idx%10*190,Math.floor(idx/10)*266,190,266,0,0,190,266);
-     last=idx;
-    }
+    paintChicken(canvas,t);
     canvas.style.width=190*unit+"px";
     canvas.style.bottom=3*unit+"px";
    }
@@ -121,8 +171,7 @@ window.Taunts=(()=>{
    play.raf=requestAnimationFrame(tick);
   }
   if(!dance)return tick(performance.now());
-  if(!atlas.src)atlas.src="chicken-atlas.webp";
-  atlas.decode().then(()=>tick(performance.now())).catch(()=>{
+  loadChicken().then(()=>tick(performance.now())).catch(()=>{
    if(active===play&&e.demo){
     atlas.removeAttribute("src");
     q("champions-title").querySelector("button").textContent="Retry Chicken Taunt";

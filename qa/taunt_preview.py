@@ -61,7 +61,7 @@ with sync_playwright() as pw:
    if width==414:p.get_by_label('Message',exact=True).fill('Cluck')
    else:assert not p.get_by_label('Message',exact=True).is_visible()
    click('Review taunt')
-   p.wait_for_function("document.querySelector('.chicken-film')?.naturalWidth===480")
+   p.wait_for_function("document.querySelector('.chicken-film')?.dataset.ready==='true'")
    assert p.evaluate('calls')==0
    click('Spend 2 points' if width==414 else 'Spend 1 point')
    click('Back')
@@ -75,7 +75,7 @@ with sync_playwright() as pw:
     click('Back')
    p.locator('.taunt-modal summary').filter(has_text='Taunt history').click()
    p.get_by_role('button',name='Replay',exact=True).first.click()
-   p.wait_for_function("document.querySelector('.chicken-film')?.naturalWidth===480")
+   p.wait_for_function("document.querySelector('.chicken-film')?.dataset.ready==='true'")
    assert p.evaluate('calls')==(1 if width==414 else 2)
    assert p.evaluate('k=>visibleDay().overall.find(r=>r.profile_key===k).points',hero)==13
    assert not errors,errors
