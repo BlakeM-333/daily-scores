@@ -79,6 +79,19 @@ with sync_playwright() as pw:
    assert p.evaluate('calls')==(1 if width==414 else 2)
    assert p.evaluate('k=>visibleDay().overall.find(r=>r.profile_key===k).points',hero)==13
    assert not errors,errors
+   click('Close taunts')
+   canvas=p.locator('.champion .podium-gesture')
+   canvas.wait_for()
+   assert not p.locator('.taunt-stage').count()
+   assert p.locator('.podium-speech').inner_text().endswith('Cluck')
+   assert not p.locator('.champion .champion-art').is_visible()
+   p.evaluate('render()')
+   canvas.wait_for()
+   assert p.evaluate('document.documentElement.scrollWidth<=innerWidth')
+   canvas.wait_for(state='detached',timeout=7000)
+   assert p.locator('.champion .champion-art').is_visible()
+   assert not p.locator('.podium-speech').count()
+   assert not errors,errors
    print('Chicken passed',width)
    p.close()
    continue

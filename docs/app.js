@@ -29,7 +29,7 @@ function podium(rows,all=false){
   const ordered=arenaOrder(ranked);target.dataset.count=String(ordered.length);
   ordered.forEach(entry=>{
     const place=entry.place,item=node("div","podium-player rank-"+place+(place===1?" champion":"")+(place>3?" ground-player":""));
-    const figure=node("div","champion-figure");const im=avatar(entry.name,entry.name+" as "+cfg(entry.name).role,"podium");im.className="champion-art";im.loading="eager";figure.append(im);
+    const figure=node("div","champion-figure");figure.dataset.actor=entry.profile_key||"";const im=avatar(entry.name,entry.name+" as "+cfg(entry.name).role,"podium");im.className="champion-art";im.loading="eager";figure.append(im);
     const rankLabel=place===1?"1ST":place===2?"2ND":place===3?"3RD":place+"TH";
     const pedestal=node("div","pedestal",rankLabel);pedestal.setAttribute("aria-label",rankLabel+" place");
     item.append(figure,pedestal,node("div","champion-name",entry.name));profileButton(item,entry);target.append(item);
