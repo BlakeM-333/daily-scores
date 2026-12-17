@@ -128,6 +128,18 @@ with sync_playwright() as pw:
     assert left==(not combo),(victim,left)
     assert ('matrix(-1' in bounds[4])== (not combo),bounds
     p.locator('.champion-figure[data-actor="'+victim+'"] span').filter(has_text='!').wait_for(timeout=5000)
+    # At the held reveal, the hand should clear the old low reach without lifting the boots.
+    p.wait_for_timeout(500)
+    hand,feet=canvas.evaluate("""c=>{
+     const a=c.getContext('2d').getImageData(0,0,240,259).data;
+     let hand=-1,feet=-1;
+     for(let i=0;i<a.length;i+=4)if(a[i+3]>128){
+      feet=Math.floor(i/960);
+      if(i/4%240>=205)hand=feet;
+     }
+     return [hand,feet];
+    }""")
+    assert 110<=hand<=169 and feet>=256,(hand,feet)
    canvas.wait_for(state='detached',timeout=8000)
    assert p.locator('.champion .champion-art').is_visible()
    assert not p.locator('.podium-speech').count()

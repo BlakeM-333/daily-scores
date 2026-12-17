@@ -14,10 +14,26 @@ window.Taunts=(()=>{
   if(!deliverySheet.src)deliverySheet.src="delivery-v6.webp";
   return deliverySheet.decode();
  }
- function paintDelivery(canvas,t){
+ function paintDelivery(canvas,t,lift=.8){
   const ctx=canvas.getContext("2d"),frame=deliveryFrames.find(([end])=>end>t)[1];
   ctx.clearRect(0,0,240,259);
-  ctx.drawImage(deliverySheet,frame%8*240,Math.floor(frame/8)*259,240,259,0,0,240,259);
+  const draw=i=>ctx.drawImage(deliverySheet,i%8*240,Math.floor(i/8)*259,240,259,0,0,240,259);
+  if(frame<33||frame>42)return draw(frame);
+  // Keep the boots and legs from the half squat. Pivot the reveal at the belt.
+  const reach=frame>=35;
+  ctx.save();
+  ctx.beginPath();
+  ctx.moveTo(0,174);ctx.lineTo(145,164);ctx.lineTo(166,176);ctx.lineTo(179,186);ctx.lineTo(188,201);ctx.lineTo(240,201);ctx.lineTo(240,259);ctx.lineTo(0,259);ctx.clip();
+  draw(32);
+  ctx.restore();
+  ctx.save();
+  ctx.translate(120,170);
+  ctx.rotate(reach?-.36*lift:-.065);
+  ctx.translate(-133,reach?-193:-184);
+  ctx.beginPath();
+  ctx.moveTo(0,0);ctx.lineTo(240,0);ctx.lineTo(240,189);ctx.lineTo(189,reach?189:184);ctx.lineTo(168,reach?202:193);ctx.lineTo(124,217);ctx.lineTo(112,191);ctx.lineTo(87,205);ctx.lineTo(67,225);ctx.lineTo(58,236);ctx.lineTo(0,226);ctx.clip();
+  draw(frame);
+  ctx.restore();
  }
  const gestures=new Map([
   [hero,{id:"delivery",scope:"one",title:"Special Delivery",combo:"Special Delivery + Text",width:240,height:259,size:200,bottom:7,duration:6150,load:loadDelivery,paint:paintDelivery}],
@@ -234,16 +250,19 @@ function paintTurkey(canvas,ms){
    }
    const rect=figure.getBoundingClientRect(),unit=Math.min(rect.width,rect.height)/220;
    if(dance){
+    let lift;
     if(dance.scope==="one"){
      const target=locate(e.target);
      const dest=target?.getBoundingClientRect();
+     // Scale the vertical gap to the sprite, independent of device width.
+     if(dest&&unit>0)lift=Math.max(0,Math.min(1,1-(dest.bottom-rect.bottom)/(70*unit)));
      canvas.style.transform=dest&&dest.left+dest.width/2<rect.left+rect.width/2?"translateX(-50%) scaleX(-1)":"translateX(-50%)";
      if(target&&t>=3250&&t<4650){
       if(reaction.parentNode!==target)target.append(reaction);
       reaction.style.bottom=Math.min(dest.width,dest.height)+"px";
      }else reaction.remove();
     }
-    dance.paint(canvas,t);
+    dance.paint(canvas,t,lift);
     canvas.style.width=dance.size*unit+"px";
     canvas.style.bottom=dance.bottom*unit+"px";
    }
