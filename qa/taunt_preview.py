@@ -67,6 +67,7 @@ with sync_playwright() as pw:
    assert kind.input_value()==''
    if delivery:
     assert not kind.locator('option[value=delivery],option[value=both]').count()
+    p.evaluate('()=>{let d=dayData();d.overall=RollView.project(d.overall,new Map());render()}')
     targets=p.evaluate("Array.from(document.querySelectorAll('#podium .champion-figure'),f=>f.dataset.actor)")
     victim=targets[-1 if combo else 0]
     assert victim!=hero
@@ -123,6 +124,8 @@ with sync_playwright() as pw:
    assert bounds[0]==hero and bounds[1]<2 and -.02<bounds[2]<.09 and .46<bounds[3]<1.18,bounds
    assert not p.locator('dialog[open],.taunt-stage').count()
    if delivery:
+    left=p.evaluate("victim=>{const all=Array.from(document.querySelectorAll('#podium .champion-figure'));return all.find(f=>f.dataset.actor===victim).getBoundingClientRect().left<document.querySelector('.performing').getBoundingClientRect().left}",victim)
+    assert left==(not combo),(victim,left)
     assert ('matrix(-1' in bounds[4])== (not combo),bounds
     p.locator('.champion-figure[data-actor="'+victim+'"] span').filter(has_text='!').wait_for(timeout=5000)
    canvas.wait_for(state='detached',timeout=8000)
