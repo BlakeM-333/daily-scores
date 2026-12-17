@@ -123,12 +123,17 @@ window.Taunts=(()=>{
   if(!dance)return tick(performance.now());
   if(!atlas.src)atlas.src="chicken-atlas.webp";
   atlas.decode().then(()=>tick(performance.now())).catch(()=>{
+   if(active===play&&e.demo){
+    atlas.removeAttribute("src");
+    q("champions-title").querySelector("button").textContent="Retry Chicken Taunt";
+   }
    if(active===play)e.speech?perform({...e,gesture:false},next):next();
   });
  }
  modal.addEventListener("close",show);
  function show(){
   open.hidden=state.view!=="today"||!state.data;
+  if(demoMode)return;
   if(open.hidden||state.data.today!==day||!ready){stop();return}
   const leaders=visibleDay().overall.filter(r=>r.place===1).map(r=>r.profile_key);
   const list=[];
@@ -157,7 +162,7 @@ window.Taunts=(()=>{
    if(id!==version)return;
    if(r.error)throw Error();
    accept(r.data);
-  }catch{if(id===version){ready=false;stop()}}
+  }catch{if(id===version){ready=false;if(!demoMode)stop()}}
  }
  function history(){
   const list=node("details");list.append(node("summary",null,"Taunt history · "+log.length));
@@ -269,17 +274,33 @@ window.Taunts=(()=>{
   if(!practice)footer();
   update();if(edit)input.focus();
  }
+ // The development demo is a visual preview only. It needs no session or taunt log.
+ const demoMode=location.pathname==="/daily-scores-preview/"&&new URLSearchParams(location.search).get("podiumDemo")==="chicken";
+ if(demoMode){
+  const motion=matchMedia("(prefers-reduced-motion: reduce)");
+  const demo=button("▶ Play Chicken Taunt",startDemo,"taunt-open");
+  let started=false;
+  function startDemo(){
+   if(!locate(chicken)||modal.open||document.hidden||state.view!=="today")return;
+   started=true;
+   demo.textContent="↻ Replay Chicken Taunt";
+   perform({actor:chicken,target:"all",gesture:true,demo:true});
+  }
+  function syncDemo(){
+   if(state.view!=="today"){stop();return}
+   if(!locate(chicken))return;
+   q("champions-title").replaceChildren(demo);
+   if(!started&&!motion.matches)startDemo();
+  }
+  document.addEventListener("scoreboard:render",syncDemo);
+  document.addEventListener("visibilitychange",syncDemo);
+  if(state.data)syncDemo();
+ }
  function connect(c,preview=false){
   development=preview;
   client=c;document.body.append(modal);
   const actions=node("div","taunt-actions"),roll=q("daily-roll-action");
   roll.before(actions);actions.append(roll,open);
-  if(development&&new URLSearchParams(location.search).get("podiumDemo")==="chicken"){
-   const demo=button("Play Chicken Taunt",()=>perform({actor:chicken,target:"all",gesture:true}),"taunt-open");
-   actions.after(demo);
-   const sync=()=>{demo.hidden=state.view!=="today"||!locate(chicken)};
-   document.addEventListener("scoreboard:render",sync);sync();
-  }
   open.onclick=async()=>{if(busy)return;stop();body.replaceChildren(node("p",null,"Loading…"));modal.showModal();await refresh();studio()};
   document.addEventListener("scoreboard:render",show);
   function reset(){
