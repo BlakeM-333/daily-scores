@@ -7,19 +7,32 @@ window.Taunts=(()=>{
   if(!art.src)art.src="turkey-v3.webp";
   return art.decode();
  }
+ const hero="74950f186eaeb0c5110b82d3";
+ const deliverySheet=new Image();
+ const deliveryFrames=[[450,0],[500,1],[550,2],[600,3],[650,4],[700,5],[750,6],[800,7],[850,8],[900,9],[950,10],[1000,11],[1050,12],[1100,13],[1150,14],[1350,15],[1550,16],[1850,17],[2050,18],[2100,19],[2150,20],[2200,21],[2250,22],[2300,23],[2350,24],[2400,23],[2450,22],[2500,21],[2550,20],[2600,19],[2650,24],[2700,25],[2750,26],[2800,27],[2850,28],[2900,29],[2950,30],[3000,31],[3050,32],[3150,33],[3250,34],[3300,35],[3350,36],[3400,37],[3450,38],[3500,39],[3550,40],[3600,41],[4650,42],[4750,34],[4850,33],[5000,32],[5100,31],[5150,43],[5200,44],[5250,45],[5300,46],[5350,47],[5400,48],[5450,7],[5500,8],[5550,49],[5600,50],[5650,51],[5700,52],[5750,53],[5800,54],[6150,0]];
+ function loadDelivery(){
+  if(!deliverySheet.src)deliverySheet.src="delivery-v6.webp";
+  return deliverySheet.decode();
+ }
+ function paintDelivery(canvas,t){
+  const ctx=canvas.getContext("2d"),frame=deliveryFrames.find(([end])=>end>t)[1];
+  ctx.clearRect(0,0,240,259);
+  ctx.drawImage(deliverySheet,frame%8*240,Math.floor(frame/8)*259,240,259,0,0,240,259);
+ }
  const gestures=new Map([
+  [hero,{id:"delivery",scope:"one",title:"Special Delivery",combo:"Special Delivery + Text",width:240,height:259,size:200,bottom:7,duration:6150,load:loadDelivery,paint:paintDelivery}],
   [chicken,{id:"chicken",title:"Chicken Taunt",combo:"Chicken + Text",width:190,height:266,size:190,bottom:3,duration:4800,load:loadChicken,paint:paintChicken}],
   [turkey,{id:"turkey",title:"Stone Cold Turkey",combo:"Stone Cold Turkey + Text",width:720,height:800,size:276,bottom:-37,duration:4970,load:loadTurkey,paint:paintTurkey}]
  ]);
- const hero="74950f186eaeb0c5110b82d3";
+
  // Stable IDs allow several variants per target type. Null actor means league-wide.
  const catalog=[
   {id:"speech",label:"Text Taunt",scope:"both",actor:null},
   ...Array.from(gestures,([actor,g])=>[
-   {id:g.id,label:g.title+" · 1 pt",scope:"both",actor},
-   {id:"both",label:g.combo+" · 2 pts",scope:"both",actor}
+   {id:g.id,label:g.title+" · 1 pt",scope:g.scope||"both",actor},
+   {id:"both",label:g.combo+" · 2 pts",scope:g.scope||"both",actor}
   ]).flat(),
-  {id:"delivery",label:"Special Delivery",scope:"one",actor:hero,file:"delivery.webp"},
+
   {id:"double",label:"Double Trouble",scope:"all",actor:hero,file:"double.webp"}
  ];
  function choices(actor,target){
@@ -187,7 +200,7 @@ function paintTurkey(canvas,ms){
   if(!active)return;
   cancelAnimationFrame(active.raf);
   active.figure?.classList.remove("performing");
-  active.canvas.remove();active.bubble.remove();active=null;
+  active.reaction.remove();active.canvas.remove();active.bubble.remove();active=null;
  }
  function locate(actor){
   return Array.from(q("podium").querySelectorAll(".champion-figure")).find(el=>el.dataset.actor===actor);
@@ -201,7 +214,10 @@ function paintTurkey(canvas,ms){
   canvas.setAttribute("aria-hidden","true");
   bubble.setAttribute("role","status");
   if(e.target!=="all")bubble.prepend(node("strong",null,"@"+name(e.target)+" "));
-  const play=active={canvas,bubble};
+  const reaction=node("span",null,"!");
+  reaction.setAttribute("aria-hidden","true");
+  reaction.style.cssText="position:absolute;left:50%;transform:translateX(-50%);color:#ffdc72;text-shadow:0 2px 2px #251329,-1px -1px #251329;font:900 clamp(17px,4vw,32px) system-ui;pointer-events:none;z-index:5";
+  const play=active={canvas,bubble,reaction};
 
   let start;
   function tick(now){
@@ -218,6 +234,15 @@ function paintTurkey(canvas,ms){
    }
    const rect=figure.getBoundingClientRect(),unit=Math.min(rect.width,rect.height)/220;
    if(dance){
+    if(dance.scope==="one"){
+     const target=locate(e.target);
+     const dest=target?.getBoundingClientRect();
+     canvas.style.transform=dest&&dest.left+dest.width/2<rect.left+rect.width/2?"translateX(-50%) scaleX(-1)":"translateX(-50%)";
+     if(target&&t>=3250&&t<4650){
+      if(reaction.parentNode!==target)target.append(reaction);
+      reaction.style.bottom=Math.min(dest.width,dest.height)+"px";
+     }else reaction.remove();
+    }
     dance.paint(canvas,t);
     canvas.style.width=dance.size*unit+"px";
     canvas.style.bottom=dance.bottom*unit+"px";
@@ -234,8 +259,8 @@ function paintTurkey(canvas,ms){
   if(!dance)return tick(performance.now());
   dance.load().then(()=>tick(performance.now())).catch(()=>{
    if(active===play&&e.demo){
-    atlas.removeAttribute("src");
-    q("champions-title").querySelector("button").textContent="Retry Chicken Taunt";
+    
+    q("champions-title").querySelector("button").textContent="Retry "+dance.title;
    }
    if(active===play)e.speech?perform({...e,gesture:false},next):next();
   });
@@ -296,7 +321,7 @@ function paintTurkey(canvas,ms){
   const mine=practice?[]:events(key);
   const canTalk=!mine.some(e=>e.speech);
   const gesture=gestures.get(key);
-  const canDance=!!gesture&&!mine.some(e=>e.gesture);
+  const canDance=!!gesture&&!mine.some(e=>e.gesture||(gesture.scope==="one"&&e.target==="all"));
   body.replaceChildren(node("h2",null,practice?"Taunt test":"Champion taunts"));
   const leader=rows.find(r=>r.place===1);
   const banner=node("div","taunt-leader"),info=node("div");
@@ -306,7 +331,7 @@ function paintTurkey(canvas,ms){
    node("strong",null,leaders.map(r=>r.name).join(" & ")||"Awaiting scores"));
   const badge=node("span",null,practice?"Free":"Cost 1 pt");
   banner.append(info,badge);
-  body.append(banner,node("p","taunt-rule",practice?"Practice only. No points will be spent.":gesture?"First place only. Text and gesture cost 1 point each, once per day. Both use the same target.": "First place can send one Text Taunt per day. Messages expire at midnight Central."));
+  body.append(banner,node("p","taunt-rule",practice?"Practice only. No points will be spent.":gesture?.scope==="one"?"Choose one opponent for Special Delivery. Text and gesture cost 1 point each and share a target.":gesture?"First place only. Text and gesture cost 1 point each, once per day. Both use the same target.": "First place can send one Text Taunt per day. Messages expire at midnight Central."));
   const footer=()=>body.append(node("small","taunt-soon","More gestures in development"),history(),...(development?[tools]:[]));
   if(!practice){
    const reason=!ready?"History unavailable. Reopen to retry.":!key?"":state.data.today!==day||questIdentity.day!==day?"Waiting for today’s standings.":me?.place!==1?"Take first place to send a taunt.":!canTalk&&!canDance?"You’ve used today’s available taunts.":me.points<1?"You need at least one point.":"";
@@ -334,8 +359,8 @@ function paintTurkey(canvas,ms){
     if(t.file){opt.disabled=true;upcoming.append(opt)}
     else kind.add(opt);
    }
-   if(!upcoming.children.length)upcoming.append(new Option("Character animations","pending"));
-   upcoming.disabled=true;kind.append(upcoming);
+
+   upcoming.disabled=true;if(upcoming.children.length)kind.append(upcoming);
   }
   populate();
   if(edit){kind.value=edit.gesture?(edit.speech?"both":gesture.id):"speech";input.value=edit.speech||""}
@@ -386,20 +411,23 @@ function paintTurkey(canvas,ms){
   update();if(edit)input.focus();
  }
  // The development demo is a visual preview only. It needs no session or taunt log.
- const demoMode=location.pathname==="/daily-scores-preview/"&&new URLSearchParams(location.search).get("podiumDemo")==="chicken";
+ const demoId=location.pathname==="/daily-scores-preview/"&&new URLSearchParams(location.search).get("podiumDemo");
+ const demoActor=Array.from(gestures).find(([,g])=>g.id===demoId)?.[0];
+ const demoMode=!!demoActor;
  if(demoMode){
   const motion=matchMedia("(prefers-reduced-motion: reduce)");
-  const demo=button("▶ Play Chicken Taunt",startDemo,"taunt-open");
+  const demo=button("▶ Play "+gestures.get(demoActor).title,startDemo,"taunt-open");
   let started=false;
   function startDemo(){
-   if(!locate(chicken)||modal.open||document.hidden||state.view!=="today")return;
+   if(!locate(demoActor)||modal.open||document.hidden||state.view!=="today")return;
    started=true;
-   demo.textContent="↻ Replay Chicken Taunt";
-   perform({actor:chicken,target:"all",gesture:true,demo:true});
+   demo.textContent="↻ Replay "+gestures.get(demoActor).title;
+   const opponents=Array.from(q("podium").querySelectorAll(".champion-figure")).map(f=>f.dataset.actor).filter(k=>k&&k!==demoActor);
+   perform({actor:demoActor,target:demoActor===hero?opponents[0]:"all",gesture:true,demo:true});
   }
   function syncDemo(){
    if(state.view!=="today"){stop();return}
-   if(!locate(chicken))return;
+   if(!locate(demoActor))return;
    q("champions-title").replaceChildren(demo);
    if(!started&&!motion.matches)startDemo();
   }

@@ -9,15 +9,21 @@ data=json.loads(Path("docs/data.json").read_text())
 hero='74950f186eaeb0c5110b82d3'
 rows=[dict(name=v['name'],profile_key=k,points=15 if k==hero else 14-i,place=1 if k==hero else i+1,games=0,counted=0) for i,(k,v) in enumerate(data['profiles'].items())]
 data.update(today=day,days={day:dict(overall=rows,games={})})
+# Require a playback case for every registered gesture.
+import re
+registry=Path("docs/taunts.js").read_text().split("const gestures=new Map([")[1].split("]);")[0]
+registered=set(re.findall(r'id:"([^"]+)"',registry))
+tested=set()
 with sync_playwright() as pw:
  b=pw.chromium.launch(args=['--no-sandbox'])
- for width in (320,390,1280,375,393,430,360,414):
+ for width in (320,390,1280,375,384,1281,393,430,360,414):
   turkey=width in (393,430)
-  dance=turkey or width in (360,414)
-  combo=width in (430,414)
-  effect="turkey" if turkey else "chicken"
+  delivery=width in (384,1281)
+  dance=delivery or turkey or width in (360,414)
+  combo=width in (430,414,1281)
+  effect="delivery" if delivery else "turkey" if turkey else "chicken"
   if dance:
-   hero="22adae45a088922f9730f7e0" if turkey else "d45242a7ccd6dc47ee58eba1"
+   hero="74950f186eaeb0c5110b82d3" if delivery else "22adae45a088922f9730f7e0" if turkey else "d45242a7ccd6dc47ee58eba1"
    for row in rows:
     row.update(points=15 if row["profile_key"]==hero else 10,place=1 if row["profile_key"]==hero else 2)
   p=b.new_page(viewport=dict(width=width,height=844))
@@ -38,7 +44,7 @@ with sync_playwright() as pw:
    window.calls=0;let events=[];
    Taunts.connect({rpc:async(n,a)=>{
     if(n==='buy_taunt'){
-     if(['22adae45a088922f9730f7e0','d45242a7ccd6dc47ee58eba1'].includes(key)){
+     if(a.p_gesture||events.length||['22adae45a088922f9730f7e0','d45242a7ccd6dc47ee58eba1'].includes(key)){
       calls++;events.push({actor:key,day,cost:Number(a.p_gesture)+Number(!!a.p_speech),target:a.p_target,speech:a.p_speech,gesture:a.p_gesture,sent:day+'T14:00:0'+calls+'Z'})
       return {data:events.slice()}
      }
@@ -59,7 +65,16 @@ with sync_playwright() as pw:
   if dance:
    kind=p.get_by_label('Taunt',exact=True)
    assert kind.input_value()==''
-   if not combo:p.get_by_label('Target',exact=True).select_option(index=1)
+   if delivery:
+    assert not kind.locator('option[value=delivery],option[value=both]').count()
+    p.evaluate('()=>{let d=dayData();d.overall=RollView.project(d.overall,new Map());render()}')
+    targets=p.evaluate("Array.from(document.querySelectorAll('#podium .champion-figure'),f=>f.dataset.actor)")
+    victim=targets[-1 if combo else 0]
+    assert victim!=hero
+    p.get_by_label('Target',exact=True).select_option(victim)
+    assert kind.input_value()==''
+    assert 'Special Delivery' in kind.locator('option[value=delivery]').inner_text()
+   elif not combo:p.get_by_label('Target',exact=True).select_option(index=1)
    assert kind.locator('option[value='+('chicken' if turkey else 'turkey')+']').count()==0
    if turkey:assert 'Stone Cold Turkey' in kind.locator('option[value=turkey]').inner_text()
    kind.select_option('both' if combo else effect)
@@ -94,10 +109,30 @@ with sync_playwright() as pw:
    p.evaluate('render()')
    canvas.wait_for()
    assert p.evaluate('document.documentElement.scrollWidth<=innerWidth')
-   canvas.wait_for(state='detached',timeout=7000)
+   # Check the painted sprite, including its transparent padding, against the live figure.
+   bounds=canvas.evaluate("""c=>{
+    const f=c.closest('.champion-figure'),r=f.getBoundingClientRect(),b=c.getBoundingClientRect();
+    const pixels=c.getContext('2d').getImageData(0,0,c.width,c.height).data;
+    let top=c.height,bottom=-1;
+    for(let p=3;p<pixels.length;p+=4)if(pixels[p]>128){
+     let y=Math.floor(p/4/c.width);top=Math.min(y,top);bottom=Math.max(y,bottom);
+    }
+    return [f.dataset.actor,Math.abs(r.left+r.width/2-b.left-b.width/2),
+      (r.bottom-b.top-(bottom+1)*b.height/c.height)/Math.min(r.width,r.height),
+      (bottom-top)*b.height/c.height/Math.min(r.width,r.height),getComputedStyle(c).transform];
+   }""")
+   assert bounds[0]==hero and bounds[1]<2 and -.02<bounds[2]<.09 and .46<bounds[3]<1.18,bounds
+   assert not p.locator('dialog[open],.taunt-stage').count()
+   if delivery:
+    left=p.evaluate("victim=>{const all=Array.from(document.querySelectorAll('#podium .champion-figure'));return all.find(f=>f.dataset.actor===victim).getBoundingClientRect().left<document.querySelector('.performing').getBoundingClientRect().left}",victim)
+    assert left==(not combo),(victim,left)
+    assert ('matrix(-1' in bounds[4])== (not combo),bounds
+    p.locator('.champion-figure[data-actor="'+victim+'"] span').filter(has_text='!').wait_for(timeout=5000)
+   canvas.wait_for(state='detached',timeout=8000)
    assert p.locator('.champion .champion-art').is_visible()
    assert not p.locator('.podium-speech').count()
    assert not errors,errors
+   tested.add(effect)
    print(effect,'passed',width)
    p.close()
    continue
@@ -132,7 +167,7 @@ with sync_playwright() as pw:
   assert p.get_by_role('button',name='Review taunt').is_disabled()
   assert not p.evaluate('calls')
   kind.select_option('speech')
-  assert kind.locator('option:disabled').all_text_contents()==['Special Delivery']
+  assert kind.locator('option[value=delivery]:enabled').count()==1
   p.get_by_label('Message',exact=True).fill('<b>test</b>')
   click('Review taunt')
   click('Edit')
@@ -191,3 +226,5 @@ with sync_playwright() as pw:
   canvas.wait_for(timeout=3000)
   print('Podium demo passed',motion)
   p.close()
+
+assert tested==registered,(tested,registered)
