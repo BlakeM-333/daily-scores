@@ -1,12 +1,24 @@
 "use strict";
 window.Taunts=(()=>{
  const chicken="d45242a7ccd6dc47ee58eba1";
+ const turkey="22adae45a088922f9730f7e0";
+ const art=new Image();
+ function loadTurkey(){
+  if(!art.src)art.src="turkey-v3.webp";
+  return art.decode();
+ }
+ const gestures=new Map([
+  [chicken,{id:"chicken",title:"Chicken Taunt",combo:"Chicken + Text",width:190,height:266,size:190,bottom:3,duration:4800,load:loadChicken,paint:paintChicken}],
+  [turkey,{id:"turkey",title:"Stone Cold Turkey",combo:"Stone Cold Turkey + Text",width:720,height:800,size:276,bottom:-37,duration:4970,load:loadTurkey,paint:paintTurkey}]
+ ]);
  const hero="74950f186eaeb0c5110b82d3";
  // Stable IDs allow several variants per target type. Null actor means league-wide.
  const catalog=[
   {id:"speech",label:"Text Taunt",scope:"both",actor:null},
-  {id:"chicken",label:"Chicken Taunt · 1 pt",scope:"both",actor:chicken},
-  {id:"both",label:"Chicken + Text · 2 pts",scope:"both",actor:chicken},
+  ...Array.from(gestures,([actor,g])=>[
+   {id:g.id,label:g.title+" · 1 pt",scope:"both",actor},
+   {id:"both",label:g.combo+" · 2 pts",scope:"both",actor}
+  ]).flat(),
   {id:"delivery",label:"Special Delivery",scope:"one",actor:hero,file:"delivery.webp"},
   {id:"double",label:"Double Trouble",scope:"all",actor:hero,file:"double.webp"}
  ];
@@ -39,32 +51,79 @@ window.Taunts=(()=>{
   });
   return {...data,overall:RollView.project(rows,new Map())};
  }
+// All holds, including idle, use one sheet. Anchors are the midpoint between
+// the soles, so changing the reach of the arms never recenters the sprite.
+const poses=[
+ [182,302],[496,302],[807,302],[1118,302],[1432,302],
+ [181,630],[496,630],[808,630],[1119,630],[1433,630],
+ [180,957],[494,957],[803,957],[1116,957],[1431,957]
+];
+const beats=[
+ [280,14],[490,0],[615,1],[745,2],[885,3],[1260,4],
+ [1430,5],[1570,6],[1720,7],[1880,8],[2090,9],[2320,10],
+ [2570,11],[2760,10],[3050,11],[3220,10],[3350,9],
+ [3440,8],[3540,4],[3710,12],[4390,13],[4970,14]
+];
+function sparks(c,t,x,y,n,power){
+ if(t<0||t>.8)return;
+ c.save();c.globalAlpha=1-t/.8;
+ for(let i=0;i<n;i++){
+  const vx=Math.sin(i*14.7)*power,vy=-(.35+.65*(i%9)/8)*power;
+  c.fillStyle=['#fff7dd','#ffc240','#fff'][i%3];
+  c.fillRect(x+vx*t,y+vy*t+475*t*t,3+i%5,5+i%6);
+ }
+ c.restore();
+}
+function paintTurkey(canvas,ms){
+ const c=canvas.getContext("2d");
+ c.clearRect(0,0,720,800);
+ const id=beats.find(([end])=>ms<end)?.[1]??14;
+ const [x,y]=poses[id],h=id<5?302:317,k=1.84;
+ c.drawImage(art,x-150,y-h,300,h+4,360-150*k,686-h*k,300*k,(h+4)*k);
+ sparks(c,(ms-280)/1000,350,490,25,240);
+ sparks(c,(ms-1430)/1000,360,162,54,340);
+ if(ms>1880&&ms<3490)for(let i=0;i<7;i++)sparks(c,(ms-1880)/1000-i*.18,360,232,14,130);
+ for(let side of [-1,1]){
+  const t=(ms-3710)/1000;
+  if(t>=0&&t<.65){
+   c.save();c.translate(360+side*(207+369*t),268-560*t+1050*t*t);c.rotate(side*(12*t));
+   c.fillStyle='#29233c';c.fillRect(-22,-38,44,76);
+   c.fillStyle='#e7e3d4';c.fillRect(-19,-35,38,70);
+   c.fillStyle='#c3372a';c.fillRect(-19,-14,38,28);
+   c.fillStyle='#24233755';c.fillRect(10,-35,9,70);
+   c.fillStyle='#fff9';c.fillRect(-14,-33,5,66);c.restore();
+  }
+ }
+ sparks(c,(ms-4390)/1000,354,485,28,250);
+}
  function scene(e){
   const frame=node("section","taunt-scene");
   frame.append(node("strong",null,name(e.actor)+" → "+name(e.target)));
   if(e.speech)frame.append(node("blockquote",null,e.speech));
   const cast=node("div","taunt-cast");
-  if(e.gesture&&e.actor===chicken){
+  const gesture=e.gesture&&gestures.get(e.actor);
+  if(gesture){
    const crop=node("div","chicken-window");
+   crop.style.aspectRatio=gesture.width+"/"+gesture.height;
    const play=()=>{
     const film=node("canvas","chicken-film");
-    film.width=190;film.height=266;
+    film.width=gesture.width;film.height=gesture.height;
     film.setAttribute("role","img");
-    film.setAttribute("aria-label","bettergod performing the Chicken Taunt");
+    film.setAttribute("aria-label",name(e.actor)+" performing "+gesture.title);
     crop.replaceChildren(film);
-    loadChicken().then(()=>{
+    gesture.load().then(()=>{
      let start;
      function draw(now){
       if(!film.isConnected||!modal.open)return;
       start??=now;
-      paintChicken(film,Math.min(4799,now-start));
+      gesture.paint(film,Math.min(gesture.duration-1,now-start));
       film.dataset.ready="true";
-      if(now-start<4800)requestAnimationFrame(draw);
+      if(now-start<gesture.duration)requestAnimationFrame(draw);
      }
      requestAnimationFrame(draw);
     }).catch(()=>crop.replaceChildren(node("span",null,"Animation unavailable")));
    };
-   if(matchMedia("(prefers-reduced-motion: reduce)").matches)crop.append(button("Play Chicken Taunt",play));
+   if(matchMedia("(prefers-reduced-motion: reduce)").matches)crop.append(button("Play "+gesture.title,play));
    else play();
    cast.append(crop);
   }else cast.append(avatar(name(e.actor),"","podium"));
@@ -137,11 +196,13 @@ window.Taunts=(()=>{
   stop();
   if(!locate(e.actor))return next();
   const canvas=node("canvas","podium-gesture"),bubble=node("div","podium-speech",e.speech||"");
-  canvas.width=190;canvas.height=266;canvas.setAttribute("aria-hidden","true");
+  const dance=e.gesture&&gestures.get(e.actor);
+  if(dance){canvas.width=dance.width;canvas.height=dance.height;canvas.dataset.gesture=dance.id}
+  canvas.setAttribute("aria-hidden","true");
   bubble.setAttribute("role","status");
   if(e.target!=="all")bubble.prepend(node("strong",null,"@"+name(e.target)+" "));
   const play=active={canvas,bubble};
-  const dance=e.gesture&&e.actor===chicken;
+
   let start;
   function tick(now){
    if(active!==play)return;
@@ -149,7 +210,7 @@ window.Taunts=(()=>{
    if(!figure||state.view!=="today"||modal.open)return stop();
    start??=now;
    const t=now-start;
-   if(t>=(dance?4800:5000))return next();
+   if(t>=(dance?dance.duration:5000))return next();
    if(play.figure!==figure){
     play.figure=figure;
     if(dance){figure.append(canvas);figure.classList.add("performing")}
@@ -157,9 +218,9 @@ window.Taunts=(()=>{
    }
    const rect=figure.getBoundingClientRect(),unit=Math.min(rect.width,rect.height)/220;
    if(dance){
-    paintChicken(canvas,t);
-    canvas.style.width=190*unit+"px";
-    canvas.style.bottom=3*unit+"px";
+    dance.paint(canvas,t);
+    canvas.style.width=dance.size*unit+"px";
+    canvas.style.bottom=dance.bottom*unit+"px";
    }
    if(e.speech){
     const center=rect.left+rect.width/2;
@@ -171,7 +232,7 @@ window.Taunts=(()=>{
    play.raf=requestAnimationFrame(tick);
   }
   if(!dance)return tick(performance.now());
-  loadChicken().then(()=>tick(performance.now())).catch(()=>{
+  dance.load().then(()=>tick(performance.now())).catch(()=>{
    if(active===play&&e.demo){
     atlas.removeAttribute("src");
     q("champions-title").querySelector("button").textContent="Retry Chicken Taunt";
@@ -218,7 +279,7 @@ window.Taunts=(()=>{
   if(!log.length)list.append(node("p",null,"No taunts yet."));
   for(const e of log){
    const row=node("article");
-   row.append(node("small",null,e.day+" · −"+e.cost+" pt"+(e.cost===1?"":"s")+" · "+(e.cost===2?"Chicken + Text":e.gesture?"Chicken Taunt":"Text Taunt")),
+   row.append(node("small",null,e.day+" · −"+e.cost+" pt"+(e.cost===1?"":"s")+" · "+(e.cost===2?gestures.get(e.actor)?.combo||"Gesture + Text":e.gesture?gestures.get(e.actor)?.title||"Gesture":"Text Taunt")),
     node("div",null,name(e.actor)+" → "+name(e.target)));
    if(e.day===day&&e.speech)row.append(node("p",null,e.speech));
    if(e.gesture||(e.speech&&e.day===day))row.append(button("Replay",()=>{body.replaceChildren(scene(e),button("Back",()=>studio()))}));
@@ -234,7 +295,8 @@ window.Taunts=(()=>{
   const me=rows.find(r=>r.profile_key===key);
   const mine=practice?[]:events(key);
   const canTalk=!mine.some(e=>e.speech);
-  const canDance=key===chicken&&!mine.some(e=>e.gesture);
+  const gesture=gestures.get(key);
+  const canDance=!!gesture&&!mine.some(e=>e.gesture);
   body.replaceChildren(node("h2",null,practice?"Taunt test":"Champion taunts"));
   const leader=rows.find(r=>r.place===1);
   const banner=node("div","taunt-leader"),info=node("div");
@@ -244,7 +306,7 @@ window.Taunts=(()=>{
    node("strong",null,leaders.map(r=>r.name).join(" & ")||"Awaiting scores"));
   const badge=node("span",null,practice?"Free":"Cost 1 pt");
   banner.append(info,badge);
-  body.append(banner,node("p","taunt-rule",practice?"Practice only. No points will be spent.":key===chicken?"First place only. Text and Chicken cost 1 point each, once per day. Both use the same target.": "First place can send one Text Taunt per day. Messages expire at midnight Central."));
+  body.append(banner,node("p","taunt-rule",practice?"Practice only. No points will be spent.":gesture?"First place only. Text and gesture cost 1 point each, once per day. Both use the same target.": "First place can send one Text Taunt per day. Messages expire at midnight Central."));
   const footer=()=>body.append(node("small","taunt-soon","More gestures in development"),history(),...(development?[tools]:[]));
   if(!practice){
    const reason=!ready?"History unavailable. Reopen to retry.":!key?"":state.data.today!==day||questIdentity.day!==day?"Waiting for today’s standings.":me?.place!==1?"Take first place to send a taunt.":!canTalk&&!canDance?"You’ve used today’s available taunts.":me.points<1?"You need at least one point.":"";
@@ -266,7 +328,7 @@ window.Taunts=(()=>{
    kind.replaceChildren(new Option("Choose a taunt…","",true,true));
    const upcoming=node("optgroup");upcoming.label="Animations · In development";
    for(const t of choices(key,target.value)){
-    if(t.id==="speech"&&!canTalk||t.id==="chicken"&&!canDance||t.id==="both"&&(!canTalk||!canDance))continue;
+    if(t.id==="speech"&&!canTalk||t.id===gesture?.id&&!canDance||t.id==="both"&&(!canTalk||!canDance))continue;
     const opt=new Option(t.label,t.id);
     if(t.id==="both"&&me.points<2)opt.disabled=true;
     if(t.file){opt.disabled=true;upcoming.append(opt)}
@@ -276,15 +338,15 @@ window.Taunts=(()=>{
    upcoming.disabled=true;kind.append(upcoming);
   }
   populate();
-  if(edit){kind.value=edit.gesture?(edit.speech?"both":"chicken"):"speech";input.value=edit.speech||""}
+  if(edit){kind.value=edit.gesture?(edit.speech?"both":gesture.id):"speech";input.value=edit.speech||""}
   const message=field("Message",input);
   input.placeholder="Write your taunt";input.maxLength=40;
   const count=node("small","taunt-count");
   const action=button(practice?"Show test taunt":"Review taunt",review,"taunt-buy");
-  const draft=()=>({actor:key,target:target.value,speech:kind.value==="chicken"?null:input.value.trim(),gesture:["chicken","both"].includes(kind.value),cost:kind.value==="both"?2:1,day});
+  const draft=()=>({actor:key,target:target.value,speech:kind.value===gesture?.id?null:input.value.trim(),gesture:[gesture?.id,"both"].includes(kind.value),cost:kind.value==="both"?2:1,day});
   function update(){
    preview.replaceChildren();
-   const e=draft(),selected=["speech","chicken","both"].includes(kind.value);
+   const e=draft(),selected=["speech",gesture?.id,"both"].includes(kind.value);
    count.textContent=input.value.length+" / 40";
    message.hidden=count.hidden=!selected||e.speech===null;
    summary.hidden=!selected;
@@ -299,7 +361,7 @@ window.Taunts=(()=>{
    const e=draft();
    if(practice){preview.replaceChildren(scene(e));preview.scrollIntoView({block:"nearest"});return}
    body.replaceChildren(node("h2",null,"Confirm taunt"),scene(e),summary,
-    node("p",null,(e.gesture?"Chicken Taunt · ":"")+"This deduction lasts until midnight Central and cannot be undone."),
+    node("p",null,(e.gesture?gesture.title+" · ":"")+"This deduction lasts until midnight Central and cannot be undone."),
     button("Edit",()=>studio(false,e)),button("Spend "+e.cost+" point"+(e.cost===1?"":"s"),async()=>{
      if(busy||key!==questIdentity?.key||e.day!==today())return studio();
      busy=true;version++;body.replaceChildren(node("p",null,"Checking first place…"));
