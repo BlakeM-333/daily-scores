@@ -61,7 +61,7 @@ with sync_playwright() as pw:
    if width==414:p.get_by_label('Message',exact=True).fill('Cluck')
    else:assert not p.get_by_label('Message',exact=True).is_visible()
    click('Review taunt')
-   p.wait_for_function("document.querySelector('.chicken-film')?.naturalWidth===480")
+   p.wait_for_function("document.querySelector('.chicken-film')?.dataset.ready==='true'")
    assert p.evaluate('calls')==0
    click('Spend 2 points' if width==414 else 'Spend 1 point')
    click('Back')
@@ -75,9 +75,22 @@ with sync_playwright() as pw:
     click('Back')
    p.locator('.taunt-modal summary').filter(has_text='Taunt history').click()
    p.get_by_role('button',name='Replay',exact=True).first.click()
-   p.wait_for_function("document.querySelector('.chicken-film')?.naturalWidth===480")
+   p.wait_for_function("document.querySelector('.chicken-film')?.dataset.ready==='true'")
    assert p.evaluate('calls')==(1 if width==414 else 2)
    assert p.evaluate('k=>visibleDay().overall.find(r=>r.profile_key===k).points',hero)==13
+   assert not errors,errors
+   click('Close taunts')
+   canvas=p.locator('.champion .podium-gesture')
+   canvas.wait_for()
+   assert not p.locator('.taunt-stage').count()
+   assert p.locator('.podium-speech').inner_text().endswith('Cluck')
+   assert not p.locator('.champion .champion-art').is_visible()
+   p.evaluate('render()')
+   canvas.wait_for()
+   assert p.evaluate('document.documentElement.scrollWidth<=innerWidth')
+   canvas.wait_for(state='detached',timeout=7000)
+   assert p.locator('.champion .champion-art').is_visible()
+   assert not p.locator('.podium-speech').count()
    assert not errors,errors
    print('Chicken passed',width)
    p.close()
@@ -144,4 +157,31 @@ with sync_playwright() as pw:
   assert p.locator('[data-achievement^="taunt-"]').count()==0
   assert not errors,errors
   print(width,'passed')
+  p.close()
+
+ # Exercise the exact preview link without Supabase, an account, or a tap.
+ for motion in ('no-preference','reduce'):
+  p=b.new_page(viewport=dict(width=390,height=844),reduced_motion=motion)
+  p.route('**/*',serve)
+  p.goto('https://localhost/daily-scores-preview/?podiumDemo=chicken')
+  p.wait_for_selector('#champions-title button',timeout=5000)
+  canvas=p.locator('.champion .podium-gesture')
+  if motion=='reduce':
+   assert canvas.count()==0
+   click('▶ Play Chicken Taunt')
+  canvas.wait_for(timeout=4000)
+  assert canvas.bounding_box()['y']<700
+  assert p.locator('#champions-title button').bounding_box()['y']<canvas.bounding_box()['y']
+  # Check actual golden costume pixels in a middle frame.
+  p.wait_for_function('''()=>{
+   const c=document.querySelector(".podium-gesture");
+   if(!c)return false;
+   const d=c.getContext("2d").getImageData(0,0,190,266).data;
+   let gold=0;for(let i=0;i<d.length;i+=4)if(d[i]>235&&d[i+1]>140&&d[i+1]<220&&d[i+2]<100&&d[i+3])gold++;
+   return gold>1500
+  }''',timeout=4000)
+  canvas.wait_for(state='detached',timeout=6500)
+  click('↻ Replay Chicken Taunt')
+  canvas.wait_for(timeout=3000)
+  print('Podium demo passed',motion)
   p.close()

@@ -16,7 +16,7 @@ window.Taunts=(()=>{
  }
  const clock=new Intl.DateTimeFormat("sv-SE",{timeZone:"America/Chicago",year:"numeric",month:"2-digit",day:"2-digit"});
  const today=()=>clock.format(new Date());
- let development=false,client,log=[],ready=false,version=0,busy=false,day=today(),shown="",timer;
+ let development=false,client,log=[],ready=false,version=0,busy=false,day=today(),shown="";
  const modal=node("dialog","taunt-modal"),body=node("div"),open=node("button","taunt-open","Champion Taunts");
  modal.setAttribute("aria-label","Champion taunts");
  open.setAttribute("aria-haspopup","dialog");
@@ -47,11 +47,22 @@ window.Taunts=(()=>{
   if(e.gesture&&e.actor===chicken){
    const crop=node("div","chicken-window");
    const play=()=>{
-    const film=node("img","chicken-film");
-    film.alt="bettergod performing the Chicken Taunt";
-    film.onerror=()=>crop.replaceChildren(node("span",null,"Animation unavailable"));
-    film.src="chicken.gif?play="+Date.now();
+    const film=node("canvas","chicken-film");
+    film.width=190;film.height=266;
+    film.setAttribute("role","img");
+    film.setAttribute("aria-label","bettergod performing the Chicken Taunt");
     crop.replaceChildren(film);
+    loadChicken().then(()=>{
+     let start;
+     function draw(now){
+      if(!film.isConnected||!modal.open)return;
+      start??=now;
+      paintChicken(film,Math.min(4799,now-start));
+      film.dataset.ready="true";
+      if(now-start<4800)requestAnimationFrame(draw);
+     }
+     requestAnimationFrame(draw);
+    }).catch(()=>crop.replaceChildren(node("span",null,"Animation unavailable")));
    };
    if(matchMedia("(prefers-reduced-motion: reduce)").matches)crop.append(button("Play Chicken Taunt",play));
    else play();
@@ -64,10 +75,114 @@ window.Taunts=(()=>{
 
   return frame;
  }
- const stage=node("div","taunt-stage");
- function stop(){clearTimeout(timer);stage.replaceChildren()}
+ // Hold the six clean wing poses. The old intervening frames threw feathers
+ // across a fixed scene, which doesn't line up with a responsive podium.
+ const frames=[
+  [50,0],[100,1],[150,2],[200,3],[250,4],[300,5],[650,6],
+  [880,18],[1030,38],[1130,18],[1230,25],
+  [1350,26],[1500,32],[1600,26],[1700,25],
+  [1830,18],[1980,38],[2080,18],[2180,25],
+  [2300,26],[2450,32],[2550,26],[2650,25],
+  [2780,18],[2930,38],[3030,18],[3130,25],
+  [3250,26],[3780,32],[4350,6],
+  [4400,5],[4450,4],[4500,3],[4550,2],[4600,1],[4750,0],[4800,54]
+ ];
+ const atlas=new Image();
+ function loadChicken(){
+  if(!atlas.src)atlas.src="chicken-atlas.webp";
+  return atlas.decode();
+ }
+ function paintChicken(canvas,t){
+  const ctx=canvas.getContext("2d");
+  const idx=frames.find(([end])=>end>t)[1];
+  ctx.clearRect(0,0,190,266);
+  ctx.drawImage(atlas,idx%10*190,Math.floor(idx/10)*266,190,266,0,0,190,266);
+  // A compact costume change, contained entirely inside the character bounds.
+  const p=(t-(t<2000?400:3530))/500;
+  if(p<=0||p>=1)return;
+  const scale=Math.sin(Math.PI*p),turn=p*1.2;
+  ctx.save();
+  ctx.translate(95,142-22*p);
+  ctx.globalAlpha=Math.min(1,scale*2);
+  function puff(x,y,r,color){
+   ctx.fillStyle=color;ctx.beginPath();ctx.arc(x,y,r,0,2*Math.PI);ctx.fill();
+  }
+  puff(0,0,58*scale,"#fff0cb");
+  for(let i=0;i<9;i++){
+   const a=i*2*Math.PI/9+turn,x=Math.cos(a)*52*scale,y=Math.sin(a)*68*scale;
+   puff(x,y,29*scale,"#fff0cb");
+   puff(x,y-5*scale,24*scale,"#ffce71");
+  }
+  for(let i=0;i<7;i++){
+   const a=i*2*Math.PI/7+turn;
+   ctx.save();ctx.translate(Math.cos(a)*(55+28*p),Math.sin(a)*(63+35*p));
+   ctx.rotate(a+1.15);
+   ctx.fillStyle="#fff5d8";ctx.beginPath();ctx.ellipse(0,0,11,4,0,0,Math.PI*2);ctx.fill();
+   ctx.fillStyle="#cf8036";ctx.fillRect(-10,-1,15,2);ctx.restore();
+  }
+  ctx.restore();
+ }
+ let active=null;
+ function stop(){
+
+  if(!active)return;
+  cancelAnimationFrame(active.raf);
+  active.figure?.classList.remove("performing");
+  active.canvas.remove();active.bubble.remove();active=null;
+ }
+ function locate(actor){
+  return Array.from(q("podium").querySelectorAll(".champion-figure")).find(el=>el.dataset.actor===actor);
+ }
+ function perform(e,next=stop){
+  stop();
+  if(!locate(e.actor))return next();
+  const canvas=node("canvas","podium-gesture"),bubble=node("div","podium-speech",e.speech||"");
+  canvas.width=190;canvas.height=266;canvas.setAttribute("aria-hidden","true");
+  bubble.setAttribute("role","status");
+  if(e.target!=="all")bubble.prepend(node("strong",null,"@"+name(e.target)+" "));
+  const play=active={canvas,bubble};
+  const dance=e.gesture&&e.actor===chicken;
+  let start;
+  function tick(now){
+   if(active!==play)return;
+   const figure=locate(e.actor);
+   if(!figure||state.view!=="today"||modal.open)return stop();
+   start??=now;
+   const t=now-start;
+   if(t>=(dance?4800:5000))return next();
+   if(play.figure!==figure){
+    play.figure=figure;
+    if(dance){figure.append(canvas);figure.classList.add("performing")}
+    if(e.speech)document.body.append(bubble);
+   }
+   const rect=figure.getBoundingClientRect(),unit=Math.min(rect.width,rect.height)/220;
+   if(dance){
+    paintChicken(canvas,t);
+    canvas.style.width=190*unit+"px";
+    canvas.style.bottom=3*unit+"px";
+   }
+   if(e.speech){
+    const center=rect.left+rect.width/2;
+    const x=Math.max(8,Math.min(innerWidth-bubble.offsetWidth-8,center-bubble.offsetWidth/2));
+    bubble.style.left=x+"px";
+    bubble.style.setProperty("--tail",center-x+"px");
+    bubble.style.top=rect.bottom-unit*(dance?270:220)-bubble.offsetHeight-8+"px";
+   }
+   play.raf=requestAnimationFrame(tick);
+  }
+  if(!dance)return tick(performance.now());
+  loadChicken().then(()=>tick(performance.now())).catch(()=>{
+   if(active===play&&e.demo){
+    atlas.removeAttribute("src");
+    q("champions-title").querySelector("button").textContent="Retry Chicken Taunt";
+   }
+   if(active===play)e.speech?perform({...e,gesture:false},next):next();
+  });
+ }
+ modal.addEventListener("close",show);
  function show(){
   open.hidden=state.view!=="today"||!state.data;
+  if(demoMode)return;
   if(open.hidden||state.data.today!==day||!ready){stop();return}
   const leaders=visibleDay().overall.filter(r=>r.place===1).map(r=>r.profile_key);
   const list=[];
@@ -77,12 +192,10 @@ window.Taunts=(()=>{
    else list.push({...e});
   }
   const id=list.map(e=>e.sent).join();
-  if(id===shown)return;
+  if(id===shown||modal.open)return;
   shown=id;stop();
-  if(!list.length||modal.open||matchMedia("(prefers-reduced-motion: reduce)").matches)return;
-  const play=()=>{const e=list.pop();if(!e)return stop();
-   stage.replaceChildren(scene(e),button("Skip",stop));
-   timer=setTimeout(play,e.gesture?5800:5000)};
+  if(matchMedia("(prefers-reduced-motion: reduce)").matches)return;
+  const play=()=>list.length?perform(list.pop(),play):stop();
   play();
  }
  function accept(rows){
@@ -98,7 +211,7 @@ window.Taunts=(()=>{
    if(id!==version)return;
    if(r.error)throw Error();
    accept(r.data);
-  }catch{if(id===version){ready=false;stop()}}
+  }catch{if(id===version){ready=false;if(!demoMode)stop()}}
  }
  function history(){
   const list=node("details");list.append(node("summary",null,"Taunt history · "+log.length));
@@ -194,7 +307,7 @@ window.Taunts=(()=>{
       const r=await client.rpc("buy_taunt",{p_day:e.day,p_target:e.target,p_speech:e.speech,p_gesture:e.gesture,p_points:me.points});
       if(r.error)throw Error();
       accept(r.data);
-      body.replaceChildren(node("h2",null,"Taunt sent"),scene(e),button("Back",()=>studio()));
+      body.replaceChildren(node("h2",null,"Taunt sent"),button("Return to podium",()=>modal.close()),button("Back",()=>studio()));
      }catch{
       await refresh();
       body.replaceChildren(node("p",null,"Couldn’t confirm. Check history and refresh the standings before retrying."),button("View history",()=>studio()));
@@ -210,11 +323,33 @@ window.Taunts=(()=>{
   if(!practice)footer();
   update();if(edit)input.focus();
  }
+ // The development demo is a visual preview only. It needs no session or taunt log.
+ const demoMode=location.pathname==="/daily-scores-preview/"&&new URLSearchParams(location.search).get("podiumDemo")==="chicken";
+ if(demoMode){
+  const motion=matchMedia("(prefers-reduced-motion: reduce)");
+  const demo=button("▶ Play Chicken Taunt",startDemo,"taunt-open");
+  let started=false;
+  function startDemo(){
+   if(!locate(chicken)||modal.open||document.hidden||state.view!=="today")return;
+   started=true;
+   demo.textContent="↻ Replay Chicken Taunt";
+   perform({actor:chicken,target:"all",gesture:true,demo:true});
+  }
+  function syncDemo(){
+   if(state.view!=="today"){stop();return}
+   if(!locate(chicken))return;
+   q("champions-title").replaceChildren(demo);
+   if(!started&&!motion.matches)startDemo();
+  }
+  document.addEventListener("scoreboard:render",syncDemo);
+  document.addEventListener("visibilitychange",syncDemo);
+  if(state.data)syncDemo();
+ }
  function connect(c,preview=false){
   development=preview;
   client=c;document.body.append(modal);
   const actions=node("div","taunt-actions"),roll=q("daily-roll-action");
-  roll.before(actions);actions.append(roll,open);document.body.append(stage);
+  roll.before(actions);actions.append(roll,open);
   open.onclick=async()=>{if(busy)return;stop();body.replaceChildren(node("p",null,"Loading…"));modal.showModal();await refresh();studio()};
   document.addEventListener("scoreboard:render",show);
   function reset(){
