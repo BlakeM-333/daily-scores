@@ -17,6 +17,7 @@ tested=set()
 with sync_playwright() as pw:
  b=pw.chromium.launch(args=['--no-sandbox'])
  for width in (320,390,1280,375,384,1281,393,430,360,414,402):
+  hero="74950f186eaeb0c5110b82d3"
   turkey=width in (393,430)
   delivery=width in (384,1281)
   dance=delivery or turkey or width in (360,414)
