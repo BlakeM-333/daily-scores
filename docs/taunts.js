@@ -303,6 +303,44 @@ function paintTurkey(canvas,ms){
   const play=()=>list.length?perform(list.pop(),play):stop();
   play();
  }
+ const hall=q("taunt-hall");
+ function drawHall(){
+  hall.hidden=state.view!=="all";
+  if(hall.hidden){hall.open=false;return}
+  if(!hall.open)return;
+  const list=q("taunt-ranks"),status=q("taunt-tally");
+  list.replaceChildren();
+  if(!ready){
+   status.textContent=client&&version===0?"Loading taunts…":"Taunt history unavailable. Refresh the scoreboard to retry.";
+   return;
+  }
+  const players=new Map();
+  function player(key,label){
+   if(!players.has(key))players.set(key,{label:label||"Former player",total:0,gestures:0});
+   return players.get(key);
+  }
+  for(const [key,p] of Object.entries(state.data.profiles||{}))player(key,p.name);
+  for(const p of state.data.all_time)if(p.profile_key)player(p.profile_key,p.name);
+  // Historic speech is redacted. Cost still includes the text component.
+  for(const e of log){
+   const p=player(e.actor);
+   p.total+=Number(e.cost);
+   if(e.gesture)p.gestures++;
+  }
+  const rows=[...players.values()].sort((a,b)=>b.total-a.total||a.label.localeCompare(b.label));
+  status.textContent=log.length?"Lifetime taunts sent · Text + gesture counts as two.":"No taunts sent yet.";
+  let rank=0;
+  for(const [i,p] of rows.entries()){
+   if(!i||rows[i-1].total!==p.total)rank=i+1;
+   const row=node("li",rank===1&&p.total?"leader":null),info=node("div");
+   info.append(node("strong",null,p.label),node("small",null,(p.total-p.gestures)+" text · "+p.gestures+(p.gestures===1?" gesture":" gestures")));
+   row.append(node("span",null,p.total?"#"+rank:"–"),p.label==="Former player"?node("span",null,"⚔"):avatar(p.label,""),info,node("b",null,p.total));
+   list.append(row);
+  }
+ }
+ hall.addEventListener("toggle",drawHall);
+ document.addEventListener("scoreboard:render",drawHall);
+ if(state.data)drawHall();
  function accept(rows){
   if(!Array.isArray(rows))throw Error();
   const changed=!ready||JSON.stringify(log)!==JSON.stringify(rows);
@@ -316,7 +354,7 @@ function paintTurkey(canvas,ms){
    if(id!==version)return;
    if(r.error)throw Error();
    accept(r.data);
-  }catch{if(id===version){ready=false;if(!demoMode)stop()}}
+  }catch{if(id===version){ready=false;drawHall();if(!demoMode)stop()}}
  }
  function history(){
   const list=node("details");list.append(node("summary",null,"Taunt history · "+log.length));
@@ -463,7 +501,7 @@ function paintTurkey(canvas,ms){
   document.addEventListener("scoreboard:render",show);
   function reset(){
    if(day===today())return;
-   day=today();log=[];ready=false;version++;stop();modal.close();body.replaceChildren();refresh();
+   day=today();log=[];ready=false;version++;drawHall();stop();modal.close();body.replaceChildren();refresh();
   }
   setInterval(reset,1000);
   document.addEventListener("visibilitychange",()=>{reset();if(!document.hidden&&!busy)refresh()});
