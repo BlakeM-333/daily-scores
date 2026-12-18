@@ -27,8 +27,8 @@
      "place": 1,
      "name": "God",
      "profile_key": "3d26f99cc9c377b12748e505",
-     "points": 5,
-     "games": 8,
+     "points": 6,
+     "games": 9,
      "counted": 4,
      "roll": 17
     },
@@ -39,7 +39,7 @@
      "points": 5,
      "games": 4,
      "counted": 4,
-     "roll": null
+     "roll": 410
     },
     {
      "place": 3,
@@ -244,13 +244,20 @@
     "connections": [
      {
       "place": 1,
+      "name": "God",
+      "profile_key": "3d26f99cc9c377b12748e505",
+      "score": "3 mistakes",
+      "points": 2
+     },
+     {
+      "place": 2,
       "name": "bettergod",
       "profile_key": "d45242a7ccd6dc47ee58eba1",
       "score": "Failed (2/4 groups)",
       "points": 1
      },
      {
-      "place": 2,
+      "place": 3,
       "name": "DattBoxx",
       "profile_key": "74950f186eaeb0c5110b82d3",
       "score": "Failed (1/4 groups)",
@@ -3160,7 +3167,7 @@
  },
  "all_time": [
   {
-   "points": 83,
+   "points": 84,
    "days": 9,
    "wins": 4,
    "name": "God",
@@ -3376,7 +3383,7 @@
      "firsts": 0,
      "wins": 0,
      "points": 0,
-     "place_sum": 11,
+     "place_sum": 12,
      "best": "3 mistakes"
     },
     "nyt_midi": {
@@ -3682,9 +3689,9 @@
     },
     {
      "date": "2026-12-18",
-     "points": 5,
+     "points": 6,
      "place": 1,
-     "games": 8,
+     "games": 9,
      "roll": 17,
      "finalized": false,
      "win": false
@@ -3754,6 +3761,14 @@
      "points": 14,
      "place_sum": 15,
      "best": "1,790"
+    },
+    "connections": {
+     "played": 1,
+     "firsts": 1,
+     "wins": 1,
+     "points": 2,
+     "place_sum": 1,
+     "best": "3 mistakes"
     }
    }
   },
@@ -3828,7 +3843,7 @@
      "points": 5,
      "place": 2,
      "games": 4,
-     "roll": null,
+     "roll": 410,
      "finalized": false,
      "win": false
     }
@@ -3916,10 +3931,10 @@
     },
     "connections": {
      "played": 4,
-     "firsts": 4,
-     "wins": 4,
+     "firsts": 3,
+     "wins": 3,
      "points": 6,
-     "place_sum": 4,
+     "place_sum": 5,
      "best": "Perfect"
     },
     "shrimply_countries": {
@@ -4180,7 +4195,8 @@
   "2026-12-18": {
    "status": "provisional",
    "rolls": {
-    "3d26f99cc9c377b12748e505": 17
+    "3d26f99cc9c377b12748e505": 17,
+    "d45242a7ccd6dc47ee58eba1": 410
    }
   }
  }
