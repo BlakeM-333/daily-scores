@@ -38,27 +38,27 @@
      "name": "BigTurkey18",
      "profile_key": "22adae45a088922f9730f7e0",
      "points": 9,
-     "games": 15,
+     "games": 16,
      "counted": 4,
      "roll": 252
     },
     {
      "place": 3,
+     "name": "DattBoxx",
+     "profile_key": "74950f186eaeb0c5110b82d3",
+     "points": 8,
+     "games": 15,
+     "counted": 4,
+     "roll": 220
+    },
+    {
+     "place": 4,
      "name": "badgerjahr",
      "profile_key": "a84bb342064bf9ef07fe5520",
      "points": 8,
      "games": 10,
      "counted": 4,
      "roll": null
-    },
-    {
-     "place": 4,
-     "name": "DattBoxx",
-     "profile_key": "74950f186eaeb0c5110b82d3",
-     "points": 7,
-     "games": 15,
-     "counted": 4,
-     "roll": 220
     },
     {
      "place": 5,
@@ -221,10 +221,17 @@
       "name": "DattBoxx",
       "profile_key": "74950f186eaeb0c5110b82d3",
       "score": "1:35",
-      "points": 1
+      "points": 2
      },
      {
       "place": 2,
+      "name": "BigTurkey18",
+      "profile_key": "22adae45a088922f9730f7e0",
+      "score": "1:40",
+      "points": 1
+     },
+     {
+      "place": 3,
       "name": "badgerjahr",
       "profile_key": "a84bb342064bf9ef07fe5520",
       "score": "2:36",
@@ -2883,7 +2890,7 @@
    "profile_key": "a84bb342064bf9ef07fe5520"
   },
   {
-   "points": 65,
+   "points": 66,
    "days": 10,
    "wins": 1,
    "name": "DattBoxx",
@@ -2982,8 +2989,8 @@
     },
     {
      "date": "2026-12-17",
-     "points": 7,
-     "place": 4,
+     "points": 8,
+     "place": 3,
      "games": 15,
      "roll": 220,
      "finalized": false,
@@ -3044,7 +3051,7 @@
      "played": 6,
      "firsts": 3,
      "wins": 2,
-     "points": 2,
+     "points": 3,
      "place_sum": 10,
      "best": "1:17"
     },
@@ -3199,7 +3206,7 @@
     {
      "date": "2026-12-17",
      "points": 8,
-     "place": 3,
+     "place": 4,
      "games": 10,
      "roll": null,
      "finalized": false,
@@ -3285,7 +3292,7 @@
      "firsts": 1,
      "wins": 1,
      "points": 2,
-     "place_sum": 7,
+     "place_sum": 8,
      "best": "1:46"
     },
     "geoguessr": {
@@ -3675,7 +3682,7 @@
      "date": "2026-12-17",
      "points": 9,
      "place": 2,
-     "games": 15,
+     "games": 16,
      "roll": 252,
      "finalized": false,
      "win": false
@@ -3802,6 +3809,14 @@
      "points": 0,
      "place_sum": 6,
      "best": "5/6"
+    },
+    "grey_is_odd": {
+     "played": 1,
+     "firsts": 0,
+     "wins": 0,
+     "points": 1,
+     "place_sum": 2,
+     "best": "1:40"
     },
     "geoguessr": {
      "played": 2,
