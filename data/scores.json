@@ -3498,6 +3498,28 @@
   "created_at": "2026-12-18T01:59:47.774000+00:00"
  },
  {
+  "message_id": "1583306073513795644",
+  "user_id": "321143647171117056",
+  "user_name": "badgerjahr",
+  "game": "shrimply_countries",
+  "game_date": "2026-12-17",
+  "rank_key": 2,
+  "rank_key2": 0,
+  "display": "2/6",
+  "created_at": "2026-12-18T02:13:04.330000+00:00"
+ },
+ {
+  "message_id": "1583313221018849414",
+  "user_id": "692181004135432262",
+  "user_name": "BigTurkey18",
+  "game": "strands",
+  "game_date": "2026-12-17",
+  "rank_key": 0,
+  "rank_key2": 4,
+  "display": "0 hints",
+  "created_at": "2026-12-18T02:41:28.428000+00:00"
+ },
+ {
   "message_id": "1583302408274972853",
   "user_id": "321143647171117056",
   "user_name": "badgerjahr",
@@ -3507,5 +3529,16 @@
   "rank_key2": 0,
   "display": "14,679",
   "created_at": "2026-12-18T01:58:30.469000+00:00"
+ },
+ {
+  "message_id": "1583316916360056933",
+  "user_id": "692181004135432262",
+  "user_name": "BigTurkey18",
+  "game": "geoguessr",
+  "game_date": "2026-12-18",
+  "rank_key": -11373,
+  "rank_key2": 0,
+  "display": "11,373",
+  "created_at": "2026-12-18T02:56:09.466000+00:00"
  }
 ]

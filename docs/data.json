@@ -27,7 +27,8 @@
      "place": 1,
      "name": "God",
      "profile_key": "3d26f99cc9c377b12748e505",
-     "points": 11,
+     "points": 10,
+     "gross": 11,
      "games": 7,
      "counted": 4,
      "roll": 132
@@ -37,12 +38,21 @@
      "name": "BigTurkey18",
      "profile_key": "22adae45a088922f9730f7e0",
      "points": 9,
-     "games": 14,
+     "games": 15,
      "counted": 4,
      "roll": 252
     },
     {
      "place": 3,
+     "name": "badgerjahr",
+     "profile_key": "a84bb342064bf9ef07fe5520",
+     "points": 8,
+     "games": 10,
+     "counted": 4,
+     "roll": null
+    },
+    {
+     "place": 4,
      "name": "DattBoxx",
      "profile_key": "74950f186eaeb0c5110b82d3",
      "points": 7,
@@ -51,19 +61,10 @@
      "roll": 220
     },
     {
-     "place": 4,
-     "name": "badgerjahr",
-     "profile_key": "a84bb342064bf9ef07fe5520",
-     "points": 7,
-     "games": 9,
-     "counted": 4,
-     "roll": null
-    },
-    {
      "place": 5,
      "name": "bettergod",
      "profile_key": "d45242a7ccd6dc47ee58eba1",
-     "points": 6,
+     "points": 7,
      "games": 3,
      "counted": 3,
      "roll": 118
@@ -326,10 +327,17 @@
       "name": "bettergod",
       "profile_key": "d45242a7ccd6dc47ee58eba1",
       "score": "0 hints",
-      "points": 1
+      "points": 2
      },
      {
       "place": 2,
+      "name": "BigTurkey18",
+      "profile_key": "22adae45a088922f9730f7e0",
+      "score": "0 hints",
+      "points": 1
+     },
+     {
+      "place": 3,
       "name": "DattBoxx",
       "profile_key": "74950f186eaeb0c5110b82d3",
       "score": "1 hint",
@@ -426,13 +434,20 @@
     "shrimply_countries": [
      {
       "place": 1,
+      "name": "badgerjahr",
+      "profile_key": "a84bb342064bf9ef07fe5520",
+      "score": "2/6",
+      "points": 2
+     },
+     {
+      "place": 2,
       "name": "DattBoxx",
       "profile_key": "74950f186eaeb0c5110b82d3",
       "score": "4/6",
       "points": 1
      },
      {
-      "place": 2,
+      "place": 3,
       "name": "BigTurkey18",
       "profile_key": "22adae45a088922f9730f7e0",
       "score": "X/6",
@@ -2854,14 +2869,14 @@
  },
  "all_time": [
   {
-   "points": 78,
+   "points": 77,
    "days": 8,
    "wins": 3,
    "name": "God",
    "profile_key": "3d26f99cc9c377b12748e505"
   },
   {
-   "points": 69,
+   "points": 71,
    "days": 9,
    "wins": 1,
    "name": "badgerjahr",
@@ -2875,7 +2890,7 @@
    "profile_key": "74950f186eaeb0c5110b82d3"
   },
   {
-   "points": 56,
+   "points": 57,
    "days": 7,
    "wins": 1,
    "name": "bettergod",
@@ -2883,7 +2898,7 @@
   },
   {
    "points": 55,
-   "days": 6,
+   "days": 7,
    "wins": 2,
    "name": "BigTurkey18",
    "profile_key": "22adae45a088922f9730f7e0"
@@ -2968,7 +2983,7 @@
     {
      "date": "2026-12-17",
      "points": 7,
-     "place": 3,
+     "place": 4,
      "games": 15,
      "roll": 220,
      "finalized": false,
@@ -3053,7 +3068,7 @@
      "firsts": 3,
      "wins": 3,
      "points": 4,
-     "place_sum": 7,
+     "place_sum": 8,
      "best": "0 hints"
     },
     "connections": {
@@ -3090,10 +3105,10 @@
     },
     "shrimply_countries": {
      "played": 2,
-     "firsts": 2,
-     "wins": 2,
+     "firsts": 1,
+     "wins": 1,
      "points": 2,
-     "place_sum": 2,
+     "place_sum": 3,
      "best": "2/6"
     }
    }
@@ -3166,16 +3181,16 @@
     },
     {
      "date": "2026-12-17",
-     "points": 7,
-     "place": 4,
-     "games": 9,
+     "points": 8,
+     "place": 3,
+     "games": 10,
      "roll": null,
      "finalized": false,
      "win": false
     },
     {
      "date": "2026-12-18",
-     "points": 0,
+     "points": 1,
      "place": 1,
      "games": 1,
      "roll": null,
@@ -3259,8 +3274,8 @@
     "geoguessr": {
      "played": 2,
      "firsts": 2,
-     "wins": 0,
-     "points": 0,
+     "wins": 1,
+     "points": 1,
      "place_sum": 2,
      "best": "16,780"
     },
@@ -3271,6 +3286,14 @@
      "points": 0,
      "place_sum": 4,
      "best": "8/8"
+    },
+    "shrimply_countries": {
+     "played": 1,
+     "firsts": 1,
+     "wins": 1,
+     "points": 2,
+     "place_sum": 1,
+     "best": "2/6"
     }
    }
   },
@@ -3342,7 +3365,7 @@
     },
     {
      "date": "2026-12-17",
-     "points": 11,
+     "points": 10,
      "place": 1,
      "games": 7,
      "roll": 132,
@@ -3476,7 +3499,7 @@
     },
     {
      "date": "2026-12-17",
-     "points": 6,
+     "points": 7,
      "place": 5,
      "games": 3,
      "roll": 118,
@@ -3561,7 +3584,7 @@
      "played": 3,
      "firsts": 2,
      "wins": 2,
-     "points": 2,
+     "points": 3,
      "place_sum": 5,
      "best": "0 hints"
     },
@@ -3635,8 +3658,17 @@
      "date": "2026-12-17",
      "points": 9,
      "place": 2,
-     "games": 14,
+     "games": 15,
      "roll": 252,
+     "finalized": false,
+     "win": false
+    },
+    {
+     "date": "2026-12-18",
+     "points": 0,
+     "place": 2,
+     "games": 1,
+     "roll": null,
      "finalized": false,
      "win": false
     }
@@ -3707,12 +3739,12 @@
      "best": "1,890"
     },
     "strands": {
-     "played": 4,
+     "played": 5,
      "firsts": 1,
      "wins": 0,
-     "points": 1,
-     "place_sum": 7,
-     "best": "1 hint"
+     "points": 2,
+     "place_sum": 9,
+     "best": "0 hints"
     },
     "connections": {
      "played": 4,
@@ -3751,16 +3783,16 @@
      "firsts": 0,
      "wins": 0,
      "points": 0,
-     "place_sum": 5,
+     "place_sum": 6,
      "best": "5/6"
     },
     "geoguessr": {
-     "played": 1,
+     "played": 2,
      "firsts": 1,
      "wins": 0,
      "points": 0,
-     "place_sum": 1,
-     "best": "5,618"
+     "place_sum": 3,
+     "best": "11,373"
     }
    }
   }
