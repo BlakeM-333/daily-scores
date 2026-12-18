@@ -5,11 +5,25 @@
 <title>Daily Scores Leaderboard</title><link rel="manifest" href="manifest.webmanifest"><link rel="icon" href="assets/icon.svg" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Silkscreen:wght@400;700&family=Nunito:wght@400;600;700;800;900&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="styles.css?v=1.5a"><script defer src="roll-view.js?v=2"></script><script defer src="league-registry.js?v=5"></script><script defer src="registry-ui.js?v=1"></script><script defer src="app.js?v=podium2"></script><script defer src="profiles.js?v=1.5e"></script><link rel="stylesheet" href="roll.css?v=6"><script defer src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.49.4/dist/umd/supabase.js"></script><script defer src="roll-config.js?v=1"></script><link rel="stylesheet" href="quest.css?v=1"><script defer src="quest-data.js?v=1"></script><script defer src="quest.js?v=ch1"></script><script defer src="fortune-data.js?v=1"></script><script defer src="fortune.js?v=1"></script><link rel="stylesheet" href="taunts.css?v=podium4"><script defer src="taunts.js?v=delivery7"></script><script defer src="roll.js?v=text1"></script><link rel="stylesheet" href="achievements.css?v=2"><script defer src="achievements-data.js?v=1"></script><script defer src="taunt-awards.js?v=1"></script><script defer src="achievements.js?v=aw1"></script><link rel="stylesheet" href="world.css?v=2"><script defer src="world-data.js?v=1"></script><script defer src="world.js?v=2"></script><link rel="stylesheet" href="fortune.css?v=1">
+<link rel="stylesheet" href="styles.css?v=1.5a"><script defer src="roll-view.js?v=2"></script><script defer src="league-registry.js?v=5"></script><script defer src="registry-ui.js?v=1"></script><script defer src="app.js?v=podium2"></script><script defer src="profiles.js?v=1.5e"></script><link rel="stylesheet" href="roll.css?v=6"><script defer src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.49.4/dist/umd/supabase.js"></script><script defer src="roll-config.js?v=1"></script><link rel="stylesheet" href="quest.css?v=1"><script defer src="quest-data.js?v=1"></script><script defer src="quest.js?v=ch1"></script><script defer src="fortune-data.js?v=1"></script><script defer src="fortune.js?v=1"></script><link rel="stylesheet" href="taunts.css?v=podium4"><script defer src="taunts.js?v=delivery7-hall1"></script><script defer src="roll.js?v=text1"></script><link rel="stylesheet" href="achievements.css?v=2"><script defer src="achievements-data.js?v=1"></script><script defer src="taunt-awards.js?v=1"></script><script defer src="achievements.js?v=aw1"></script><link rel="stylesheet" href="world.css?v=2"><script defer src="world-data.js?v=1"></script><script defer src="world.js?v=2"></script><link rel="stylesheet" href="fortune.css?v=1">
 <style>
 #site-refresh{flex:0 0 44px;min-height:44px;padding:0;display:grid;place-items:center;touch-action:manipulation}
 #site-refresh:active{color:#ffdf85}
 @media(max-width:360px){#view-tabs{gap:4px}#view-tabs [data-view]{font-size:10px;padding-inline:0}}
+</style><style>
+#taunt-hall{grid-column:1/-1;color:#eef4ff}
+#taunt-hall::before{left:6px;top:5px}
+#taunt-hall::after{right:6px;top:5px}
+#taunt-hall[hidden]{display:none}
+#taunt-hall summary{cursor:pointer;text-align:center;color:#ffdb84;font:700 clamp(14px,2vw,19px) Silkscreen,monospace;padding:5px}
+#taunt-hall p{text-align:center;color:#ccdcf3;font-size:13px;margin:6px auto 12px}
+#taunt-ranks{max-width:740px;margin:auto;padding:0}
+#taunt-ranks li{display:grid;grid-template-columns:3ch 36px minmax(0,1fr) auto;gap:7px;align-items:center;padding:8px 0;border-top:1px solid #ffffff25;font-variant-numeric:tabular-nums}
+#taunt-ranks .avatar{width:36px;height:36px;object-fit:contain;image-rendering:pixelated}
+#taunt-ranks strong{overflow-wrap:anywhere;font-size:15px}
+#taunt-ranks small{display:block;color:#ccdcf3;font-size:12px}
+#taunt-ranks b,#taunt-ranks .leader{color:#ffdc87}
+#taunt-ranks b{font-size:19px}
 </style></head>
 <body><div class="page-shell"><div class="world-atmosphere" id="world-particles" aria-hidden="true"></div><header class="site-header">
 <div class="eyebrow">✦ THE DAILY GAME LEAGUE ✦</div><h1><img class="brand-logo" src="assets/environment/logo.png" alt="Daily Scores Leaderboard" onerror="this.hidden=true;this.nextElementSibling.hidden=false"><span class="brand-fallback" hidden>DAILY SCORES LEADERBOARD</span></h1><p class="tagline">EVERY DAY IS A NEW ADVENTURE</p>
@@ -35,6 +49,11 @@ document.getElementById("site-refresh").addEventListener("click", () => {
  <p id="fortune-status" role="status"></p>
  <ol id="fortune-list"></ol>
  <button type="button" id="fortune-refresh">Refresh rolls</button>
+</details>
+<details id="taunt-hall" class="panel" hidden>
+ <summary>⚔ Hall of Taunts</summary>
+ <p id="taunt-tally" role="status"></p>
+ <ol id="taunt-ranks" aria-label="Lifetime taunts sent"></ol>
 </details></div>
 <section class="history-panel" id="history-panel"><h2>◀ &nbsp; SELECT A GAME DAY &nbsp; ▶</h2><div class="date-strip" id="date-strip" aria-label="Recent dates"></div></section>
 <details id="registry-audit" hidden><summary>Development: Game Integration Audit</summary><div id="registry-audit-body"></div></details><footer class="site-footer"><section id="roll-account" hidden aria-label="Player account"><div class="roll-toolbar"><button id="roll-login" type="button" hidden>Sign in with Discord</button><details id="roll-menu" hidden><summary><span id="roll-identity">Adventurer</span><span aria-hidden="true">▾</span></summary><div class="roll-menu-pop"><p id="roll-status" role="status" aria-live="polite">Connecting…</p><button id="roll-logout" type="button" hidden>Sign out</button><button id="roll-refresh" type="button" hidden>Refresh account</button></div></details></div></section><div class="footer-live"><span class="live-indicator"><span class="live-dot"></span><span id="status-label">Connecting</span></span></div><span>✦ GAME ON, EVERY DAY ✦</span><small>Scores update automatically · Powered by the league</small></footer>
