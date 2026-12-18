@@ -50,10 +50,31 @@ with sync_playwright() as pw:
      }
      if(a.p_gesture||!a.p_speech)throw Error('invalid purchase');calls++;events=[{actor:key,day,cost:1,target:a.p_target,speech:a.p_speech,gesture:a.p_gesture,sent:'2026-12-16T14:00:00Z',first_loss:'2026-12-16T14:01:00Z'}]
     }
-    return {data:events}
+    return {data:window.mockLog||events}
    }},dev)
   }""",[hero,day,width!=375])
   def click(s):p.get_by_role('button',name=s,exact=True).click()
+  if width in (320,390,1280):
+   hall=p.locator('#taunt-hall')
+   assert not hall.is_visible()
+   click('ALL TIME')
+   assert hall.is_visible() and not hall.evaluate('e=>e.open')
+   hall.locator('summary').click()
+   p.get_by_text('No taunts sent yet.').wait_for()
+   p.evaluate("""key=>{
+    const other=Object.keys(state.data.profiles).find(k=>k!==key);
+    const event={day:'2020-01-01',target:'all',speech:null,gesture:true};
+    window.mockLog=[{...event,actor:key,cost:2},{...event,actor:other,cost:1},
+     {...event,actor:other,gesture:false,cost:1}];
+    document.dispatchEvent(new Event('visibilitychange'));
+   }""",hero)
+   p.wait_for_function("document.querySelectorAll('#taunt-ranks .leader').length===2")
+   assert p.locator('#taunt-ranks .leader small').all_text_contents()==['1 text · 1 gesture']*2
+   assert p.locator('#taunt-ranks b').all_text_contents()[:2]==['2','2']
+   assert hall.evaluate('e=>e.scrollWidth<=e.clientWidth+1')
+   click('TODAY')
+   assert not hall.is_visible()
+   p.evaluate("()=>{delete window.mockLog;document.dispatchEvent(new Event('visibilitychange'))}")
   assert p.locator('.taunt-open').bounding_box()['height']>=44
   click('Champion taunts')
   assert p.locator('.taunt-leader').is_visible()
