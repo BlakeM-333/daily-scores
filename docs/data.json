@@ -25,6 +25,16 @@
    "overall": [
     {
      "place": 1,
+     "name": "God",
+     "profile_key": "3d26f99cc9c377b12748e505",
+     "points": 11,
+     "gross": 12,
+     "games": 7,
+     "counted": 4,
+     "roll": 132
+    },
+    {
+     "place": 2,
      "name": "BigTurkey18",
      "profile_key": "22adae45a088922f9730f7e0",
      "points": 10,
@@ -33,20 +43,10 @@
      "roll": 252
     },
     {
-     "place": 2,
-     "name": "God",
-     "profile_key": "3d26f99cc9c377b12748e505",
-     "points": 10,
-     "gross": 11,
-     "games": 7,
-     "counted": 4,
-     "roll": 132
-    },
-    {
      "place": 3,
      "name": "DattBoxx",
      "profile_key": "74950f186eaeb0c5110b82d3",
-     "points": 9,
+     "points": 10,
      "games": 15,
      "counted": 4,
      "roll": 220
@@ -56,7 +56,7 @@
      "name": "bettergod",
      "profile_key": "d45242a7ccd6dc47ee58eba1",
      "points": 9,
-     "games": 4,
+     "games": 5,
      "counted": 4,
      "roll": 118
     },
@@ -251,14 +251,21 @@
       "name": "DattBoxx",
       "profile_key": "74950f186eaeb0c5110b82d3",
       "score": "7/10",
-      "points": 3
+      "points": 4
      },
      {
       "place": 2,
       "name": "God",
       "profile_key": "3d26f99cc9c377b12748e505",
       "score": "5/10",
-      "points": 2
+      "points": 3
+     },
+     {
+      "place": 3,
+      "name": "bettergod",
+      "profile_key": "d45242a7ccd6dc47ee58eba1",
+      "score": "4/10",
+      "points": 1
      },
      {
       "place": 3,
@@ -268,7 +275,7 @@
       "points": 1
      },
      {
-      "place": 4,
+      "place": 5,
       "name": "badgerjahr",
       "profile_key": "a84bb342064bf9ef07fe5520",
       "score": "1/10",
@@ -2883,7 +2890,7 @@
  },
  "all_time": [
   {
-   "points": 77,
+   "points": 78,
    "days": 8,
    "wins": 3,
    "name": "God",
@@ -2897,7 +2904,7 @@
    "profile_key": "a84bb342064bf9ef07fe5520"
   },
   {
-   "points": 67,
+   "points": 68,
    "days": 10,
    "wins": 1,
    "name": "DattBoxx",
@@ -2996,7 +3003,7 @@
     },
     {
      "date": "2026-12-17",
-     "points": 9,
+     "points": 10,
      "place": 3,
      "games": 15,
      "roll": 220,
@@ -3066,7 +3073,7 @@
      "played": 8,
      "firsts": 3,
      "wins": 3,
-     "points": 15,
+     "points": 16,
      "place_sum": 17,
      "best": "8/10"
     },
@@ -3267,7 +3274,7 @@
      "firsts": 1,
      "wins": 1,
      "points": 6,
-     "place_sum": 27,
+     "place_sum": 28,
      "best": "8/10"
     },
     "quizl": {
@@ -3396,8 +3403,8 @@
     },
     {
      "date": "2026-12-17",
-     "points": 10,
-     "place": 2,
+     "points": 11,
+     "place": 1,
      "games": 7,
      "roll": 132,
      "finalized": false,
@@ -3441,7 +3448,7 @@
      "played": 8,
      "firsts": 4,
      "wins": 4,
-     "points": 18,
+     "points": 19,
      "place_sum": 13,
      "best": "10/10"
     },
@@ -3532,7 +3539,7 @@
      "date": "2026-12-17",
      "points": 9,
      "place": 4,
-     "games": 4,
+     "games": 5,
      "roll": 118,
      "finalized": false,
      "win": false
@@ -3580,11 +3587,11 @@
      "best": "3,444"
     },
     "daily_tens": {
-     "played": 5,
+     "played": 6,
      "firsts": 2,
      "wins": 2,
-     "points": 6,
-     "place_sum": 13,
+     "points": 7,
+     "place_sum": 16,
      "best": "9/10"
     },
     "tightrope": {
@@ -3688,7 +3695,7 @@
     {
      "date": "2026-12-17",
      "points": 10,
-     "place": 1,
+     "place": 2,
      "games": 16,
      "roll": 252,
      "finalized": false,
