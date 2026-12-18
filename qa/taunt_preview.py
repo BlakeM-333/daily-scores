@@ -16,7 +16,7 @@ registered=set(re.findall(r'id:"([^"]+)"',registry))
 tested=set()
 with sync_playwright() as pw:
  b=pw.chromium.launch(args=['--no-sandbox'])
- for width in (320,390,1280,375,384,1281,393,430,360,414):
+ for width in (320,390,1280,375,384,1281,393,430,360,414,402):
   turkey=width in (393,430)
   delivery=width in (384,1281)
   dance=delivery or turkey or width in (360,414)
@@ -54,11 +54,17 @@ with sync_playwright() as pw:
    }},dev)
   }""",[hero,day,width!=375])
   def click(s):p.get_by_role('button',name=s,exact=True).click()
-  if width in (320,390,1280):
+  if width in (320,390,1280,402):
    hall=p.locator('#taunt-hall')
    assert not hall.is_visible()
    click('ALL TIME')
    assert hall.is_visible() and not hall.evaluate('e=>e.open')
+   fortune=p.locator('#fortune')
+   def check_bounds(collapsed):
+    f,t=fortune.bounding_box(),hall.bounding_box()
+    for dim in (['x','width','height'] if collapsed else ['x','width']):
+     assert abs(f[dim]-t[dim])<1,(width,dim,f,t)
+   check_bounds(True)
    hall.locator('summary').click()
    p.get_by_text('No taunts sent yet.').wait_for()
    p.evaluate("""key=>{
@@ -71,6 +77,7 @@ with sync_playwright() as pw:
    p.wait_for_function("document.querySelectorAll('#taunt-ranks .leader').length===2")
    assert p.locator('#taunt-ranks .leader small').all_text_contents()==['1 text · 1 gesture']*2
    assert p.locator('#taunt-ranks b').all_text_contents()[:2]==['2','2']
+   check_bounds(False)
    assert hall.evaluate('e=>e.scrollWidth<=e.clientWidth+1')
    click('TODAY')
    assert not hall.is_visible()
