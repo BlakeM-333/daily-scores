@@ -28,13 +28,22 @@
      "name": "DattBoxx",
      "profile_key": "74950f186eaeb0c5110b82d3",
      "points": 0,
-     "games": 1,
-     "counted": 1,
+     "games": 2,
+     "counted": 2,
      "roll": null
     }
    ],
    "roll_status": "provisional",
    "games": {
+    "wordle": [
+     {
+      "place": 1,
+      "name": "DattBoxx",
+      "profile_key": "74950f186eaeb0c5110b82d3",
+      "score": "3/6",
+      "points": 0
+     }
+    ],
     "draw_the_plot": [
      {
       "place": 1,
@@ -3382,7 +3391,7 @@
      "date": "2026-12-19",
      "points": 0,
      "place": 1,
-     "games": 1,
+     "games": 2,
      "roll": null,
      "finalized": false,
      "win": false
@@ -3390,11 +3399,11 @@
    ],
    "games": {
     "wordle": {
-     "played": 10,
-     "firsts": 4,
+     "played": 11,
+     "firsts": 5,
      "wins": 3,
      "points": 8,
-     "place_sum": 21,
+     "place_sum": 22,
      "best": "3/6*"
     },
     "maptap": {
@@ -4294,7 +4303,9 @@
   },
   "2026-12-19": {
    "status": "provisional",
-   "rolls": {}
+   "rolls": {
+    "d45242a7ccd6dc47ee58eba1": 380
+   }
   }
  }
 }
