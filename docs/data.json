@@ -27,29 +27,29 @@
      "place": 1,
      "name": "BigTurkey18",
      "profile_key": "22adae45a088922f9730f7e0",
-     "points": 9,
+     "points": 10,
      "games": 8,
      "counted": 4,
      "roll": 59
     },
     {
      "place": 2,
+     "name": "DattBoxx",
+     "profile_key": "74950f186eaeb0c5110b82d3",
+     "points": 9,
+     "gross": 10,
+     "games": 7,
+     "counted": 4,
+     "roll": 100
+    },
+    {
+     "place": 3,
      "name": "God",
      "profile_key": "3d26f99cc9c377b12748e505",
      "points": 8,
      "games": 9,
      "counted": 4,
      "roll": 17
-    },
-    {
-     "place": 3,
-     "name": "DattBoxx",
-     "profile_key": "74950f186eaeb0c5110b82d3",
-     "points": 7,
-     "gross": 8,
-     "games": 6,
-     "counted": 4,
-     "roll": 100
     },
     {
      "place": 4,
@@ -267,17 +267,24 @@
       "name": "BigTurkey18",
       "profile_key": "22adae45a088922f9730f7e0",
       "score": "1,630",
-      "points": 2
+      "points": 3
      },
      {
       "place": 2,
+      "name": "DattBoxx",
+      "profile_key": "74950f186eaeb0c5110b82d3",
+      "score": "1,360",
+      "points": 2
+     },
+     {
+      "place": 3,
       "name": "God",
       "profile_key": "3d26f99cc9c377b12748e505",
       "score": "1,000",
       "points": 1
      },
      {
-      "place": 3,
+      "place": 4,
       "name": "badgerjahr",
       "profile_key": "a84bb342064bf9ef07fe5520",
       "score": "170",
@@ -3224,6 +3231,13 @@
    "profile_key": "3d26f99cc9c377b12748e505"
   },
   {
+   "points": 76,
+   "days": 11,
+   "wins": 1,
+   "name": "DattBoxx",
+   "profile_key": "74950f186eaeb0c5110b82d3"
+  },
+  {
    "points": 75,
    "days": 9,
    "wins": 1,
@@ -3231,11 +3245,11 @@
    "profile_key": "a84bb342064bf9ef07fe5520"
   },
   {
-   "points": 74,
-   "days": 11,
-   "wins": 1,
-   "name": "DattBoxx",
-   "profile_key": "74950f186eaeb0c5110b82d3"
+   "points": 66,
+   "days": 7,
+   "wins": 2,
+   "name": "BigTurkey18",
+   "profile_key": "22adae45a088922f9730f7e0"
   },
   {
    "points": 65,
@@ -3243,13 +3257,6 @@
    "wins": 1,
    "name": "bettergod",
    "profile_key": "d45242a7ccd6dc47ee58eba1"
-  },
-  {
-   "points": 65,
-   "days": 7,
-   "wins": 2,
-   "name": "BigTurkey18",
-   "profile_key": "22adae45a088922f9730f7e0"
   }
  ],
  "profiles": {
@@ -3339,9 +3346,9 @@
     },
     {
      "date": "2026-12-18",
-     "points": 7,
-     "place": 3,
-     "games": 6,
+     "points": 9,
+     "place": 2,
+     "games": 7,
      "roll": 100,
      "finalized": false,
      "win": false
@@ -3422,11 +3429,11 @@
      "best": "5/5"
     },
     "tightrope": {
-     "played": 8,
+     "played": 9,
      "firsts": 0,
      "wins": 0,
-     "points": 5,
-     "place_sum": 27,
+     "points": 7,
+     "place_sum": 29,
      "best": "1,840"
     },
     "strands": {
@@ -3626,7 +3633,7 @@
      "firsts": 6,
      "wins": 6,
      "points": 19,
-     "place_sum": 12,
+     "place_sum": 13,
      "best": "2,000"
     },
     "krillion": {
@@ -3749,7 +3756,7 @@
     {
      "date": "2026-12-18",
      "points": 8,
-     "place": 2,
+     "place": 3,
      "games": 9,
      "roll": 17,
      "finalized": false,
@@ -3818,7 +3825,7 @@
      "firsts": 2,
      "wins": 2,
      "points": 14,
-     "place_sum": 16,
+     "place_sum": 17,
      "best": "1,790"
     },
     "connections": {
@@ -4065,7 +4072,7 @@
     },
     {
      "date": "2026-12-18",
-     "points": 9,
+     "points": 10,
      "place": 1,
      "games": 8,
      "roll": 59,
@@ -4134,7 +4141,7 @@
      "played": 7,
      "firsts": 1,
      "wins": 1,
-     "points": 9,
+     "points": 10,
      "place_sum": 21,
      "best": "1,890"
     },
