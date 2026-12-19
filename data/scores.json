@@ -3925,5 +3925,16 @@
   "rank_key2": 1,
   "display": "4/6",
   "created_at": "2026-12-19T04:10:43.196000+00:00"
+ },
+ {
+  "message_id": "1583719772355432579",
+  "user_id": "230903441671585792",
+  "user_name": "DattBoxx",
+  "game": "draw_the_plot",
+  "game_date": "2026-12-19",
+  "rank_key": -3253,
+  "rank_key2": 0,
+  "display": "3,253",
+  "created_at": "2026-12-19T05:36:57.820000+00:00"
  }
 ]
