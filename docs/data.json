@@ -27,6 +27,15 @@
      "place": 1,
      "name": "DattBoxx",
      "profile_key": "74950f186eaeb0c5110b82d3",
+     "points": 1,
+     "games": 2,
+     "counted": 2,
+     "roll": 216
+    },
+    {
+     "place": 2,
+     "name": "badgerjahr",
+     "profile_key": "a84bb342064bf9ef07fe5520",
      "points": 0,
      "games": 2,
      "counted": 2,
@@ -41,6 +50,22 @@
       "name": "DattBoxx",
       "profile_key": "74950f186eaeb0c5110b82d3",
       "score": "3/6",
+      "points": 1
+     },
+     {
+      "place": 2,
+      "name": "badgerjahr",
+      "profile_key": "a84bb342064bf9ef07fe5520",
+      "score": "4/6",
+      "points": 0
+     }
+    ],
+    "krillion": [
+     {
+      "place": 1,
+      "name": "badgerjahr",
+      "profile_key": "a84bb342064bf9ef07fe5520",
+      "score": "250",
       "points": 0
      }
     ],
@@ -3265,7 +3290,7 @@
    "profile_key": "3d26f99cc9c377b12748e505"
   },
   {
-   "points": 76,
+   "points": 77,
    "days": 11,
    "wins": 1,
    "name": "DattBoxx",
@@ -3273,7 +3298,7 @@
   },
   {
    "points": 75,
-   "days": 9,
+   "days": 10,
    "wins": 1,
    "name": "badgerjahr",
    "profile_key": "a84bb342064bf9ef07fe5520"
@@ -3389,10 +3414,10 @@
     },
     {
      "date": "2026-12-19",
-     "points": 0,
+     "points": 1,
      "place": 1,
      "games": 2,
-     "roll": null,
+     "roll": 216,
      "finalized": false,
      "win": false
     }
@@ -3401,8 +3426,8 @@
     "wordle": {
      "played": 11,
      "firsts": 5,
-     "wins": 3,
-     "points": 8,
+     "wins": 4,
+     "points": 9,
      "place_sum": 22,
      "best": "3/6*"
     },
@@ -3611,15 +3636,24 @@
      "roll": null,
      "finalized": true,
      "win": false
+    },
+    {
+     "date": "2026-12-19",
+     "points": 0,
+     "place": 2,
+     "games": 2,
+     "roll": null,
+     "finalized": false,
+     "win": false
     }
    ],
    "games": {
     "wordle": {
-     "played": 8,
+     "played": 9,
      "firsts": 1,
      "wins": 1,
      "points": 5,
-     "place_sum": 20,
+     "place_sum": 22,
      "best": "4/6"
     },
     "maptap": {
@@ -3671,11 +3705,11 @@
      "best": "2,000"
     },
     "krillion": {
-     "played": 7,
-     "firsts": 2,
+     "played": 8,
+     "firsts": 3,
      "wins": 2,
      "points": 10,
-     "place_sum": 23,
+     "place_sum": 24,
      "best": "370"
     },
     "grey_is_odd": {
@@ -4304,7 +4338,8 @@
   "2026-12-19": {
    "status": "provisional",
    "rolls": {
-    "d45242a7ccd6dc47ee58eba1": 380
+    "d45242a7ccd6dc47ee58eba1": 380,
+    "74950f186eaeb0c5110b82d3": 216
    }
   }
  }
