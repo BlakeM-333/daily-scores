@@ -19,8 +19,33 @@
   "kabloom": "Kabloom",
   "shrimply_countries": "Shrimply Countries"
  },
- "today": "2026-12-18",
+ "today": "2026-12-19",
  "days": {
+  "2026-12-19": {
+   "overall": [
+    {
+     "place": 1,
+     "name": "DattBoxx",
+     "profile_key": "74950f186eaeb0c5110b82d3",
+     "points": 0,
+     "games": 1,
+     "counted": 1,
+     "roll": null
+    }
+   ],
+   "roll_status": "provisional",
+   "games": {
+    "draw_the_plot": [
+     {
+      "place": 1,
+      "name": "DattBoxx",
+      "profile_key": "74950f186eaeb0c5110b82d3",
+      "score": "3,253",
+      "points": 0
+     }
+    ]
+   }
+  },
   "2026-12-18": {
    "overall": [
     {
@@ -70,7 +95,7 @@
      "roll": null
     }
    ],
-   "roll_status": "provisional",
+   "roll_status": "final",
    "games": {
     "wordle": [
      {
@@ -3247,7 +3272,7 @@
   {
    "points": 66,
    "days": 7,
-   "wins": 2,
+   "wins": 3,
    "name": "BigTurkey18",
    "profile_key": "22adae45a088922f9730f7e0"
   },
@@ -3350,7 +3375,7 @@
      "place": 2,
      "games": 7,
      "roll": 100,
-     "finalized": false,
+     "finalized": true,
      "win": false
     },
     {
@@ -3575,7 +3600,7 @@
      "place": 5,
      "games": 9,
      "roll": null,
-     "finalized": false,
+     "finalized": true,
      "win": false
     }
    ],
@@ -3759,7 +3784,7 @@
      "place": 3,
      "games": 9,
      "roll": 17,
-     "finalized": false,
+     "finalized": true,
      "win": false
     }
    ],
@@ -3910,7 +3935,7 @@
      "place": 4,
      "games": 4,
      "roll": 410,
-     "finalized": false,
+     "finalized": true,
      "win": false
     }
    ],
@@ -4076,8 +4101,8 @@
      "place": 1,
      "games": 8,
      "roll": 59,
-     "finalized": false,
-     "win": false
+     "finalized": true,
+     "win": true
     }
    ],
    "games": {
@@ -4259,13 +4284,17 @@
    }
   },
   "2026-12-18": {
-   "status": "provisional",
+   "status": "final",
    "rolls": {
     "3d26f99cc9c377b12748e505": 17,
     "d45242a7ccd6dc47ee58eba1": 410,
     "22adae45a088922f9730f7e0": 59,
     "74950f186eaeb0c5110b82d3": 100
    }
+  },
+  "2026-12-19": {
+   "status": "provisional",
+   "rolls": {}
   }
  }
 }
