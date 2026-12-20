@@ -38,7 +38,7 @@
      "profile_key": "74950f186eaeb0c5110b82d3",
      "points": 8,
      "gross": 10,
-     "games": 5,
+     "games": 6,
      "counted": 4,
      "roll": 216
     },
@@ -55,8 +55,8 @@
      "place": 4,
      "name": "BigTurkey18",
      "profile_key": "22adae45a088922f9730f7e0",
-     "points": 4,
-     "games": 5,
+     "points": 5,
+     "games": 6,
      "counted": 4,
      "roll": null
     },
@@ -201,6 +201,15 @@
       "points": 0
      }
     ],
+    "grey_is_odd": [
+     {
+      "place": 1,
+      "name": "DattBoxx",
+      "profile_key": "74950f186eaeb0c5110b82d3",
+      "score": "2:42",
+      "points": 0
+     }
+    ],
     "daily_tens": [
      {
       "place": 1,
@@ -280,6 +289,13 @@
     "connections": [
      {
       "place": 1,
+      "name": "BigTurkey18",
+      "profile_key": "22adae45a088922f9730f7e0",
+      "score": "Perfect",
+      "points": 1
+     },
+     {
+      "place": 2,
       "name": "bettergod",
       "profile_key": "d45242a7ccd6dc47ee58eba1",
       "score": "Failed (2/4 groups)",
@@ -3539,7 +3555,7 @@
    "profile_key": "74950f186eaeb0c5110b82d3"
   },
   {
-   "points": 70,
+   "points": 71,
    "days": 8,
    "wins": 3,
    "name": "BigTurkey18",
@@ -3651,7 +3667,7 @@
      "date": "2026-12-19",
      "points": 8,
      "place": 2,
-     "games": 5,
+     "games": 6,
      "roll": 216,
      "finalized": false,
      "win": false
@@ -3699,11 +3715,11 @@
      "best": "4,218"
     },
     "grey_is_odd": {
-     "played": 6,
-     "firsts": 3,
+     "played": 7,
+     "firsts": 4,
      "wins": 2,
      "points": 3,
-     "place_sum": 10,
+     "place_sum": 11,
      "best": "1:17"
     },
     "daily_tens": {
@@ -4318,10 +4334,10 @@
     },
     "connections": {
      "played": 5,
-     "firsts": 4,
+     "firsts": 3,
      "wins": 3,
      "points": 6,
-     "place_sum": 7,
+     "place_sum": 8,
      "best": "Perfect"
     },
     "shrimply_countries": {
@@ -4402,9 +4418,9 @@
     },
     {
      "date": "2026-12-19",
-     "points": 4,
+     "points": 5,
      "place": 4,
-     "games": 5,
+     "games": 6,
      "roll": null,
      "finalized": false,
      "win": false
@@ -4484,11 +4500,11 @@
      "best": "0 hints"
     },
     "connections": {
-     "played": 5,
-     "firsts": 3,
-     "wins": 2,
-     "points": 5,
-     "place_sum": 7,
+     "played": 6,
+     "firsts": 4,
+     "wins": 3,
+     "points": 6,
+     "place_sum": 8,
      "best": "Perfect"
     },
     "nyt_mini": {
