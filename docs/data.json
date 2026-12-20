@@ -20,8 +20,13 @@
   "shrimply_countries": "Shrimply Countries",
   "paintswirl": "PaintSwirl"
  },
- "today": "2026-12-19",
+ "today": "2026-12-20",
  "days": {
+  "2026-12-20": {
+   "overall": [],
+   "roll_status": "provisional",
+   "games": {}
+  },
   "2026-12-19": {
    "overall": [
     {
@@ -71,7 +76,7 @@
      "roll": 380
     }
    ],
-   "roll_status": "provisional",
+   "roll_status": "final",
    "games": {
     "wordle": [
      {
@@ -3604,7 +3609,7 @@
   {
    "points": 88,
    "days": 11,
-   "wins": 1,
+   "wins": 2,
    "name": "DattBoxx",
    "profile_key": "74950f186eaeb0c5110b82d3"
   },
@@ -3730,8 +3735,8 @@
      "place": 1,
      "games": 8,
      "roll": 216,
-     "finalized": false,
-     "win": false
+     "finalized": true,
+     "win": true
     }
    ],
    "games": {
@@ -3963,7 +3968,7 @@
      "place": 2,
      "games": 10,
      "roll": null,
-     "finalized": false,
+     "finalized": true,
      "win": false
     }
    ],
@@ -4156,7 +4161,7 @@
      "place": 3,
      "games": 7,
      "roll": 90,
-     "finalized": false,
+     "finalized": true,
      "win": false
     }
    ],
@@ -4316,7 +4321,7 @@
      "place": 5,
      "games": 4,
      "roll": 380,
-     "finalized": false,
+     "finalized": true,
      "win": false
     }
    ],
@@ -4491,7 +4496,7 @@
      "place": 4,
      "games": 12,
      "roll": 340,
-     "finalized": false,
+     "finalized": true,
      "win": false
     }
    ],
@@ -4691,13 +4696,17 @@
    }
   },
   "2026-12-19": {
-   "status": "provisional",
+   "status": "final",
    "rolls": {
     "d45242a7ccd6dc47ee58eba1": 380,
     "74950f186eaeb0c5110b82d3": 216,
     "3d26f99cc9c377b12748e505": 90,
     "22adae45a088922f9730f7e0": 340
    }
+  },
+  "2026-12-20": {
+   "status": "provisional",
+   "rolls": {}
   }
  }
 }
