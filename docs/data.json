@@ -23,9 +23,81 @@
  "today": "2026-12-20",
  "days": {
   "2026-12-20": {
-   "overall": [],
+   "overall": [
+    {
+     "place": 1,
+     "name": "badgerjahr",
+     "profile_key": "a84bb342064bf9ef07fe5520",
+     "points": 0,
+     "games": 5,
+     "counted": 4,
+     "roll": null
+    },
+    {
+     "place": 1,
+     "name": "God",
+     "profile_key": "3d26f99cc9c377b12748e505",
+     "points": 0,
+     "games": 1,
+     "counted": 1,
+     "roll": null
+    }
+   ],
    "roll_status": "provisional",
-   "games": {}
+   "games": {
+    "wordle": [
+     {
+      "place": 1,
+      "name": "badgerjahr",
+      "profile_key": "a84bb342064bf9ef07fe5520",
+      "score": "5/6",
+      "points": 0
+     },
+     {
+      "place": 1,
+      "name": "God",
+      "profile_key": "3d26f99cc9c377b12748e505",
+      "score": "5/6",
+      "points": 0
+     }
+    ],
+    "krillion": [
+     {
+      "place": 1,
+      "name": "badgerjahr",
+      "profile_key": "a84bb342064bf9ef07fe5520",
+      "score": "300",
+      "points": 0
+     }
+    ],
+    "quizl": [
+     {
+      "place": 1,
+      "name": "badgerjahr",
+      "profile_key": "a84bb342064bf9ef07fe5520",
+      "score": "4/5",
+      "points": 0
+     }
+    ],
+    "tightrope": [
+     {
+      "place": 1,
+      "name": "badgerjahr",
+      "profile_key": "a84bb342064bf9ef07fe5520",
+      "score": "700",
+      "points": 0
+     }
+    ],
+    "kabloom": [
+     {
+      "place": 1,
+      "name": "badgerjahr",
+      "profile_key": "a84bb342064bf9ef07fe5520",
+      "score": "8/8",
+      "points": 0
+     }
+    ]
+   }
   },
   "2026-12-19": {
    "overall": [
@@ -3601,7 +3673,7 @@
  "all_time": [
   {
    "points": 93,
-   "days": 10,
+   "days": 11,
    "wins": 4,
    "name": "God",
    "profile_key": "3d26f99cc9c377b12748e505"
@@ -3615,7 +3687,7 @@
   },
   {
    "points": 85,
-   "days": 10,
+   "days": 11,
    "wins": 1,
    "name": "badgerjahr",
    "profile_key": "a84bb342064bf9ef07fe5520"
@@ -3970,15 +4042,24 @@
      "roll": null,
      "finalized": true,
      "win": false
+    },
+    {
+     "date": "2026-12-20",
+     "points": 0,
+     "place": 1,
+     "games": 5,
+     "roll": null,
+     "finalized": false,
+     "win": false
     }
    ],
    "games": {
     "wordle": {
-     "played": 9,
-     "firsts": 1,
+     "played": 10,
+     "firsts": 2,
      "wins": 1,
      "points": 5,
-     "place_sum": 24,
+     "place_sum": 25,
      "best": "4/6"
     },
     "maptap": {
@@ -4014,27 +4095,27 @@
      "best": "10/10"
     },
     "quizl": {
-     "played": 9,
-     "firsts": 5,
+     "played": 10,
+     "firsts": 6,
      "wins": 4,
      "points": 6,
-     "place_sum": 15,
+     "place_sum": 16,
      "best": "4/5"
     },
     "tightrope": {
-     "played": 9,
-     "firsts": 6,
+     "played": 10,
+     "firsts": 7,
      "wins": 6,
      "points": 21,
-     "place_sum": 15,
+     "place_sum": 16,
      "best": "2,000"
     },
     "krillion": {
-     "played": 8,
-     "firsts": 2,
+     "played": 9,
+     "firsts": 3,
      "wins": 2,
      "points": 11,
-     "place_sum": 27,
+     "place_sum": 28,
      "best": "370"
     },
     "grey_is_odd": {
@@ -4054,11 +4135,11 @@
      "best": "16,780"
     },
     "kabloom": {
-     "played": 5,
-     "firsts": 4,
+     "played": 6,
+     "firsts": 5,
      "wins": 0,
      "points": 0,
-     "place_sum": 6,
+     "place_sum": 7,
      "best": "8/8"
     },
     "shrimply_countries": {
@@ -4163,15 +4244,24 @@
      "roll": 90,
      "finalized": true,
      "win": false
+    },
+    {
+     "date": "2026-12-20",
+     "points": 0,
+     "place": 1,
+     "games": 1,
+     "roll": null,
+     "finalized": false,
+     "win": false
     }
    ],
    "games": {
     "wordle": {
-     "played": 8,
-     "firsts": 5,
+     "played": 9,
+     "firsts": 6,
      "wins": 5,
      "points": 15,
-     "place_sum": 11,
+     "place_sum": 12,
      "best": "3/6"
     },
     "maptap": {
@@ -4707,7 +4797,8 @@
   "2026-12-20": {
    "status": "provisional",
    "rolls": {
-    "74950f186eaeb0c5110b82d3": 198
+    "74950f186eaeb0c5110b82d3": 198,
+    "d45242a7ccd6dc47ee58eba1": 393
    }
   }
  }
