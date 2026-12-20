@@ -4244,5 +4244,27 @@
   "rank_key2": 0,
   "display": "2,386",
   "created_at": "2026-12-20T00:48:33.115000+00:00"
+ },
+ {
+  "message_id": "1584019456898900039",
+  "user_id": "692181004135432262",
+  "user_name": "BigTurkey18",
+  "game": "wordle",
+  "game_date": "2026-12-19",
+  "rank_key": 3,
+  "rank_key2": 1,
+  "display": "3/6",
+  "created_at": "2026-12-20T01:27:48.183000+00:00"
+ },
+ {
+  "message_id": "1584020718822359150",
+  "user_id": "692181004135432262",
+  "user_name": "BigTurkey18",
+  "game": "daily_tens",
+  "game_date": "2026-12-19",
+  "rank_key": -6,
+  "rank_key2": 0,
+  "display": "6/10",
+  "created_at": "2026-12-20T01:32:49.049000+00:00"
  }
 ]

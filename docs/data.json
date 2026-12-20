@@ -36,7 +36,7 @@
      "place": 2,
      "name": "badgerjahr",
      "profile_key": "a84bb342064bf9ef07fe5520",
-     "points": 6,
+     "points": 7,
      "games": 10,
      "counted": 4,
      "roll": null
@@ -45,7 +45,7 @@
      "place": 3,
      "name": "God",
      "profile_key": "3d26f99cc9c377b12748e505",
-     "points": 4,
+     "points": 5,
      "games": 7,
      "counted": 4,
      "roll": 90
@@ -58,11 +58,27 @@
      "games": 4,
      "counted": 4,
      "roll": 380
+    },
+    {
+     "place": 5,
+     "name": "BigTurkey18",
+     "profile_key": "22adae45a088922f9730f7e0",
+     "points": 3,
+     "games": 2,
+     "counted": 2,
+     "roll": null
     }
    ],
    "roll_status": "provisional",
    "games": {
     "wordle": [
+     {
+      "place": 1,
+      "name": "BigTurkey18",
+      "profile_key": "22adae45a088922f9730f7e0",
+      "score": "3/6",
+      "points": 1
+     },
      {
       "place": 1,
       "name": "DattBoxx",
@@ -78,7 +94,7 @@
       "points": 1
      },
      {
-      "place": 3,
+      "place": 4,
       "name": "badgerjahr",
       "profile_key": "a84bb342064bf9ef07fe5520",
       "score": "4/6",
@@ -183,24 +199,31 @@
       "name": "God",
       "profile_key": "3d26f99cc9c377b12748e505",
       "score": "8/10",
-      "points": 3
+      "points": 4
      },
      {
       "place": 2,
       "name": "badgerjahr",
       "profile_key": "a84bb342064bf9ef07fe5520",
       "score": "7/10",
-      "points": 2
+      "points": 3
      },
      {
       "place": 3,
+      "name": "BigTurkey18",
+      "profile_key": "22adae45a088922f9730f7e0",
+      "score": "6/10",
+      "points": 2
+     },
+     {
+      "place": 4,
       "name": "bettergod",
       "profile_key": "d45242a7ccd6dc47ee58eba1",
       "score": "5/10",
       "points": 0
      },
      {
-      "place": 3,
+      "place": 4,
       "name": "DattBoxx",
       "profile_key": "74950f186eaeb0c5110b82d3",
       "score": "5/10",
@@ -3471,7 +3494,7 @@
  },
  "all_time": [
   {
-   "points": 90,
+   "points": 91,
    "days": 10,
    "wins": 4,
    "name": "God",
@@ -3485,11 +3508,18 @@
    "profile_key": "74950f186eaeb0c5110b82d3"
   },
   {
-   "points": 81,
+   "points": 82,
    "days": 10,
    "wins": 1,
    "name": "badgerjahr",
    "profile_key": "a84bb342064bf9ef07fe5520"
+  },
+  {
+   "points": 69,
+   "days": 8,
+   "wins": 3,
+   "name": "BigTurkey18",
+   "profile_key": "22adae45a088922f9730f7e0"
   },
   {
    "points": 68,
@@ -3497,13 +3527,6 @@
    "wins": 1,
    "name": "bettergod",
    "profile_key": "d45242a7ccd6dc47ee58eba1"
-  },
-  {
-   "points": 66,
-   "days": 7,
-   "wins": 3,
-   "name": "BigTurkey18",
-   "profile_key": "22adae45a088922f9730f7e0"
   }
  ],
  "profiles": {
@@ -3664,7 +3687,7 @@
      "firsts": 3,
      "wins": 3,
      "points": 16,
-     "place_sum": 20,
+     "place_sum": 21,
      "best": "8/10"
     },
     "quizl": {
@@ -3827,7 +3850,7 @@
     },
     {
      "date": "2026-12-19",
-     "points": 6,
+     "points": 7,
      "place": 2,
      "games": 10,
      "roll": null,
@@ -3841,7 +3864,7 @@
      "firsts": 1,
      "wins": 1,
      "points": 5,
-     "place_sum": 23,
+     "place_sum": 24,
      "best": "4/6"
     },
     "maptap": {
@@ -3872,7 +3895,7 @@
      "played": 10,
      "firsts": 2,
      "wins": 1,
-     "points": 8,
+     "points": 9,
      "place_sum": 31,
      "best": "10/10"
     },
@@ -4020,7 +4043,7 @@
     },
     {
      "date": "2026-12-19",
-     "points": 4,
+     "points": 5,
      "place": 3,
      "games": 7,
      "roll": 90,
@@ -4065,7 +4088,7 @@
      "played": 10,
      "firsts": 6,
      "wins": 5,
-     "points": 22,
+     "points": 23,
      "place_sum": 15,
      "best": "10/10"
     },
@@ -4234,7 +4257,7 @@
      "firsts": 3,
      "wins": 2,
      "points": 7,
-     "place_sum": 20,
+     "place_sum": 21,
      "best": "10/10"
     },
     "tightrope": {
@@ -4352,15 +4375,24 @@
      "roll": 59,
      "finalized": true,
      "win": true
+    },
+    {
+     "date": "2026-12-19",
+     "points": 3,
+     "place": 5,
+     "games": 2,
+     "roll": null,
+     "finalized": false,
+     "win": false
     }
    ],
    "games": {
     "wordle": {
-     "played": 7,
-     "firsts": 3,
-     "wins": 3,
-     "points": 11,
-     "place_sum": 16,
+     "played": 8,
+     "firsts": 4,
+     "wins": 4,
+     "points": 12,
+     "place_sum": 17,
      "best": "3/6"
     },
     "maptap": {
@@ -4396,11 +4428,11 @@
      "best": "4,269"
     },
     "daily_tens": {
-     "played": 7,
+     "played": 8,
      "firsts": 1,
      "wins": 0,
-     "points": 8,
-     "place_sum": 19,
+     "points": 10,
+     "place_sum": 22,
      "best": "10/10"
     },
     "quizl": {
