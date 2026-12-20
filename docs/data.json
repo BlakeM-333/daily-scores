@@ -56,7 +56,7 @@
      "name": "BigTurkey18",
      "profile_key": "22adae45a088922f9730f7e0",
      "points": 6,
-     "games": 8,
+     "games": 10,
      "counted": 4,
      "roll": null
     },
@@ -267,13 +267,20 @@
       "name": "badgerjahr",
       "profile_key": "a84bb342064bf9ef07fe5520",
       "score": "4/5",
-      "points": 0
+      "points": 1
      },
      {
       "place": 1,
       "name": "God",
       "profile_key": "3d26f99cc9c377b12748e505",
       "score": "4/5",
+      "points": 1
+     },
+     {
+      "place": 3,
+      "name": "BigTurkey18",
+      "profile_key": "22adae45a088922f9730f7e0",
+      "score": "3/5",
       "points": 0
      }
     ],
@@ -346,6 +353,13 @@
       "place": 1,
       "name": "badgerjahr",
       "profile_key": "a84bb342064bf9ef07fe5520",
+      "score": "7/8",
+      "points": 0
+     },
+     {
+      "place": 1,
+      "name": "BigTurkey18",
+      "profile_key": "22adae45a088922f9730f7e0",
       "score": "7/8",
       "points": 0
      }
@@ -3963,8 +3977,8 @@
     "quizl": {
      "played": 9,
      "firsts": 5,
-     "wins": 3,
-     "points": 5,
+     "wins": 4,
+     "points": 6,
      "place_sum": 15,
      "best": "4/5"
     },
@@ -4164,8 +4178,8 @@
     "quizl": {
      "played": 8,
      "firsts": 6,
-     "wins": 4,
-     "points": 6,
+     "wins": 5,
+     "points": 7,
      "place_sum": 13,
      "best": "4/5"
     },
@@ -4441,7 +4455,7 @@
      "date": "2026-12-19",
      "points": 6,
      "place": 4,
-     "games": 8,
+     "games": 10,
      "roll": null,
      "finalized": false,
      "win": false
@@ -4497,11 +4511,11 @@
      "best": "10/10"
     },
     "quizl": {
-     "played": 6,
+     "played": 7,
      "firsts": 2,
      "wins": 1,
      "points": 3,
-     "place_sum": 16,
+     "place_sum": 19,
      "best": "4/5"
     },
     "tightrope": {
@@ -4545,11 +4559,11 @@
      "best": "5:36"
     },
     "kabloom": {
-     "played": 2,
-     "firsts": 1,
+     "played": 3,
+     "firsts": 2,
      "wins": 0,
      "points": 0,
-     "place_sum": 3,
+     "place_sum": 4,
      "best": "8/8"
     },
     "shrimply_countries": {
