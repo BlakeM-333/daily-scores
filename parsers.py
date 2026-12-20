@@ -26,6 +26,7 @@ GAMES = {
     "geoguessr": "GeoGuessr",
     "kabloom": "Kabloom",
     "shrimply_countries": "Shrimply Countries",
+    "paintswirl": "PaintSwirl",
 }
 
 WORDLE_DAY0 = dt.date(2021, 6, 19)  # Wordle #0
@@ -329,6 +330,17 @@ def parse_shrimply_countries(text: str, post_date: dt.date) -> Result | None:
     return Result("shrimply_countries", post_date, guesses, 0, f"{'X' if failed else guesses}/{total}")
 
 
+def parse_paintswirl(text: str, post_date: dt.date) -> Result | None:
+    """PaintSwirl. Highest score wins (such as 229/300). Dated by post day."""
+    m = re.search(r"PaintSwirl\s*#\s*([\d,]+)[^\n\d]*([\d,]+)\s*/\s*([\d,]+)", text, re.I)
+    if not m:
+        return None
+    score, total = _int(m.group(2)), _int(m.group(3))
+    if not 0 <= score <= total:
+        return None
+    return Result("paintswirl", post_date, -score, 0, f"{score:,}/{total:,}")
+
+
 def parse_all(
     text: str,
     post_date: dt.date,
@@ -352,5 +364,6 @@ def parse_all(
         parse_geoguessr(text, post_date),
         parse_kabloom(text, post_date),
         parse_shrimply_countries(text, post_date),
+        parse_paintswirl(text, post_date),
     ]
     return [r for r in found if r]

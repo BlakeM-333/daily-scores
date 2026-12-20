@@ -85,6 +85,9 @@ Beat my climb \U0001F449 https://kabloom.io/#beat=52-7""",
     "shrimply_countries": """Shrimply Countries #84 \u00b7 2/6
 \U0001F40B\U0001F7E7\U0001F990
 https://shrimply.andromeda-projects.com""",
+    "paintswirl": """PaintSwirl #23 \u2014 229/300
+\U0001F7E9 73   \U0001F525 94   \U0001F7E8 62
+https://paintswirl.com/""",
 }
 
 DATES = {"geoguessr": dt.date(2026, 12, 15), "nyt_midi": dt.date(2026, 12, 14), "nyt_mini": dt.date(2026, 12, 13), "connections": dt.date(2026, 12, 13), "strands": dt.date(2026, 12, 12), "tightrope": dt.date(2026, 12, 10), "krillion": dt.date(2026, 12, 10), "draw_the_plot": dt.date(2026, 12, 10)}

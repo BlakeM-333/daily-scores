@@ -19,6 +19,7 @@ const LeagueRegistry=(()=>{
  geoguessr:{icon:"geoguessr",format:"svg",url:"https://www.geoguessr.com/daily-challenges"},
  kabloom:{icon:"kabloom",format:"svg",url:"https://kabloom.io/"},
  shrimply_countries:{icon:"shrimply_countries",format:"svg",url:"https://shrimply.andromeda-projects.com/"},
+ paintswirl:{icon:"paintswirl",format:"svg",url:"https://paintswirl.com/"},
  nyt_mini:{icon:"nyt_mini",url:"https://www.nytimes.com/crosswords/game/mini"}
  });
  const characters=Object.freeze([
