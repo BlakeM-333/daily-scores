@@ -44,21 +44,21 @@
     },
     {
      "place": 3,
+     "name": "God",
+     "profile_key": "3d26f99cc9c377b12748e505",
+     "points": 5,
+     "games": 6,
+     "counted": 4,
+     "roll": 222
+    },
+    {
+     "place": 4,
      "name": "BigTurkey18",
      "profile_key": "22adae45a088922f9730f7e0",
      "points": 3,
      "games": 12,
      "counted": 4,
      "roll": 29
-    },
-    {
-     "place": 4,
-     "name": "God",
-     "profile_key": "3d26f99cc9c377b12748e505",
-     "points": 3,
-     "games": 5,
-     "counted": 4,
-     "roll": null
     }
    ],
    "roll_status": "provisional",
@@ -188,13 +188,20 @@
     "daily_tens": [
      {
       "place": 1,
+      "name": "God",
+      "profile_key": "3d26f99cc9c377b12748e505",
+      "score": "8/10",
+      "points": 2
+     },
+     {
+      "place": 2,
       "name": "DattBoxx",
       "profile_key": "74950f186eaeb0c5110b82d3",
       "score": "6/10",
       "points": 1
      },
      {
-      "place": 2,
+      "place": 3,
       "name": "BigTurkey18",
       "profile_key": "22adae45a088922f9730f7e0",
       "score": "5/10",
@@ -3892,18 +3899,18 @@
  },
  "all_time": [
   {
+   "points": 98,
+   "days": 11,
+   "wins": 4,
+   "name": "God",
+   "profile_key": "3d26f99cc9c377b12748e505"
+  },
+  {
    "points": 97,
    "days": 13,
    "wins": 2,
    "name": "DattBoxx",
    "profile_key": "74950f186eaeb0c5110b82d3"
-  },
-  {
-   "points": 96,
-   "days": 11,
-   "wins": 4,
-   "name": "God",
-   "profile_key": "3d26f99cc9c377b12748e505"
   },
   {
    "points": 92,
@@ -4100,10 +4107,10 @@
     },
     "daily_tens": {
      "played": 10,
-     "firsts": 4,
-     "wins": 4,
+     "firsts": 3,
+     "wins": 3,
      "points": 17,
-     "place_sum": 22,
+     "place_sum": 23,
      "best": "8/10"
     },
     "quizl": {
@@ -4485,10 +4492,10 @@
     },
     {
      "date": "2026-12-20",
-     "points": 3,
-     "place": 4,
-     "games": 5,
-     "roll": null,
+     "points": 5,
+     "place": 3,
+     "games": 6,
+     "roll": 222,
      "finalized": false,
      "win": false
     }
@@ -4527,11 +4534,11 @@
      "best": "3,942"
     },
     "daily_tens": {
-     "played": 10,
-     "firsts": 6,
-     "wins": 5,
-     "points": 23,
-     "place_sum": 15,
+     "played": 11,
+     "firsts": 7,
+     "wins": 6,
+     "points": 25,
+     "place_sum": 16,
      "best": "10/10"
     },
     "krillion": {
@@ -4830,7 +4837,7 @@
     {
      "date": "2026-12-20",
      "points": 3,
-     "place": 3,
+     "place": 4,
      "games": 12,
      "roll": 29,
      "finalized": false,
@@ -4883,7 +4890,7 @@
      "firsts": 1,
      "wins": 0,
      "points": 10,
-     "place_sum": 24,
+     "place_sum": 25,
      "best": "10/10"
     },
     "quizl": {
@@ -5046,7 +5053,8 @@
    "rolls": {
     "74950f186eaeb0c5110b82d3": 198,
     "d45242a7ccd6dc47ee58eba1": 393,
-    "22adae45a088922f9730f7e0": 29
+    "22adae45a088922f9730f7e0": 29,
+    "3d26f99cc9c377b12748e505": 222
    }
   }
  }
