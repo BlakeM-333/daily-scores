@@ -4321,5 +4321,16 @@
   "rank_key2": 0,
   "display": "2:42",
   "created_at": "2026-12-20T01:40:44.755000+00:00"
+ },
+ {
+  "message_id": "1584024007357759642",
+  "user_id": "230903441671585792",
+  "user_name": "DattBoxx",
+  "game": "tightrope",
+  "game_date": "2026-12-19",
+  "rank_key": -1820,
+  "rank_key2": 0,
+  "display": "1,820",
+  "created_at": "2026-12-20T01:45:53.097000+00:00"
  }
 ]
