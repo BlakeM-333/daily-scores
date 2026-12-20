@@ -56,9 +56,9 @@
      "name": "BigTurkey18",
      "profile_key": "22adae45a088922f9730f7e0",
      "points": 6,
-     "games": 10,
+     "games": 11,
      "counted": 4,
-     "roll": null
+     "roll": 340
     },
     {
      "place": 5,
@@ -311,6 +311,15 @@
       "name": "God",
       "profile_key": "3d26f99cc9c377b12748e505",
       "score": "350",
+      "points": 0
+     }
+    ],
+    "strands": [
+     {
+      "place": 1,
+      "name": "BigTurkey18",
+      "profile_key": "22adae45a088922f9730f7e0",
+      "score": "0 hints",
       "points": 0
      }
     ],
@@ -4455,8 +4464,8 @@
      "date": "2026-12-19",
      "points": 6,
      "place": 4,
-     "games": 10,
-     "roll": null,
+     "games": 11,
+     "roll": 340,
      "finalized": false,
      "win": false
     }
@@ -4527,11 +4536,11 @@
      "best": "1,890"
     },
     "strands": {
-     "played": 5,
-     "firsts": 1,
+     "played": 6,
+     "firsts": 2,
      "wins": 0,
      "points": 2,
-     "place_sum": 9,
+     "place_sum": 10,
      "best": "0 hints"
     },
     "connections": {
@@ -4653,7 +4662,8 @@
    "rolls": {
     "d45242a7ccd6dc47ee58eba1": 380,
     "74950f186eaeb0c5110b82d3": 216,
-    "3d26f99cc9c377b12748e505": 90
+    "3d26f99cc9c377b12748e505": 90,
+    "22adae45a088922f9730f7e0": 340
    }
   }
  }
