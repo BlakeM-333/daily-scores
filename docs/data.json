@@ -17,7 +17,8 @@
   "nyt_midi": "NYT Midi",
   "geoguessr": "GeoGuessr",
   "kabloom": "Kabloom",
-  "shrimply_countries": "Shrimply Countries"
+  "shrimply_countries": "Shrimply Countries",
+  "paintswirl": "PaintSwirl"
  },
  "today": "2026-12-19",
  "days": {
@@ -29,7 +30,7 @@
      "profile_key": "74950f186eaeb0c5110b82d3",
      "points": 12,
      "gross": 14,
-     "games": 7,
+     "games": 8,
      "counted": 4,
      "roll": 216
     },
@@ -56,7 +57,7 @@
      "name": "BigTurkey18",
      "profile_key": "22adae45a088922f9730f7e0",
      "points": 6,
-     "games": 11,
+     "games": 12,
      "counted": 4,
      "roll": 340
     },
@@ -370,6 +371,22 @@
       "name": "BigTurkey18",
       "profile_key": "22adae45a088922f9730f7e0",
       "score": "7/8",
+      "points": 0
+     }
+    ],
+    "paintswirl": [
+     {
+      "place": 1,
+      "name": "BigTurkey18",
+      "profile_key": "22adae45a088922f9730f7e0",
+      "score": "229/300",
+      "points": 1
+     },
+     {
+      "place": 2,
+      "name": "DattBoxx",
+      "profile_key": "74950f186eaeb0c5110b82d3",
+      "score": "218/300",
       "points": 0
      }
     ]
@@ -3711,7 +3728,7 @@
      "date": "2026-12-19",
      "points": 12,
      "place": 1,
-     "games": 7,
+     "games": 8,
      "roll": 216,
      "finalized": false,
      "win": false
@@ -3845,6 +3862,14 @@
      "points": 1,
      "place_sum": 2,
      "best": "12,272"
+    },
+    "paintswirl": {
+     "played": 1,
+     "firsts": 0,
+     "wins": 0,
+     "points": 0,
+     "place_sum": 2,
+     "best": "218/300"
     }
    }
   },
@@ -4464,7 +4489,7 @@
      "date": "2026-12-19",
      "points": 6,
      "place": 4,
-     "games": 11,
+     "games": 12,
      "roll": 340,
      "finalized": false,
      "win": false
@@ -4598,6 +4623,14 @@
      "points": 0,
      "place_sum": 4,
      "best": "11,373"
+    },
+    "paintswirl": {
+     "played": 1,
+     "firsts": 1,
+     "wins": 1,
+     "points": 1,
+     "place_sum": 1,
+     "best": "229/300"
     }
    }
   }
