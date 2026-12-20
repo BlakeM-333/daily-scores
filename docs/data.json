@@ -28,9 +28,9 @@
      "place": 1,
      "name": "DattBoxx",
      "profile_key": "74950f186eaeb0c5110b82d3",
-     "points": 3,
-     "games": 2,
-     "counted": 2,
+     "points": 5,
+     "games": 5,
+     "counted": 4,
      "roll": 198
     },
     {
@@ -121,6 +121,13 @@
     "draw_the_plot": [
      {
       "place": 1,
+      "name": "DattBoxx",
+      "profile_key": "74950f186eaeb0c5110b82d3",
+      "score": "3,288",
+      "points": 1
+     },
+     {
+      "place": 2,
       "name": "BigTurkey18",
       "profile_key": "22adae45a088922f9730f7e0",
       "score": "2,374",
@@ -130,6 +137,13 @@
     "daily_tens": [
      {
       "place": 1,
+      "name": "DattBoxx",
+      "profile_key": "74950f186eaeb0c5110b82d3",
+      "score": "6/10",
+      "points": 1
+     },
+     {
+      "place": 2,
       "name": "BigTurkey18",
       "profile_key": "22adae45a088922f9730f7e0",
       "score": "5/10",
@@ -166,6 +180,13 @@
       "place": 1,
       "name": "BigTurkey18",
       "profile_key": "22adae45a088922f9730f7e0",
+      "score": "0 hints",
+      "points": 0
+     },
+     {
+      "place": 1,
+      "name": "DattBoxx",
+      "profile_key": "74950f186eaeb0c5110b82d3",
       "score": "0 hints",
       "points": 0
      }
@@ -3773,17 +3794,17 @@
  "all_time": [
   {
    "points": 93,
-   "days": 11,
-   "wins": 4,
-   "name": "God",
-   "profile_key": "3d26f99cc9c377b12748e505"
-  },
-  {
-   "points": 91,
    "days": 12,
    "wins": 2,
    "name": "DattBoxx",
    "profile_key": "74950f186eaeb0c5110b82d3"
+  },
+  {
+   "points": 93,
+   "days": 11,
+   "wins": 4,
+   "name": "God",
+   "profile_key": "3d26f99cc9c377b12748e505"
   },
   {
    "points": 85,
@@ -3912,9 +3933,9 @@
     },
     {
      "date": "2026-12-20",
-     "points": 3,
+     "points": 5,
      "place": 1,
-     "games": 2,
+     "games": 5,
      "roll": 198,
      "finalized": false,
      "win": false
@@ -3954,11 +3975,11 @@
      "best": "415"
     },
     "draw_the_plot": {
-     "played": 8,
-     "firsts": 3,
-     "wins": 3,
-     "points": 15,
-     "place_sum": 18,
+     "played": 9,
+     "firsts": 4,
+     "wins": 4,
+     "points": 16,
+     "place_sum": 19,
      "best": "4,218"
     },
     "grey_is_odd": {
@@ -3970,11 +3991,11 @@
      "best": "1:17"
     },
     "daily_tens": {
-     "played": 9,
-     "firsts": 3,
-     "wins": 3,
-     "points": 16,
-     "place_sum": 21,
+     "played": 10,
+     "firsts": 4,
+     "wins": 4,
+     "points": 17,
+     "place_sum": 22,
      "best": "8/10"
     },
     "quizl": {
@@ -3994,11 +4015,11 @@
      "best": "1,840"
     },
     "strands": {
-     "played": 5,
-     "firsts": 3,
+     "played": 6,
+     "firsts": 4,
      "wins": 3,
      "points": 4,
-     "place_sum": 8,
+     "place_sum": 9,
      "best": "0 hints"
     },
     "connections": {
@@ -4743,18 +4764,18 @@
     },
     "draw_the_plot": {
      "played": 9,
-     "firsts": 2,
+     "firsts": 1,
      "wins": 1,
      "points": 11,
-     "place_sum": 20,
+     "place_sum": 21,
      "best": "4,269"
     },
     "daily_tens": {
      "played": 9,
-     "firsts": 2,
+     "firsts": 1,
      "wins": 0,
      "points": 10,
-     "place_sum": 23,
+     "place_sum": 24,
      "best": "10/10"
     },
     "quizl": {

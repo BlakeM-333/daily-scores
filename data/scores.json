@@ -4585,5 +4585,38 @@
   "rank_key2": 1,
   "display": "3/6",
   "created_at": "2026-12-20T19:54:41.575000+00:00"
+ },
+ {
+  "message_id": "1584311245211836467",
+  "user_id": "230903441671585792",
+  "user_name": "DattBoxx",
+  "game": "strands",
+  "game_date": "2026-12-20",
+  "rank_key": 0,
+  "rank_key2": 4,
+  "display": "0 hints",
+  "created_at": "2026-12-20T20:47:15.938000+00:00"
+ },
+ {
+  "message_id": "1584316231568199770",
+  "user_id": "230903441671585792",
+  "user_name": "DattBoxx",
+  "game": "daily_tens",
+  "game_date": "2026-12-20",
+  "rank_key": -6,
+  "rank_key2": 0,
+  "display": "6/10",
+  "created_at": "2026-12-20T21:07:04.778000+00:00"
+ },
+ {
+  "message_id": "1584316935410028574",
+  "user_id": "230903441671585792",
+  "user_name": "DattBoxx",
+  "game": "draw_the_plot",
+  "game_date": "2026-12-20",
+  "rank_key": -3288,
+  "rank_key2": 0,
+  "display": "3,288",
+  "created_at": "2026-12-20T21:09:52.587000+00:00"
  }
 ]
