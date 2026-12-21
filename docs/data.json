@@ -38,7 +38,7 @@
      "name": "DattBoxx",
      "profile_key": "74950f186eaeb0c5110b82d3",
      "points": 3,
-     "games": 12,
+     "games": 14,
      "counted": 4,
      "roll": 55
     },
@@ -200,6 +200,15 @@
       "points": 0
      }
     ],
+    "nyt_midi": [
+     {
+      "place": 1,
+      "name": "DattBoxx",
+      "profile_key": "74950f186eaeb0c5110b82d3",
+      "score": "4:46",
+      "points": 0
+     }
+    ],
     "kabloom": [
      {
       "place": 1,
@@ -222,6 +231,13 @@
       "name": "badgerjahr",
       "profile_key": "a84bb342064bf9ef07fe5520",
       "score": "5/6",
+      "points": 1
+     },
+     {
+      "place": 2,
+      "name": "DattBoxx",
+      "profile_key": "74950f186eaeb0c5110b82d3",
+      "score": "6/6",
       "points": 0
      }
     ],
@@ -4287,7 +4303,7 @@
      "date": "2026-12-21",
      "points": 3,
      "place": 2,
-     "games": 12,
+     "games": 14,
      "roll": 55,
      "finalized": false,
      "win": false
@@ -4383,12 +4399,12 @@
      "best": "Perfect"
     },
     "nyt_midi": {
-     "played": 3,
-     "firsts": 2,
+     "played": 4,
+     "firsts": 3,
      "wins": 1,
      "points": 1,
-     "place_sum": 4,
-     "best": "6:11"
+     "place_sum": 5,
+     "best": "4:46"
     },
     "nyt_mini": {
      "played": 4,
@@ -4407,11 +4423,11 @@
      "best": "8/8"
     },
     "shrimply_countries": {
-     "played": 2,
+     "played": 3,
      "firsts": 1,
      "wins": 1,
      "points": 2,
-     "place_sum": 3,
+     "place_sum": 5,
      "best": "2/6"
     },
     "geoguessr": {
@@ -4636,8 +4652,8 @@
     "shrimply_countries": {
      "played": 3,
      "firsts": 3,
-     "wins": 2,
-     "points": 3,
+     "wins": 3,
+     "points": 4,
      "place_sum": 3,
      "best": "2/6"
     }
