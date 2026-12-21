@@ -28,8 +28,8 @@
      "place": 1,
      "name": "DattBoxx",
      "profile_key": "74950f186eaeb0c5110b82d3",
-     "points": 2,
-     "games": 4,
+     "points": 3,
+     "games": 10,
      "counted": 4,
      "roll": 55
     },
@@ -37,7 +37,7 @@
      "place": 2,
      "name": "bettergod",
      "profile_key": "d45242a7ccd6dc47ee58eba1",
-     "points": 1,
+     "points": 2,
      "games": 2,
      "counted": 2,
      "roll": null
@@ -46,7 +46,7 @@
      "place": 3,
      "name": "badgerjahr",
      "profile_key": "a84bb342064bf9ef07fe5520",
-     "points": 0,
+     "points": 1,
      "games": 6,
      "counted": 4,
      "roll": null
@@ -96,9 +96,34 @@
     "krillion": [
      {
       "place": 1,
+      "name": "DattBoxx",
+      "profile_key": "74950f186eaeb0c5110b82d3",
+      "score": "360",
+      "points": 1
+     },
+     {
+      "place": 2,
       "name": "badgerjahr",
       "profile_key": "a84bb342064bf9ef07fe5520",
       "score": "225",
+      "points": 0
+     }
+    ],
+    "draw_the_plot": [
+     {
+      "place": 1,
+      "name": "DattBoxx",
+      "profile_key": "74950f186eaeb0c5110b82d3",
+      "score": "2,839",
+      "points": 0
+     }
+    ],
+    "grey_is_odd": [
+     {
+      "place": 1,
+      "name": "DattBoxx",
+      "profile_key": "74950f186eaeb0c5110b82d3",
+      "score": "2:00",
       "points": 0
      }
     ],
@@ -108,13 +133,38 @@
       "name": "badgerjahr",
       "profile_key": "a84bb342064bf9ef07fe5520",
       "score": "8/10",
-      "points": 0
+      "points": 1
      },
      {
       "place": 1,
       "name": "bettergod",
       "profile_key": "d45242a7ccd6dc47ee58eba1",
       "score": "8/10",
+      "points": 1
+     },
+     {
+      "place": 3,
+      "name": "DattBoxx",
+      "profile_key": "74950f186eaeb0c5110b82d3",
+      "score": "7/10",
+      "points": 0
+     }
+    ],
+    "quizl": [
+     {
+      "place": 1,
+      "name": "DattBoxx",
+      "profile_key": "74950f186eaeb0c5110b82d3",
+      "score": "1/5",
+      "points": 0
+     }
+    ],
+    "tightrope": [
+     {
+      "place": 1,
+      "name": "DattBoxx",
+      "profile_key": "74950f186eaeb0c5110b82d3",
+      "score": "1,520",
       "points": 0
      }
     ],
@@ -4056,7 +4106,7 @@
  },
  "all_time": [
   {
-   "points": 99,
+   "points": 100,
    "days": 13,
    "wins": 3,
    "name": "DattBoxx",
@@ -4070,7 +4120,7 @@
    "profile_key": "3d26f99cc9c377b12748e505"
   },
   {
-   "points": 92,
+   "points": 93,
    "days": 12,
    "wins": 1,
    "name": "badgerjahr",
@@ -4084,7 +4134,7 @@
    "profile_key": "22adae45a088922f9730f7e0"
   },
   {
-   "points": 71,
+   "points": 72,
    "days": 10,
    "wins": 1,
    "name": "bettergod",
@@ -4205,9 +4255,9 @@
     },
     {
      "date": "2026-12-21",
-     "points": 2,
+     "points": 3,
      "place": 1,
-     "games": 4,
+     "games": 10,
      "roll": 55,
      "finalized": false,
      "win": false
@@ -4239,51 +4289,51 @@
      "best": "0 hints (-2)"
     },
     "krillion": {
-     "played": 11,
-     "firsts": 4,
-     "wins": 4,
-     "points": 24,
-     "place_sum": 23,
+     "played": 12,
+     "firsts": 5,
+     "wins": 5,
+     "points": 25,
+     "place_sum": 24,
      "best": "415"
     },
     "draw_the_plot": {
-     "played": 9,
-     "firsts": 4,
+     "played": 10,
+     "firsts": 5,
      "wins": 4,
      "points": 17,
-     "place_sum": 19,
+     "place_sum": 20,
      "best": "4,218"
     },
     "grey_is_odd": {
-     "played": 8,
-     "firsts": 5,
+     "played": 9,
+     "firsts": 6,
      "wins": 3,
      "points": 4,
-     "place_sum": 12,
+     "place_sum": 13,
      "best": "1:09"
     },
     "daily_tens": {
-     "played": 10,
+     "played": 11,
      "firsts": 3,
      "wins": 3,
      "points": 17,
-     "place_sum": 23,
+     "place_sum": 26,
      "best": "8/10"
     },
     "quizl": {
-     "played": 9,
-     "firsts": 4,
+     "played": 10,
+     "firsts": 5,
      "wins": 3,
      "points": 8,
-     "place_sum": 16,
+     "place_sum": 17,
      "best": "5/5"
     },
     "tightrope": {
-     "played": 10,
-     "firsts": 1,
+     "played": 11,
+     "firsts": 2,
      "wins": 1,
      "points": 10,
-     "place_sum": 30,
+     "place_sum": 31,
      "best": "1,840"
     },
     "strands": {
@@ -4456,7 +4506,7 @@
     },
     {
      "date": "2026-12-21",
-     "points": 0,
+     "points": 1,
      "place": 3,
      "games": 6,
      "roll": null,
@@ -4500,8 +4550,8 @@
     "daily_tens": {
      "played": 11,
      "firsts": 3,
-     "wins": 1,
-     "points": 9,
+     "wins": 2,
+     "points": 10,
      "place_sum": 32,
      "best": "10/10"
     },
@@ -4523,10 +4573,10 @@
     },
     "krillion": {
      "played": 10,
-     "firsts": 3,
+     "firsts": 2,
      "wins": 2,
      "points": 12,
-     "place_sum": 31,
+     "place_sum": 32,
      "best": "370"
     },
     "grey_is_odd": {
@@ -4827,7 +4877,7 @@
     },
     {
      "date": "2026-12-21",
-     "points": 1,
+     "points": 2,
      "place": 2,
      "games": 2,
      "roll": null,
@@ -4879,8 +4929,8 @@
     "daily_tens": {
      "played": 9,
      "firsts": 4,
-     "wins": 2,
-     "points": 7,
+     "wins": 3,
+     "points": 8,
      "place_sum": 22,
      "best": "10/10"
     },
