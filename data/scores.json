@@ -5003,5 +5003,16 @@
   "rank_key2": 0,
   "display": "1,520",
   "created_at": "2026-12-21T19:10:43.997000+00:00"
+ },
+ {
+  "message_id": "1584649954830327998",
+  "user_id": "321143647171117056",
+  "user_name": "badgerjahr",
+  "game": "draw_the_plot",
+  "game_date": "2026-12-21",
+  "rank_key": -3066,
+  "rank_key2": 0,
+  "display": "3,066",
+  "created_at": "2026-12-21T19:13:10.604000+00:00"
  }
 ]

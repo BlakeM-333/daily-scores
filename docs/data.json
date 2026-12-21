@@ -35,20 +35,20 @@
     },
     {
      "place": 2,
+     "name": "badgerjahr",
+     "profile_key": "a84bb342064bf9ef07fe5520",
+     "points": 2,
+     "games": 7,
+     "counted": 4,
+     "roll": null
+    },
+    {
+     "place": 2,
      "name": "bettergod",
      "profile_key": "d45242a7ccd6dc47ee58eba1",
      "points": 2,
      "games": 2,
      "counted": 2,
-     "roll": null
-    },
-    {
-     "place": 3,
-     "name": "badgerjahr",
-     "profile_key": "a84bb342064bf9ef07fe5520",
-     "points": 1,
-     "games": 6,
-     "counted": 4,
      "roll": null
     }
    ],
@@ -112,6 +112,13 @@
     "draw_the_plot": [
      {
       "place": 1,
+      "name": "badgerjahr",
+      "profile_key": "a84bb342064bf9ef07fe5520",
+      "score": "3,066",
+      "points": 1
+     },
+     {
+      "place": 2,
       "name": "DattBoxx",
       "profile_key": "74950f186eaeb0c5110b82d3",
       "score": "2,839",
@@ -4120,7 +4127,7 @@
    "profile_key": "3d26f99cc9c377b12748e505"
   },
   {
-   "points": 93,
+   "points": 94,
    "days": 12,
    "wins": 1,
    "name": "badgerjahr",
@@ -4298,10 +4305,10 @@
     },
     "draw_the_plot": {
      "played": 10,
-     "firsts": 5,
+     "firsts": 4,
      "wins": 4,
      "points": 17,
-     "place_sum": 20,
+     "place_sum": 21,
      "best": "4,218"
     },
     "grey_is_odd": {
@@ -4506,9 +4513,9 @@
     },
     {
      "date": "2026-12-21",
-     "points": 1,
-     "place": 3,
-     "games": 6,
+     "points": 2,
+     "place": 2,
+     "games": 7,
      "roll": null,
      "finalized": false,
      "win": false
@@ -4540,11 +4547,11 @@
      "best": "0 hints (-1)"
     },
     "draw_the_plot": {
-     "played": 8,
-     "firsts": 1,
-     "wins": 1,
-     "points": 7,
-     "place_sum": 25,
+     "played": 9,
+     "firsts": 2,
+     "wins": 2,
+     "points": 8,
+     "place_sum": 26,
      "best": "3,782"
     },
     "daily_tens": {
