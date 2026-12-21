@@ -29,7 +29,7 @@
      "name": "badgerjahr",
      "profile_key": "a84bb342064bf9ef07fe5520",
      "points": 4,
-     "games": 8,
+     "games": 10,
      "counted": 4,
      "roll": null
     },
@@ -167,6 +167,13 @@
     "quizl": [
      {
       "place": 1,
+      "name": "badgerjahr",
+      "profile_key": "a84bb342064bf9ef07fe5520",
+      "score": "4/5",
+      "points": 1
+     },
+     {
+      "place": 2,
       "name": "DattBoxx",
       "profile_key": "74950f186eaeb0c5110b82d3",
       "score": "1/5",
@@ -176,6 +183,13 @@
     "tightrope": [
      {
       "place": 1,
+      "name": "badgerjahr",
+      "profile_key": "a84bb342064bf9ef07fe5520",
+      "score": "1,940",
+      "points": 1
+     },
+     {
+      "place": 2,
       "name": "DattBoxx",
       "profile_key": "74950f186eaeb0c5110b82d3",
       "score": "1,520",
@@ -4368,18 +4382,18 @@
     },
     "quizl": {
      "played": 10,
-     "firsts": 5,
+     "firsts": 4,
      "wins": 3,
      "points": 8,
-     "place_sum": 17,
+     "place_sum": 18,
      "best": "5/5"
     },
     "tightrope": {
      "played": 11,
-     "firsts": 2,
+     "firsts": 1,
      "wins": 1,
      "points": 10,
-     "place_sum": 31,
+     "place_sum": 32,
      "best": "1,840"
     },
     "strands": {
@@ -4554,7 +4568,7 @@
      "date": "2026-12-21",
      "points": 4,
      "place": 1,
-     "games": 8,
+     "games": 10,
      "roll": null,
      "finalized": false,
      "win": false
@@ -4602,19 +4616,19 @@
      "best": "10/10"
     },
     "quizl": {
-     "played": 10,
-     "firsts": 6,
-     "wins": 5,
-     "points": 8,
-     "place_sum": 16,
+     "played": 11,
+     "firsts": 7,
+     "wins": 6,
+     "points": 9,
+     "place_sum": 17,
      "best": "4/5"
     },
     "tightrope": {
-     "played": 10,
-     "firsts": 6,
-     "wins": 6,
-     "points": 21,
-     "place_sum": 17,
+     "played": 11,
+     "firsts": 7,
+     "wins": 7,
+     "points": 22,
+     "place_sum": 18,
      "best": "2,000"
     },
     "krillion": {
