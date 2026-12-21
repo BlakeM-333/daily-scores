@@ -26,20 +26,20 @@
    "overall": [
     {
      "place": 1,
-     "name": "bettergod",
-     "profile_key": "d45242a7ccd6dc47ee58eba1",
-     "points": 0,
-     "games": 2,
-     "counted": 2,
-     "roll": null
-    },
-    {
-     "place": 1,
      "name": "DattBoxx",
      "profile_key": "74950f186eaeb0c5110b82d3",
      "points": 0,
      "games": 1,
      "counted": 1,
+     "roll": 55
+    },
+    {
+     "place": 2,
+     "name": "bettergod",
+     "profile_key": "d45242a7ccd6dc47ee58eba1",
+     "points": 0,
+     "games": 2,
+     "counted": 2,
      "roll": null
     }
    ],
@@ -4126,7 +4126,7 @@
      "points": 0,
      "place": 1,
      "games": 1,
-     "roll": null,
+     "roll": 55,
      "finalized": false,
      "win": false
     }
@@ -4737,7 +4737,7 @@
     {
      "date": "2026-12-21",
      "points": 0,
-     "place": 1,
+     "place": 2,
      "games": 2,
      "roll": null,
      "finalized": false,
@@ -5143,7 +5143,9 @@
   },
   "2026-12-21": {
    "status": "provisional",
-   "rolls": {}
+   "rolls": {
+    "74950f186eaeb0c5110b82d3": 55
+   }
   }
  }
 }
