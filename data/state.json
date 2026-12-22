@@ -1,5 +1,5 @@
 {
- "last_recap": "2026-12-20",
+ "last_recap": "2026-12-21",
  "roll_launch": "2026-12-13",
  "roll_snapshots": {
   "2026-12-13": {
@@ -74,12 +74,16 @@
    }
   },
   "2026-12-21": {
-   "status": "provisional",
+   "status": "final",
    "rolls": {
     "74950f186eaeb0c5110b82d3": 55,
     "22adae45a088922f9730f7e0": 299,
     "d45242a7ccd6dc47ee58eba1": 407
    }
+  },
+  "2026-12-22": {
+   "status": "provisional",
+   "rolls": {}
   }
  },
  "taunt_costs": {
