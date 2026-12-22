@@ -26,21 +26,21 @@
    "overall": [
     {
      "place": 1,
+     "name": "BigTurkey18",
+     "profile_key": "22adae45a088922f9730f7e0",
+     "points": 9,
+     "games": 7,
+     "counted": 4,
+     "roll": 299
+    },
+    {
+     "place": 2,
      "name": "DattBoxx",
      "profile_key": "74950f186eaeb0c5110b82d3",
      "points": 9,
      "games": 14,
      "counted": 4,
      "roll": 55
-    },
-    {
-     "place": 2,
-     "name": "BigTurkey18",
-     "profile_key": "22adae45a088922f9730f7e0",
-     "points": 8,
-     "games": 6,
-     "counted": 4,
-     "roll": 299
     },
     {
      "place": 3,
@@ -335,13 +335,20 @@
     "kabloom": [
      {
       "place": 1,
+      "name": "BigTurkey18",
+      "profile_key": "22adae45a088922f9730f7e0",
+      "score": "8/8",
+      "points": 2
+     },
+     {
+      "place": 2,
       "name": "badgerjahr",
       "profile_key": "a84bb342064bf9ef07fe5520",
       "score": "6/8",
       "points": 1
      },
      {
-      "place": 2,
+      "place": 3,
       "name": "DattBoxx",
       "profile_key": "74950f186eaeb0c5110b82d3",
       "score": "0/8",
@@ -4317,7 +4324,7 @@
    "profile_key": "a84bb342064bf9ef07fe5520"
   },
   {
-   "points": 85,
+   "points": 86,
    "days": 10,
    "wins": 3,
    "name": "BigTurkey18",
@@ -4446,7 +4453,7 @@
     {
      "date": "2026-12-21",
      "points": 9,
-     "place": 1,
+     "place": 2,
      "games": 14,
      "roll": 55,
      "finalized": false,
@@ -4563,7 +4570,7 @@
      "firsts": 2,
      "wins": 1,
      "points": 2,
-     "place_sum": 4,
+     "place_sum": 5,
      "best": "8/8"
     },
     "shrimply_countries": {
@@ -4787,10 +4794,10 @@
     },
     "kabloom": {
      "played": 7,
-     "firsts": 6,
-     "wins": 1,
+     "firsts": 5,
+     "wins": 0,
      "points": 1,
-     "place_sum": 8,
+     "place_sum": 9,
      "best": "8/8"
     },
     "shrimply_countries": {
@@ -5277,9 +5284,9 @@
     },
     {
      "date": "2026-12-21",
-     "points": 8,
-     "place": 2,
-     "games": 6,
+     "points": 9,
+     "place": 1,
+     "games": 7,
      "roll": 299,
      "finalized": false,
      "win": false
@@ -5383,11 +5390,11 @@
      "best": "5:36"
     },
     "kabloom": {
-     "played": 3,
-     "firsts": 2,
-     "wins": 0,
-     "points": 0,
-     "place_sum": 4,
+     "played": 4,
+     "firsts": 3,
+     "wins": 1,
+     "points": 2,
+     "place_sum": 5,
      "best": "8/8"
     },
     "shrimply_countries": {
