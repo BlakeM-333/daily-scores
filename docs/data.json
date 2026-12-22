@@ -23,9 +23,63 @@
  "today": "2026-12-22",
  "days": {
   "2026-12-22": {
-   "overall": [],
+   "overall": [
+    {
+     "place": 1,
+     "name": "bettergod",
+     "profile_key": "d45242a7ccd6dc47ee58eba1",
+     "points": 1,
+     "games": 3,
+     "counted": 3,
+     "roll": 126
+    },
+    {
+     "place": 2,
+     "name": "DattBoxx",
+     "profile_key": "74950f186eaeb0c5110b82d3",
+     "points": 0,
+     "games": 1,
+     "counted": 1,
+     "roll": null
+    }
+   ],
    "roll_status": "provisional",
-   "games": {}
+   "games": {
+    "maptap": [
+     {
+      "place": 1,
+      "name": "bettergod",
+      "profile_key": "d45242a7ccd6dc47ee58eba1",
+      "score": "874",
+      "points": 0
+     }
+    ],
+    "daily_tens": [
+     {
+      "place": 1,
+      "name": "bettergod",
+      "profile_key": "d45242a7ccd6dc47ee58eba1",
+      "score": "8/10",
+      "points": 0
+     }
+    ],
+    "shrimply_countries": [
+     {
+      "place": 1,
+      "name": "bettergod",
+      "profile_key": "d45242a7ccd6dc47ee58eba1",
+      "score": "1/6",
+      "points": 1
+     },
+     {
+      "place": 2,
+      "name": "DattBoxx",
+      "profile_key": "74950f186eaeb0c5110b82d3",
+      "score": "5/6",
+      "points": 0
+     }
+    ]
+   }
   },
   "2026-12-21": {
    "overall": [
@@ -4351,7 +4405,7 @@
  "all_time": [
   {
    "points": 108,
-   "days": 13,
+   "days": 14,
    "wins": 3,
    "name": "DattBoxx",
    "profile_key": "74950f186eaeb0c5110b82d3"
@@ -4378,8 +4432,8 @@
    "profile_key": "22adae45a088922f9730f7e0"
   },
   {
-   "points": 82,
-   "days": 10,
+   "points": 83,
+   "days": 11,
    "wins": 2,
    "name": "bettergod",
    "profile_key": "d45242a7ccd6dc47ee58eba1"
@@ -4505,6 +4559,15 @@
      "roll": 55,
      "finalized": true,
      "win": false
+    },
+    {
+     "date": "2026-12-22",
+     "points": 0,
+     "place": 2,
+     "games": 1,
+     "roll": null,
+     "finalized": false,
+     "win": false
     }
    ],
    "games": {
@@ -4621,11 +4684,11 @@
      "best": "8/8"
     },
     "shrimply_countries": {
-     "played": 3,
+     "played": 4,
      "firsts": 1,
      "wins": 1,
      "points": 2,
-     "place_sum": 5,
+     "place_sum": 7,
      "best": "2/6"
     },
     "geoguessr": {
@@ -5144,6 +5207,15 @@
      "roll": 407,
      "finalized": true,
      "win": true
+    },
+    {
+     "date": "2026-12-22",
+     "points": 1,
+     "place": 1,
+     "games": 3,
+     "roll": 126,
+     "finalized": false,
+     "win": false
     }
    ],
    "games": {
@@ -5156,11 +5228,11 @@
      "best": "4/6"
     },
     "maptap": {
-     "played": 10,
-     "firsts": 1,
+     "played": 11,
+     "firsts": 2,
      "wins": 1,
      "points": 15,
-     "place_sum": 32,
+     "place_sum": 33,
      "best": "928"
     },
     "krillion": {
@@ -5188,11 +5260,11 @@
      "best": "3,444"
     },
     "daily_tens": {
-     "played": 9,
-     "firsts": 3,
+     "played": 10,
+     "firsts": 4,
      "wins": 2,
      "points": 8,
-     "place_sum": 23,
+     "place_sum": 24,
      "best": "10/10"
     },
     "tightrope": {
@@ -5236,12 +5308,12 @@
      "best": "Perfect"
     },
     "shrimply_countries": {
-     "played": 2,
-     "firsts": 1,
-     "wins": 1,
-     "points": 1,
-     "place_sum": 3,
-     "best": "2/6"
+     "played": 3,
+     "firsts": 2,
+     "wins": 2,
+     "points": 2,
+     "place_sum": 4,
+     "best": "1/6"
     }
    }
   },
@@ -5562,7 +5634,9 @@
   },
   "2026-12-22": {
    "status": "provisional",
-   "rolls": {}
+   "rolls": {
+    "d45242a7ccd6dc47ee58eba1": 126
+   }
   }
  }
 }
