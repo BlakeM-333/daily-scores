@@ -26,20 +26,20 @@
    "overall": [
     {
      "place": 1,
-     "name": "badgerjahr",
-     "profile_key": "a84bb342064bf9ef07fe5520",
-     "points": 0,
-     "games": 6,
-     "counted": 4,
-     "roll": null
-    },
-    {
-     "place": 1,
      "name": "DattBoxx",
      "profile_key": "74950f186eaeb0c5110b82d3",
      "points": 0,
      "games": 2,
      "counted": 2,
+     "roll": 395
+    },
+    {
+     "place": 2,
+     "name": "badgerjahr",
+     "profile_key": "a84bb342064bf9ef07fe5520",
+     "points": 0,
+     "games": 7,
+     "counted": 4,
      "roll": null
     }
    ],
@@ -51,6 +51,15 @@
       "name": "badgerjahr",
       "profile_key": "a84bb342064bf9ef07fe5520",
       "score": "5/6",
+      "points": 0
+     }
+    ],
+    "maptap": [
+     {
+      "place": 1,
+      "name": "badgerjahr",
+      "profile_key": "a84bb342064bf9ef07fe5520",
+      "score": "896",
       "points": 0
      }
     ],
@@ -4884,7 +4893,7 @@
      "points": 0,
      "place": 1,
      "games": 2,
-     "roll": null,
+     "roll": 395,
      "finalized": false,
      "win": false
     }
@@ -5151,8 +5160,8 @@
     {
      "date": "2026-12-23",
      "points": 0,
-     "place": 1,
-     "games": 6,
+     "place": 2,
+     "games": 7,
      "roll": null,
      "finalized": false,
      "win": false
@@ -5168,11 +5177,11 @@
      "best": "4/6"
     },
     "maptap": {
-     "played": 13,
-     "firsts": 4,
+     "played": 14,
+     "firsts": 5,
      "wins": 4,
      "points": 26,
-     "place_sum": 34,
+     "place_sum": 35,
      "best": "914"
     },
     "minute_cryptic": {
@@ -6006,7 +6015,8 @@
   "2026-12-23": {
    "status": "provisional",
    "rolls": {
-    "d45242a7ccd6dc47ee58eba1": 286
+    "d45242a7ccd6dc47ee58eba1": 286,
+    "74950f186eaeb0c5110b82d3": 395
    }
   }
  }
