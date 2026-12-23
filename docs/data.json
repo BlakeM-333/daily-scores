@@ -29,7 +29,7 @@
      "name": "bettergod",
      "profile_key": "d45242a7ccd6dc47ee58eba1",
      "points": 4,
-     "games": 4,
+     "games": 5,
      "counted": 4,
      "roll": 126
     },
@@ -37,7 +37,7 @@
      "place": 2,
      "name": "badgerjahr",
      "profile_key": "a84bb342064bf9ef07fe5520",
-     "points": 1,
+     "points": 2,
      "games": 6,
      "counted": 4,
      "roll": null
@@ -142,6 +142,13 @@
       "name": "badgerjahr",
       "profile_key": "a84bb342064bf9ef07fe5520",
       "score": "246/300",
+      "points": 1
+     },
+     {
+      "place": 2,
+      "name": "bettergod",
+      "profile_key": "d45242a7ccd6dc47ee58eba1",
+      "score": "228/300",
       "points": 0
      }
     ]
@@ -4478,17 +4485,17 @@
   },
   {
    "points": 103,
-   "days": 12,
-   "wins": 4,
-   "name": "God",
-   "profile_key": "3d26f99cc9c377b12748e505"
-  },
-  {
-   "points": 102,
    "days": 13,
    "wins": 1,
    "name": "badgerjahr",
    "profile_key": "a84bb342064bf9ef07fe5520"
+  },
+  {
+   "points": 103,
+   "days": 12,
+   "wins": 4,
+   "name": "God",
+   "profile_key": "3d26f99cc9c377b12748e505"
   },
   {
    "points": 89,
@@ -4888,7 +4895,7 @@
     },
     {
      "date": "2026-12-22",
-     "points": 1,
+     "points": 2,
      "place": 2,
      "games": 6,
      "roll": null,
@@ -4996,8 +5003,8 @@
     "paintswirl": {
      "played": 2,
      "firsts": 2,
-     "wins": 1,
-     "points": 2,
+     "wins": 2,
+     "points": 3,
      "place_sum": 2,
      "best": "246/300"
     }
@@ -5287,7 +5294,7 @@
      "date": "2026-12-22",
      "points": 4,
      "place": 1,
-     "games": 4,
+     "games": 5,
      "roll": 126,
      "finalized": false,
      "win": false
@@ -5389,6 +5396,14 @@
      "points": 3,
      "place_sum": 4,
      "best": "1/6"
+    },
+    "paintswirl": {
+     "played": 1,
+     "firsts": 0,
+     "wins": 0,
+     "points": 0,
+     "place_sum": 2,
+     "best": "228/300"
     }
    }
   },
