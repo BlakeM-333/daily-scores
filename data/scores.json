@@ -6147,5 +6147,93 @@
   "rank_key2": 0,
   "display": "3/6",
   "created_at": "2026-12-24T03:54:47.590000+00:00"
+ },
+ {
+  "message_id": "1585668472044785759",
+  "user_id": "321143647171117056",
+  "user_name": "badgerjahr",
+  "game": "wordle",
+  "game_date": "2026-12-24",
+  "rank_key": 5,
+  "rank_key2": 1,
+  "display": "5/6",
+  "created_at": "2026-12-24T14:40:24.031000+00:00"
+ },
+ {
+  "message_id": "1585669229242355937",
+  "user_id": "321143647171117056",
+  "user_name": "badgerjahr",
+  "game": "tightrope",
+  "game_date": "2026-12-24",
+  "rank_key": -2090,
+  "rank_key2": 0,
+  "display": "2,090",
+  "created_at": "2026-12-24T14:43:24.561000+00:00"
+ },
+ {
+  "message_id": "1585669682344632454",
+  "user_id": "321143647171117056",
+  "user_name": "badgerjahr",
+  "game": "quizl",
+  "game_date": "2026-12-24",
+  "rank_key": -3,
+  "rank_key2": 0,
+  "display": "3/5",
+  "created_at": "2026-12-24T14:45:12.589000+00:00"
+ },
+ {
+  "message_id": "1585674620491800647",
+  "user_id": "321143647171117056",
+  "user_name": "badgerjahr",
+  "game": "shrimply_countries",
+  "game_date": "2026-12-24",
+  "rank_key": 6,
+  "rank_key2": 0,
+  "display": "6/6",
+  "created_at": "2026-12-24T15:04:49.935000+00:00"
+ },
+ {
+  "message_id": "1585686838478119095",
+  "user_id": "403393615776317441",
+  "user_name": "bettergod",
+  "game": "maptap",
+  "game_date": "2026-12-24",
+  "rank_key": -840,
+  "rank_key2": 0,
+  "display": "840",
+  "created_at": "2026-12-24T15:53:22.930000+00:00"
+ },
+ {
+  "message_id": "1585687422874820820",
+  "user_id": "403393615776317441",
+  "user_name": "bettergod",
+  "game": "daily_tens",
+  "game_date": "2026-12-24",
+  "rank_key": -8,
+  "rank_key2": 0,
+  "display": "8/10",
+  "created_at": "2026-12-24T15:55:42.261000+00:00"
+ },
+ {
+  "message_id": "1585688123172593684",
+  "user_id": "403393615776317441",
+  "user_name": "bettergod",
+  "game": "paintswirl",
+  "game_date": "2026-12-24",
+  "rank_key": -224,
+  "rank_key2": 0,
+  "display": "224/300",
+  "created_at": "2026-12-24T15:58:29.225000+00:00"
+ },
+ {
+  "message_id": "1585715383703183471",
+  "user_id": "403393615776317441",
+  "user_name": "bettergod",
+  "game": "quizl",
+  "game_date": "2026-12-24",
+  "rank_key": -3,
+  "rank_key2": 0,
+  "display": "3/5",
+  "created_at": "2026-12-24T17:46:48.642000+00:00"
  }
 ]
