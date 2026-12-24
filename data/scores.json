@@ -6235,5 +6235,137 @@
   "rank_key2": 0,
   "display": "3/5",
   "created_at": "2026-12-24T17:46:48.642000+00:00"
+ },
+ {
+  "message_id": "1585752301467996311",
+  "user_id": "692181004135432262",
+  "user_name": "BigTurkey18",
+  "game": "wordle",
+  "game_date": "2026-12-24",
+  "rank_key": 3,
+  "rank_key2": 1,
+  "display": "3/6",
+  "created_at": "2026-12-24T20:13:30.523000+00:00"
+ },
+ {
+  "message_id": "1585754077403283527",
+  "user_id": "692181004135432262",
+  "user_name": "BigTurkey18",
+  "game": "maptap",
+  "game_date": "2026-12-24",
+  "rank_key": -855,
+  "rank_key2": 0,
+  "display": "855",
+  "created_at": "2026-12-24T20:20:33.939000+00:00"
+ },
+ {
+  "message_id": "1585754693999788172",
+  "user_id": "692181004135432262",
+  "user_name": "BigTurkey18",
+  "game": "paintswirl",
+  "game_date": "2026-12-24",
+  "rank_key": -228,
+  "rank_key2": 0,
+  "display": "228/300",
+  "created_at": "2026-12-24T20:23:00.947000+00:00"
+ },
+ {
+  "message_id": "1585755185916026941",
+  "user_id": "692181004135432262",
+  "user_name": "BigTurkey18",
+  "game": "daily_tens",
+  "game_date": "2026-12-24",
+  "rank_key": -5,
+  "rank_key2": 0,
+  "display": "5/10",
+  "created_at": "2026-12-24T20:24:58.229000+00:00"
+ },
+ {
+  "message_id": "1585755660509904978",
+  "user_id": "692181004135432262",
+  "user_name": "BigTurkey18",
+  "game": "shrimply_countries",
+  "game_date": "2026-12-24",
+  "rank_key": 5,
+  "rank_key2": 0,
+  "display": "5/6",
+  "created_at": "2026-12-24T20:26:51.381000+00:00"
+ },
+ {
+  "message_id": "1585756357867470873",
+  "user_id": "692181004135432262",
+  "user_name": "BigTurkey18",
+  "game": "tightrope",
+  "game_date": "2026-12-24",
+  "rank_key": -2260,
+  "rank_key2": 0,
+  "display": "2,260",
+  "created_at": "2026-12-24T20:29:37.644000+00:00"
+ },
+ {
+  "message_id": "1585756793785553046",
+  "user_id": "692181004135432262",
+  "user_name": "BigTurkey18",
+  "game": "draw_the_plot",
+  "game_date": "2026-12-24",
+  "rank_key": -2319,
+  "rank_key2": 0,
+  "display": "2,319",
+  "created_at": "2026-12-24T20:31:21.575000+00:00"
+ },
+ {
+  "message_id": "1585757380308770907",
+  "user_id": "692181004135432262",
+  "user_name": "BigTurkey18",
+  "game": "krillion",
+  "game_date": "2026-12-24",
+  "rank_key": -295,
+  "rank_key2": 0,
+  "display": "295",
+  "created_at": "2026-12-24T20:33:41.413000+00:00"
+ },
+ {
+  "message_id": "1585757672005837003",
+  "user_id": "692181004135432262",
+  "user_name": "BigTurkey18",
+  "game": "quizl",
+  "game_date": "2026-12-24",
+  "rank_key": -3,
+  "rank_key2": 0,
+  "display": "3/5",
+  "created_at": "2026-12-24T20:34:50.959000+00:00"
+ },
+ {
+  "message_id": "1585758053763129345",
+  "user_id": "692181004135432262",
+  "user_name": "BigTurkey18",
+  "game": "kabloom",
+  "game_date": "2026-12-24",
+  "rank_key": -3,
+  "rank_key2": 0,
+  "display": "3/8",
+  "created_at": "2026-12-24T20:36:21.977000+00:00"
+ },
+ {
+  "message_id": "1585759110777933950",
+  "user_id": "692181004135432262",
+  "user_name": "BigTurkey18",
+  "game": "geoguessr",
+  "game_date": "2026-12-24",
+  "rank_key": -5750,
+  "rank_key2": 0,
+  "display": "5,750",
+  "created_at": "2026-12-24T20:40:33.989000+00:00"
+ },
+ {
+  "message_id": "1585762965246841014",
+  "user_id": "230903441671585792",
+  "user_name": "DattBoxx",
+  "game": "wordle",
+  "game_date": "2026-12-24",
+  "rank_key": 4,
+  "rank_key2": 1,
+  "display": "4/6",
+  "created_at": "2026-12-24T20:55:52.966000+00:00"
  }
 ]
