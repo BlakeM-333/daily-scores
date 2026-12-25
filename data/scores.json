@@ -6664,5 +6664,27 @@
   "rank_key2": 0,
   "display": "637",
   "created_at": "2026-12-25T17:27:21.427000+00:00"
+ },
+ {
+  "message_id": "1586074459763253313",
+  "user_id": "354457661355589632",
+  "user_name": "God",
+  "game": "connections",
+  "game_date": "2026-12-25",
+  "rank_key": 0,
+  "rank_key2": 0,
+  "display": "Perfect",
+  "created_at": "2026-12-25T17:33:39.046000+00:00"
+ },
+ {
+  "message_id": "1586077442265710802",
+  "user_id": "354457661355589632",
+  "user_name": "God",
+  "game": "draw_the_plot",
+  "game_date": "2026-12-25",
+  "rank_key": -2900,
+  "rank_key2": 0,
+  "display": "2,900",
+  "created_at": "2026-12-25T17:45:30.130000+00:00"
  }
 ]
