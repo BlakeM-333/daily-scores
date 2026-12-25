@@ -47,8 +47,8 @@
      "place": 3,
      "name": "DattBoxx",
      "profile_key": "74950f186eaeb0c5110b82d3",
-     "points": 7,
-     "games": 7,
+     "points": 8,
+     "games": 8,
      "counted": 4,
      "roll": 35
     },
@@ -290,6 +290,13 @@
     "connections": [
      {
       "place": 1,
+      "name": "DattBoxx",
+      "profile_key": "74950f186eaeb0c5110b82d3",
+      "score": "Perfect",
+      "points": 1
+     },
+     {
+      "place": 2,
       "name": "God",
       "profile_key": "3d26f99cc9c377b12748e505",
       "score": "1 mistake",
@@ -5067,7 +5074,7 @@
    "profile_key": "3d26f99cc9c377b12748e505"
   },
   {
-   "points": 126,
+   "points": 127,
    "days": 17,
    "wins": 3,
    "name": "DattBoxx",
@@ -5236,9 +5243,9 @@
     },
     {
      "date": "2026-12-24",
-     "points": 7,
+     "points": 8,
      "place": 3,
-     "games": 7,
+     "games": 8,
      "roll": 35,
      "finalized": false,
      "win": false
@@ -5335,11 +5342,11 @@
      "best": "0 hints"
     },
     "connections": {
-     "played": 7,
-     "firsts": 2,
-     "wins": 1,
-     "points": 2,
-     "place_sum": 15,
+     "played": 8,
+     "firsts": 3,
+     "wins": 2,
+     "points": 3,
+     "place_sum": 16,
      "best": "Perfect"
     },
     "nyt_midi": {
@@ -5844,10 +5851,10 @@
     },
     "connections": {
      "played": 2,
-     "firsts": 1,
+     "firsts": 0,
      "wins": 0,
      "points": 2,
-     "place_sum": 3,
+     "place_sum": 4,
      "best": "1 mistake"
     },
     "paintswirl": {
