@@ -26,16 +26,43 @@
    "overall": [
     {
      "place": 1,
+     "name": "God",
+     "profile_key": "3d26f99cc9c377b12748e505",
+     "points": 0,
+     "games": 1,
+     "counted": 1,
+     "roll": 377
+    },
+    {
+     "place": 2,
      "name": "DattBoxx",
      "profile_key": "74950f186eaeb0c5110b82d3",
      "points": 0,
      "games": 3,
      "counted": 3,
      "roll": 206
+    },
+    {
+     "place": 3,
+     "name": "bettergod",
+     "profile_key": "d45242a7ccd6dc47ee58eba1",
+     "points": 0,
+     "games": 1,
+     "counted": 1,
+     "roll": null
     }
    ],
    "roll_status": "provisional",
    "games": {
+    "maptap": [
+     {
+      "place": 1,
+      "name": "bettergod",
+      "profile_key": "d45242a7ccd6dc47ee58eba1",
+      "score": "699",
+      "points": 0
+     }
+    ],
     "krillion": [
      {
       "place": 1,
@@ -51,6 +78,15 @@
       "name": "DattBoxx",
       "profile_key": "74950f186eaeb0c5110b82d3",
       "score": "3,683",
+      "points": 0
+     }
+    ],
+    "quizl": [
+     {
+      "place": 1,
+      "name": "God",
+      "profile_key": "3d26f99cc9c377b12748e505",
+      "score": "2/5",
       "points": 0
      }
     ],
@@ -4854,7 +4890,7 @@
  "all_time": [
   {
    "points": 132,
-   "days": 15,
+   "days": 16,
    "wins": 5,
    "name": "God",
    "profile_key": "3d26f99cc9c377b12748e505"
@@ -4882,7 +4918,7 @@
   },
   {
    "points": 105,
-   "days": 13,
+   "days": 14,
    "wins": 3,
    "name": "bettergod",
    "profile_key": "d45242a7ccd6dc47ee58eba1"
@@ -5039,7 +5075,7 @@
     {
      "date": "2026-12-25",
      "points": 0,
-     "place": 1,
+     "place": 2,
      "games": 3,
      "roll": 206,
      "finalized": false,
@@ -5568,6 +5604,15 @@
      "roll": 192,
      "finalized": true,
      "win": false
+    },
+    {
+     "date": "2026-12-25",
+     "points": 0,
+     "place": 1,
+     "games": 1,
+     "roll": 377,
+     "finalized": false,
+     "win": false
     }
    ],
    "games": {
@@ -5620,11 +5665,11 @@
      "best": "355"
     },
     "quizl": {
-     "played": 11,
-     "firsts": 7,
+     "played": 12,
+     "firsts": 8,
      "wins": 6,
      "points": 12,
-     "place_sum": 20,
+     "place_sum": 21,
      "best": "4/5"
     },
     "tightrope": {
@@ -5772,6 +5817,15 @@
      "roll": 332,
      "finalized": true,
      "win": false
+    },
+    {
+     "date": "2026-12-25",
+     "points": 0,
+     "place": 3,
+     "games": 1,
+     "roll": null,
+     "finalized": false,
+     "win": false
     }
    ],
    "games": {
@@ -5784,11 +5838,11 @@
      "best": "4/6"
     },
     "maptap": {
-     "played": 13,
-     "firsts": 2,
+     "played": 14,
+     "firsts": 3,
      "wins": 2,
      "points": 19,
-     "place_sum": 43,
+     "place_sum": 44,
      "best": "928"
     },
     "krillion": {
@@ -6252,7 +6306,8 @@
   "2026-12-25": {
    "status": "provisional",
    "rolls": {
-    "74950f186eaeb0c5110b82d3": 206
+    "74950f186eaeb0c5110b82d3": 206,
+    "3d26f99cc9c377b12748e505": 377
    }
   }
  }

@@ -6609,5 +6609,27 @@
   "rank_key2": 0,
   "display": "6/8",
   "created_at": "2026-12-25T06:00:17.884000+00:00"
+ },
+ {
+  "message_id": "1586038911770042563",
+  "user_id": "403393615776317441",
+  "user_name": "bettergod",
+  "game": "maptap",
+  "game_date": "2026-12-25",
+  "rank_key": -699,
+  "rank_key2": 0,
+  "display": "699",
+  "created_at": "2026-12-25T15:12:23.744000+00:00"
+ },
+ {
+  "message_id": "1586070208899063971",
+  "user_id": "354457661355589632",
+  "user_name": "God",
+  "game": "quizl",
+  "game_date": "2026-12-25",
+  "rank_key": -2,
+  "rank_key2": 0,
+  "display": "2/5",
+  "created_at": "2026-12-25T17:16:45.561000+00:00"
  }
 ]
