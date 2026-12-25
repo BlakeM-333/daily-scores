@@ -28,7 +28,8 @@
      "place": 1,
      "name": "BigTurkey18",
      "profile_key": "22adae45a088922f9730f7e0",
-     "points": 8,
+     "points": 7,
+     "gross": 8,
      "games": 12,
      "counted": 4,
      "roll": 330
@@ -44,19 +45,19 @@
     },
     {
      "place": 3,
-     "name": "badgerjahr",
-     "profile_key": "a84bb342064bf9ef07fe5520",
-     "points": 5,
-     "games": 7,
-     "counted": 4,
-     "roll": null
-    },
-    {
-     "place": 3,
      "name": "DattBoxx",
      "profile_key": "74950f186eaeb0c5110b82d3",
      "points": 5,
      "games": 4,
+     "counted": 4,
+     "roll": 35
+    },
+    {
+     "place": 4,
+     "name": "badgerjahr",
+     "profile_key": "a84bb342064bf9ef07fe5520",
+     "points": 5,
+     "games": 7,
      "counted": 4,
      "roll": null
     },
@@ -5046,7 +5047,7 @@
   },
   {
    "points": 124,
-   "days": 16,
+   "days": 17,
    "wins": 3,
    "name": "DattBoxx",
    "profile_key": "74950f186eaeb0c5110b82d3"
@@ -5059,7 +5060,7 @@
    "profile_key": "a84bb342064bf9ef07fe5520"
   },
   {
-   "points": 108,
+   "points": 107,
    "days": 13,
    "wins": 3,
    "name": "BigTurkey18",
@@ -5217,6 +5218,15 @@
      "points": 5,
      "place": 3,
      "games": 4,
+     "roll": 35,
+     "finalized": false,
+     "win": false
+    },
+    {
+     "date": "2026-12-25",
+     "points": 0,
+     "place": 1,
+     "games": 2,
      "roll": null,
      "finalized": false,
      "win": false
@@ -5248,19 +5258,19 @@
      "best": "0 hints (-2)"
     },
     "krillion": {
-     "played": 13,
-     "firsts": 5,
+     "played": 14,
+     "firsts": 6,
      "wins": 5,
      "points": 28,
-     "place_sum": 28,
+     "place_sum": 29,
      "best": "415"
     },
     "draw_the_plot": {
-     "played": 11,
-     "firsts": 5,
+     "played": 12,
+     "firsts": 6,
      "wins": 5,
      "points": 21,
-     "place_sum": 22,
+     "place_sum": 23,
      "best": "4,282"
     },
     "grey_is_odd": {
@@ -5493,7 +5503,7 @@
     {
      "date": "2026-12-24",
      "points": 5,
-     "place": 3,
+     "place": 4,
      "games": 7,
      "roll": null,
      "finalized": false,
@@ -6170,7 +6180,7 @@
     },
     {
      "date": "2026-12-24",
-     "points": 8,
+     "points": 7,
      "place": 1,
      "games": 12,
      "roll": 330,
@@ -6421,7 +6431,8 @@
    "rolls": {
     "d45242a7ccd6dc47ee58eba1": 332,
     "3d26f99cc9c377b12748e505": 192,
-    "22adae45a088922f9730f7e0": 330
+    "22adae45a088922f9730f7e0": 330,
+    "74950f186eaeb0c5110b82d3": 35
    }
   }
  }

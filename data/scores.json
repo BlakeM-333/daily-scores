@@ -6532,5 +6532,27 @@
   "rank_key2": 0,
   "display": "5/8",
   "created_at": "2026-12-25T04:19:27.429000+00:00"
+ },
+ {
+  "message_id": "1585895062485737586",
+  "user_id": "230903441671585792",
+  "user_name": "DattBoxx",
+  "game": "draw_the_plot",
+  "game_date": "2026-12-25",
+  "rank_key": -3683,
+  "rank_key2": 0,
+  "display": "3,683",
+  "created_at": "2026-12-25T05:40:47.402000+00:00"
+ },
+ {
+  "message_id": "1585895915695120418",
+  "user_id": "230903441671585792",
+  "user_name": "DattBoxx",
+  "game": "krillion",
+  "game_date": "2026-12-25",
+  "rank_key": -265,
+  "rank_key2": 0,
+  "display": "265",
+  "created_at": "2026-12-25T05:44:10.823000+00:00"
  }
 ]
