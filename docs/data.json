@@ -48,7 +48,7 @@
      "name": "DattBoxx",
      "profile_key": "74950f186eaeb0c5110b82d3",
      "points": 7,
-     "games": 6,
+     "games": 7,
      "counted": 4,
      "roll": 35
     },
@@ -56,7 +56,7 @@
      "place": 4,
      "name": "badgerjahr",
      "profile_key": "a84bb342064bf9ef07fe5520",
-     "points": 6,
+     "points": 7,
      "games": 7,
      "counted": 4,
      "roll": null
@@ -65,7 +65,7 @@
      "place": 5,
      "name": "bettergod",
      "profile_key": "d45242a7ccd6dc47ee58eba1",
-     "points": 2,
+     "points": 3,
      "games": 4,
      "counted": 4,
      "roll": 332
@@ -224,20 +224,27 @@
       "name": "badgerjahr",
       "profile_key": "a84bb342064bf9ef07fe5520",
       "score": "3/5",
-      "points": 0
+      "points": 1
      },
      {
       "place": 1,
       "name": "bettergod",
       "profile_key": "d45242a7ccd6dc47ee58eba1",
       "score": "3/5",
-      "points": 0
+      "points": 1
      },
      {
       "place": 1,
       "name": "BigTurkey18",
       "profile_key": "22adae45a088922f9730f7e0",
       "score": "3/5",
+      "points": 1
+     },
+     {
+      "place": 4,
+      "name": "DattBoxx",
+      "profile_key": "74950f186eaeb0c5110b82d3",
+      "score": "2/5",
       "points": 0
      }
     ],
@@ -5067,7 +5074,7 @@
    "profile_key": "74950f186eaeb0c5110b82d3"
   },
   {
-   "points": 117,
+   "points": 118,
    "days": 15,
    "wins": 1,
    "name": "badgerjahr",
@@ -5081,7 +5088,7 @@
    "profile_key": "22adae45a088922f9730f7e0"
   },
   {
-   "points": 104,
+   "points": 105,
    "days": 13,
    "wins": 3,
    "name": "bettergod",
@@ -5231,7 +5238,7 @@
      "date": "2026-12-24",
      "points": 7,
      "place": 3,
-     "games": 6,
+     "games": 7,
      "roll": 35,
      "finalized": false,
      "win": false
@@ -5304,11 +5311,11 @@
      "best": "8/10"
     },
     "quizl": {
-     "played": 12,
+     "played": 13,
      "firsts": 4,
      "wins": 3,
      "points": 9,
-     "place_sum": 24,
+     "place_sum": 28,
      "best": "5/5"
     },
     "tightrope": {
@@ -5516,7 +5523,7 @@
     },
     {
      "date": "2026-12-24",
-     "points": 6,
+     "points": 7,
      "place": 4,
      "games": 7,
      "roll": null,
@@ -5568,8 +5575,8 @@
     "quizl": {
      "played": 14,
      "firsts": 8,
-     "wins": 6,
-     "points": 12,
+     "wins": 7,
+     "points": 13,
      "place_sum": 22,
      "best": "4/5"
     },
@@ -5966,7 +5973,7 @@
     },
     {
      "date": "2026-12-24",
-     "points": 2,
+     "points": 3,
      "place": 5,
      "games": 4,
      "roll": 332,
@@ -6034,8 +6041,8 @@
     "quizl": {
      "played": 6,
      "firsts": 4,
-     "wins": 3,
-     "points": 9,
+     "wins": 4,
+     "points": 10,
      "place_sum": 8,
      "best": "5/5"
     },
@@ -6254,8 +6261,8 @@
     "quizl": {
      "played": 10,
      "firsts": 4,
-     "wins": 2,
-     "points": 5,
+     "wins": 3,
+     "points": 6,
      "place_sum": 26,
      "best": "4/5"
     },
