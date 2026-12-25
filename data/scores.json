@@ -6598,5 +6598,16 @@
   "rank_key2": 0,
   "display": "265",
   "created_at": "2026-12-25T05:44:10.823000+00:00"
+ },
+ {
+  "message_id": "1585899971843203213",
+  "user_id": "230903441671585792",
+  "user_name": "DattBoxx",
+  "game": "kabloom",
+  "game_date": "2026-12-25",
+  "rank_key": -6,
+  "rank_key2": 0,
+  "display": "6/8",
+  "created_at": "2026-12-25T06:00:17.884000+00:00"
  }
 ]

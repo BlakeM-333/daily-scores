@@ -20,8 +20,51 @@
   "shrimply_countries": "Shrimply Countries",
   "paintswirl": "PaintSwirl"
  },
- "today": "2026-12-24",
+ "today": "2026-12-25",
  "days": {
+  "2026-12-25": {
+   "overall": [
+    {
+     "place": 1,
+     "name": "DattBoxx",
+     "profile_key": "74950f186eaeb0c5110b82d3",
+     "points": 0,
+     "games": 3,
+     "counted": 3,
+     "roll": 206
+    }
+   ],
+   "roll_status": "provisional",
+   "games": {
+    "krillion": [
+     {
+      "place": 1,
+      "name": "DattBoxx",
+      "profile_key": "74950f186eaeb0c5110b82d3",
+      "score": "265",
+      "points": 0
+     }
+    ],
+    "draw_the_plot": [
+     {
+      "place": 1,
+      "name": "DattBoxx",
+      "profile_key": "74950f186eaeb0c5110b82d3",
+      "score": "3,683",
+      "points": 0
+     }
+    ],
+    "kabloom": [
+     {
+      "place": 1,
+      "name": "DattBoxx",
+      "profile_key": "74950f186eaeb0c5110b82d3",
+      "score": "6/8",
+      "points": 0
+     }
+    ]
+   }
+  },
   "2026-12-24": {
    "overall": [
     {
@@ -71,7 +114,7 @@
      "roll": 332
     }
    ],
-   "roll_status": "provisional",
+   "roll_status": "final",
    "games": {
     "wordle": [
      {
@@ -4806,263 +4849,6 @@
      }
     ]
    }
-  },
-  "2026-12-11": {
-   "overall": [
-    {
-     "place": 1,
-     "name": "bettergod",
-     "profile_key": "d45242a7ccd6dc47ee58eba1",
-     "points": 8,
-     "games": 5,
-     "counted": 4,
-     "roll": null
-    },
-    {
-     "place": 1,
-     "name": "God",
-     "profile_key": "3d26f99cc9c377b12748e505",
-     "points": 8,
-     "games": 6,
-     "counted": 4,
-     "roll": null
-    },
-    {
-     "place": 3,
-     "name": "DattBoxx",
-     "profile_key": "74950f186eaeb0c5110b82d3",
-     "points": 7,
-     "games": 8,
-     "counted": 4,
-     "roll": null
-    },
-    {
-     "place": 4,
-     "name": "badgerjahr",
-     "profile_key": "a84bb342064bf9ef07fe5520",
-     "points": 5,
-     "games": 9,
-     "counted": 4,
-     "roll": null
-    }
-   ],
-   "roll_status": "legacy",
-   "games": {
-    "wordle": [
-     {
-      "place": 1,
-      "name": "DattBoxx",
-      "profile_key": "74950f186eaeb0c5110b82d3",
-      "score": "5/6*",
-      "points": 1
-     },
-     {
-      "place": 2,
-      "name": "badgerjahr",
-      "profile_key": "a84bb342064bf9ef07fe5520",
-      "score": "5/6",
-      "points": 0
-     }
-    ],
-    "maptap": [
-     {
-      "place": 1,
-      "name": "God",
-      "profile_key": "3d26f99cc9c377b12748e505",
-      "score": "887",
-      "points": 3
-     },
-     {
-      "place": 2,
-      "name": "DattBoxx",
-      "profile_key": "74950f186eaeb0c5110b82d3",
-      "score": "758",
-      "points": 2
-     },
-     {
-      "place": 3,
-      "name": "badgerjahr",
-      "profile_key": "a84bb342064bf9ef07fe5520",
-      "score": "739",
-      "points": 1
-     },
-     {
-      "place": 4,
-      "name": "bettergod",
-      "profile_key": "d45242a7ccd6dc47ee58eba1",
-      "score": "630",
-      "points": 0
-     }
-    ],
-    "krillion": [
-     {
-      "place": 1,
-      "name": "bettergod",
-      "profile_key": "d45242a7ccd6dc47ee58eba1",
-      "score": "305",
-      "points": 3
-     },
-     {
-      "place": 2,
-      "name": "badgerjahr",
-      "profile_key": "a84bb342064bf9ef07fe5520",
-      "score": "230",
-      "points": 2
-     },
-     {
-      "place": 3,
-      "name": "DattBoxx",
-      "profile_key": "74950f186eaeb0c5110b82d3",
-      "score": "210",
-      "points": 1
-     },
-     {
-      "place": 4,
-      "name": "God",
-      "profile_key": "3d26f99cc9c377b12748e505",
-      "score": "190",
-      "points": 0
-     }
-    ],
-    "minute_cryptic": [
-     {
-      "place": 1,
-      "name": "God",
-      "profile_key": "3d26f99cc9c377b12748e505",
-      "score": "1 hint (-4)",
-      "points": 2
-     },
-     {
-      "place": 2,
-      "name": "bettergod",
-      "profile_key": "d45242a7ccd6dc47ee58eba1",
-      "score": "4 hints (-1)",
-      "points": 1
-     },
-     {
-      "place": 3,
-      "name": "badgerjahr",
-      "profile_key": "a84bb342064bf9ef07fe5520",
-      "score": "5 hints",
-      "points": 0
-     }
-    ],
-    "draw_the_plot": [
-     {
-      "place": 1,
-      "name": "DattBoxx",
-      "profile_key": "74950f186eaeb0c5110b82d3",
-      "score": "3,770",
-      "points": 3
-     },
-     {
-      "place": 2,
-      "name": "bettergod",
-      "profile_key": "d45242a7ccd6dc47ee58eba1",
-      "score": "3,444",
-      "points": 2
-     },
-     {
-      "place": 3,
-      "name": "God",
-      "profile_key": "3d26f99cc9c377b12748e505",
-      "score": "3,095",
-      "points": 1
-     },
-     {
-      "place": 4,
-      "name": "badgerjahr",
-      "profile_key": "a84bb342064bf9ef07fe5520",
-      "score": "2,879",
-      "points": 0
-     }
-    ],
-    "grey_is_odd": [
-     {
-      "place": 1,
-      "name": "DattBoxx",
-      "profile_key": "74950f186eaeb0c5110b82d3",
-      "score": "1:17",
-      "points": 1
-     },
-     {
-      "place": 2,
-      "name": "badgerjahr",
-      "profile_key": "a84bb342064bf9ef07fe5520",
-      "score": "2:05",
-      "points": 0
-     }
-    ],
-    "daily_tens": [
-     {
-      "place": 1,
-      "name": "bettergod",
-      "profile_key": "d45242a7ccd6dc47ee58eba1",
-      "score": "8/10",
-      "points": 2
-     },
-     {
-      "place": 1,
-      "name": "God",
-      "profile_key": "3d26f99cc9c377b12748e505",
-      "score": "8/10",
-      "points": 2
-     },
-     {
-      "place": 3,
-      "name": "badgerjahr",
-      "profile_key": "a84bb342064bf9ef07fe5520",
-      "score": "7/10",
-      "points": 1
-     },
-     {
-      "place": 4,
-      "name": "DattBoxx",
-      "profile_key": "74950f186eaeb0c5110b82d3",
-      "score": "4/10",
-      "points": 0
-     }
-    ],
-    "quizl": [
-     {
-      "place": 1,
-      "name": "DattBoxx",
-      "profile_key": "74950f186eaeb0c5110b82d3",
-      "score": "3/5",
-      "points": 1
-     },
-     {
-      "place": 1,
-      "name": "God",
-      "profile_key": "3d26f99cc9c377b12748e505",
-      "score": "3/5",
-      "points": 1
-     },
-     {
-      "place": 3,
-      "name": "badgerjahr",
-      "profile_key": "a84bb342064bf9ef07fe5520",
-      "score": "2/5",
-      "points": 0
-     }
-    ],
-    "tightrope": [
-     {
-      "place": 1,
-      "name": "badgerjahr",
-      "profile_key": "a84bb342064bf9ef07fe5520",
-      "score": "1,570",
-      "points": 1
-     },
-     {
-      "place": 2,
-      "name": "DattBoxx",
-      "profile_key": "74950f186eaeb0c5110b82d3",
-      "score": "1,270",
-      "points": 0
-     }
-    ]
-   }
   }
  },
  "all_time": [
@@ -5090,7 +4876,7 @@
   {
    "points": 108,
    "days": 13,
-   "wins": 3,
+   "wins": 4,
    "name": "BigTurkey18",
    "profile_key": "22adae45a088922f9730f7e0"
   },
@@ -5247,15 +5033,15 @@
      "place": 3,
      "games": 8,
      "roll": 35,
-     "finalized": false,
+     "finalized": true,
      "win": false
     },
     {
      "date": "2026-12-25",
      "points": 0,
      "place": 1,
-     "games": 2,
-     "roll": null,
+     "games": 3,
+     "roll": 206,
      "finalized": false,
      "win": false
     }
@@ -5366,11 +5152,11 @@
      "best": "0:48"
     },
     "kabloom": {
-     "played": 3,
-     "firsts": 2,
+     "played": 4,
+     "firsts": 3,
      "wins": 1,
      "points": 2,
-     "place_sum": 5,
+     "place_sum": 6,
      "best": "8/8"
     },
     "shrimply_countries": {
@@ -5534,7 +5320,7 @@
      "place": 4,
      "games": 7,
      "roll": null,
-     "finalized": false,
+     "finalized": true,
      "win": false
     }
    ],
@@ -5780,7 +5566,7 @@
      "place": 2,
      "games": 8,
      "roll": 192,
-     "finalized": false,
+     "finalized": true,
      "win": false
     }
    ],
@@ -5984,7 +5770,7 @@
      "place": 5,
      "games": 4,
      "roll": 332,
-     "finalized": false,
+     "finalized": true,
      "win": false
     }
    ],
@@ -6212,8 +5998,8 @@
      "place": 1,
      "games": 12,
      "roll": 330,
-     "finalized": false,
-     "win": false
+     "finalized": true,
+     "win": true
     }
    ],
    "games": {
@@ -6455,12 +6241,18 @@
    }
   },
   "2026-12-24": {
-   "status": "provisional",
+   "status": "final",
    "rolls": {
     "d45242a7ccd6dc47ee58eba1": 332,
     "3d26f99cc9c377b12748e505": 192,
     "22adae45a088922f9730f7e0": 330,
     "74950f186eaeb0c5110b82d3": 35
+   }
+  },
+  "2026-12-25": {
+   "status": "provisional",
+   "rolls": {
+    "74950f186eaeb0c5110b82d3": 206
    }
   }
  }
