@@ -28,7 +28,8 @@
      "place": 1,
      "name": "DattBoxx",
      "profile_key": "74950f186eaeb0c5110b82d3",
-     "points": 10,
+     "points": 9,
+     "gross": 10,
      "games": 8,
      "counted": 4,
      "roll": 206
@@ -5130,17 +5131,17 @@
  "all_time": [
   {
    "points": 137,
-   "days": 17,
-   "wins": 3,
-   "name": "DattBoxx",
-   "profile_key": "74950f186eaeb0c5110b82d3"
-  },
-  {
-   "points": 137,
    "days": 16,
    "wins": 5,
    "name": "God",
    "profile_key": "3d26f99cc9c377b12748e505"
+  },
+  {
+   "points": 136,
+   "days": 17,
+   "wins": 3,
+   "name": "DattBoxx",
+   "profile_key": "74950f186eaeb0c5110b82d3"
   },
   {
    "points": 125,
@@ -5151,7 +5152,7 @@
   },
   {
    "points": 117,
-   "days": 14,
+   "days": 15,
    "wins": 4,
    "name": "BigTurkey18",
    "profile_key": "22adae45a088922f9730f7e0"
@@ -5314,7 +5315,7 @@
     },
     {
      "date": "2026-12-25",
-     "points": 10,
+     "points": 9,
      "place": 1,
      "games": 8,
      "roll": 206,
@@ -6312,6 +6313,15 @@
      "roll": 80,
      "finalized": false,
      "win": false
+    },
+    {
+     "date": "2026-12-26",
+     "points": 0,
+     "place": 1,
+     "games": 1,
+     "roll": null,
+     "finalized": false,
+     "win": false
     }
    ],
    "games": {
@@ -6332,11 +6342,11 @@
      "best": "903"
     },
     "krillion": {
-     "played": 13,
-     "firsts": 3,
+     "played": 14,
+     "firsts": 4,
      "wins": 3,
      "points": 17,
-     "place_sum": 40,
+     "place_sum": 41,
      "best": "380"
     },
     "minute_cryptic": {

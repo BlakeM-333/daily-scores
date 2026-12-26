@@ -6961,5 +6961,16 @@
   "rank_key2": 0,
   "display": "1,880",
   "created_at": "2026-12-26T05:09:08.146000+00:00"
+ },
+ {
+  "message_id": "1586258756965109883",
+  "user_id": "692181004135432262",
+  "user_name": "BigTurkey18",
+  "game": "krillion",
+  "game_date": "2026-12-26",
+  "rank_key": -255,
+  "rank_key2": 0,
+  "display": "255",
+  "created_at": "2026-12-26T05:45:58.923000+00:00"
  }
 ]
