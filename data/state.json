@@ -117,7 +117,9 @@
   },
   "2026-12-26": {
    "status": "provisional",
-   "rolls": {}
+   "rolls": {
+    "d45242a7ccd6dc47ee58eba1": 298
+   }
   }
  },
  "taunt_costs": {
