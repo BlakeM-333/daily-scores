@@ -29,7 +29,7 @@
      "name": "bettergod",
      "profile_key": "d45242a7ccd6dc47ee58eba1",
      "points": 9,
-     "games": 5,
+     "games": 6,
      "counted": 4,
      "roll": 298
     },
@@ -37,7 +37,7 @@
      "place": 2,
      "name": "BigTurkey18",
      "profile_key": "22adae45a088922f9730f7e0",
-     "points": 7,
+     "points": 8,
      "games": 9,
      "counted": 4,
      "roll": 383
@@ -46,7 +46,7 @@
      "place": 3,
      "name": "badgerjahr",
      "profile_key": "a84bb342064bf9ef07fe5520",
-     "points": 7,
+     "points": 8,
      "games": 7,
      "counted": 4,
      "roll": null
@@ -78,14 +78,21 @@
       "name": "BigTurkey18",
       "profile_key": "22adae45a088922f9730f7e0",
       "score": "2/6",
-      "points": 3
+      "points": 4
      },
      {
       "place": 2,
       "name": "badgerjahr",
       "profile_key": "a84bb342064bf9ef07fe5520",
       "score": "3/6",
-      "points": 2
+      "points": 3
+     },
+     {
+      "place": 3,
+      "name": "bettergod",
+      "profile_key": "d45242a7ccd6dc47ee58eba1",
+      "score": "4/6",
+      "points": 0
      },
      {
       "place": 3,
@@ -5113,14 +5120,14 @@
    "profile_key": "3d26f99cc9c377b12748e505"
   },
   {
-   "points": 132,
+   "points": 133,
    "days": 17,
    "wins": 1,
    "name": "badgerjahr",
    "profile_key": "a84bb342064bf9ef07fe5520"
   },
   {
-   "points": 124,
+   "points": 125,
    "days": 15,
    "wins": 4,
    "name": "BigTurkey18",
@@ -5589,7 +5596,7 @@
     },
     {
      "date": "2026-12-26",
-     "points": 7,
+     "points": 8,
      "place": 3,
      "games": 7,
      "roll": null,
@@ -5602,7 +5609,7 @@
      "played": 15,
      "firsts": 1,
      "wins": 1,
-     "points": 9,
+     "points": 10,
      "place_sum": 39,
      "best": "3/6"
     },
@@ -6077,7 +6084,7 @@
      "date": "2026-12-26",
      "points": 9,
      "place": 1,
-     "games": 5,
+     "games": 6,
      "roll": 298,
      "finalized": false,
      "win": false
@@ -6085,11 +6092,11 @@
    ],
    "games": {
     "wordle": {
-     "played": 6,
+     "played": 7,
      "firsts": 2,
      "wins": 2,
      "points": 6,
-     "place_sum": 14,
+     "place_sum": 17,
      "best": "4/6"
     },
     "maptap": {
@@ -6321,7 +6328,7 @@
     },
     {
      "date": "2026-12-26",
-     "points": 7,
+     "points": 8,
      "place": 2,
      "games": 9,
      "roll": 383,
@@ -6334,7 +6341,7 @@
      "played": 15,
      "firsts": 9,
      "wins": 9,
-     "points": 25,
+     "points": 26,
      "place_sum": 27,
      "best": "2/6"
     },
