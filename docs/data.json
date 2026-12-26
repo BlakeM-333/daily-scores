@@ -26,6 +26,15 @@
    "overall": [
     {
      "place": 1,
+     "name": "BigTurkey18",
+     "profile_key": "22adae45a088922f9730f7e0",
+     "points": 6,
+     "games": 5,
+     "counted": 4,
+     "roll": 80
+    },
+    {
+     "place": 2,
      "name": "badgerjahr",
      "profile_key": "a84bb342064bf9ef07fe5520",
      "points": 6,
@@ -34,7 +43,7 @@
      "roll": null
     },
     {
-     "place": 2,
+     "place": 3,
      "name": "DattBoxx",
      "profile_key": "74950f186eaeb0c5110b82d3",
      "points": 5,
@@ -43,29 +52,20 @@
      "roll": 206
     },
     {
-     "place": 3,
-     "name": "BigTurkey18",
-     "profile_key": "22adae45a088922f9730f7e0",
+     "place": 4,
+     "name": "bettergod",
+     "profile_key": "d45242a7ccd6dc47ee58eba1",
      "points": 4,
      "games": 3,
      "counted": 3,
      "roll": null
     },
     {
-     "place": 4,
-     "name": "bettergod",
-     "profile_key": "d45242a7ccd6dc47ee58eba1",
-     "points": 2,
-     "games": 1,
-     "counted": 1,
-     "roll": null
-    },
-    {
      "place": 5,
      "name": "God",
      "profile_key": "3d26f99cc9c377b12748e505",
-     "points": 0,
-     "games": 7,
+     "points": 3,
+     "games": 9,
      "counted": 4,
      "roll": 377
     }
@@ -135,6 +135,13 @@
     "krillion": [
      {
       "place": 1,
+      "name": "God",
+      "profile_key": "3d26f99cc9c377b12748e505",
+      "score": "335",
+      "points": 1
+     },
+     {
+      "place": 2,
       "name": "DattBoxx",
       "profile_key": "74950f186eaeb0c5110b82d3",
       "score": "265",
@@ -154,6 +161,29 @@
       "name": "God",
       "profile_key": "3d26f99cc9c377b12748e505",
       "score": "2,900",
+      "points": 0
+     }
+    ],
+    "daily_tens": [
+     {
+      "place": 1,
+      "name": "God",
+      "profile_key": "3d26f99cc9c377b12748e505",
+      "score": "5/10",
+      "points": 2
+     },
+     {
+      "place": 2,
+      "name": "bettergod",
+      "profile_key": "d45242a7ccd6dc47ee58eba1",
+      "score": "4/10",
+      "points": 1
+     },
+     {
+      "place": 3,
+      "name": "BigTurkey18",
+      "profile_key": "22adae45a088922f9730f7e0",
+      "score": "2/10",
       "points": 0
      }
     ],
@@ -233,6 +263,20 @@
     "paintswirl": [
      {
       "place": 1,
+      "name": "BigTurkey18",
+      "profile_key": "22adae45a088922f9730f7e0",
+      "score": "251/300",
+      "points": 2
+     },
+     {
+      "place": 2,
+      "name": "bettergod",
+      "profile_key": "d45242a7ccd6dc47ee58eba1",
+      "score": "249/300",
+      "points": 1
+     },
+     {
+      "place": 3,
       "name": "God",
       "profile_key": "3d26f99cc9c377b12748e505",
       "score": "233/300",
@@ -5029,18 +5073,18 @@
  },
  "all_time": [
   {
+   "points": 135,
+   "days": 16,
+   "wins": 5,
+   "name": "God",
+   "profile_key": "3d26f99cc9c377b12748e505"
+  },
+  {
    "points": 132,
    "days": 17,
    "wins": 3,
    "name": "DattBoxx",
    "profile_key": "74950f186eaeb0c5110b82d3"
-  },
-  {
-   "points": 132,
-   "days": 16,
-   "wins": 5,
-   "name": "God",
-   "profile_key": "3d26f99cc9c377b12748e505"
   },
   {
    "points": 124,
@@ -5050,14 +5094,14 @@
    "profile_key": "a84bb342064bf9ef07fe5520"
   },
   {
-   "points": 112,
+   "points": 114,
    "days": 14,
    "wins": 4,
    "name": "BigTurkey18",
    "profile_key": "22adae45a088922f9730f7e0"
   },
   {
-   "points": 107,
+   "points": 109,
    "days": 14,
    "wins": 3,
    "name": "bettergod",
@@ -5215,7 +5259,7 @@
     {
      "date": "2026-12-25",
      "points": 5,
-     "place": 2,
+     "place": 3,
      "games": 4,
      "roll": 206,
      "finalized": false,
@@ -5249,10 +5293,10 @@
     },
     "krillion": {
      "played": 14,
-     "firsts": 6,
+     "firsts": 5,
      "wins": 5,
      "points": 28,
-     "place_sum": 29,
+     "place_sum": 30,
      "best": "415"
     },
     "draw_the_plot": {
@@ -5502,7 +5546,7 @@
     {
      "date": "2026-12-25",
      "points": 6,
-     "place": 1,
+     "place": 2,
      "games": 6,
      "roll": null,
      "finalized": false,
@@ -5756,9 +5800,9 @@
     },
     {
      "date": "2026-12-25",
-     "points": 0,
+     "points": 3,
      "place": 5,
-     "games": 7,
+     "games": 9,
      "roll": 377,
      "finalized": false,
      "win": false
@@ -5798,19 +5842,19 @@
      "best": "3,942"
     },
     "daily_tens": {
-     "played": 15,
-     "firsts": 10,
-     "wins": 9,
-     "points": 33,
-     "place_sum": 21,
+     "played": 16,
+     "firsts": 11,
+     "wins": 10,
+     "points": 35,
+     "place_sum": 22,
      "best": "10/10"
     },
     "krillion": {
-     "played": 14,
-     "firsts": 0,
-     "wins": 0,
-     "points": 18,
-     "place_sum": 44,
+     "played": 15,
+     "firsts": 1,
+     "wins": 1,
+     "points": 19,
+     "place_sum": 45,
      "best": "355"
     },
     "quizl": {
@@ -5839,10 +5883,10 @@
     },
     "paintswirl": {
      "played": 3,
-     "firsts": 2,
+     "firsts": 1,
      "wins": 1,
      "points": 3,
-     "place_sum": 6,
+     "place_sum": 8,
      "best": "233/300"
     }
    }
@@ -5969,9 +6013,9 @@
     },
     {
      "date": "2026-12-25",
-     "points": 2,
+     "points": 4,
      "place": 4,
-     "games": 1,
+     "games": 3,
      "roll": null,
      "finalized": false,
      "win": false
@@ -6019,11 +6063,11 @@
      "best": "3,893"
     },
     "daily_tens": {
-     "played": 12,
+     "played": 13,
      "firsts": 5,
      "wins": 4,
-     "points": 14,
-     "place_sum": 27,
+     "points": 15,
+     "place_sum": 29,
      "best": "10/10"
     },
     "tightrope": {
@@ -6075,11 +6119,11 @@
      "best": "1/6"
     },
     "paintswirl": {
-     "played": 3,
+     "played": 4,
      "firsts": 1,
      "wins": 1,
-     "points": 4,
-     "place_sum": 7,
+     "points": 5,
+     "place_sum": 9,
      "best": "260/300"
     }
    }
@@ -6206,10 +6250,10 @@
     },
     {
      "date": "2026-12-25",
-     "points": 4,
-     "place": 3,
-     "games": 3,
-     "roll": null,
+     "points": 6,
+     "place": 1,
+     "games": 5,
+     "roll": 80,
      "finalized": false,
      "win": false
     }
@@ -6256,11 +6300,11 @@
      "best": "4,269"
     },
     "daily_tens": {
-     "played": 13,
+     "played": 14,
      "firsts": 2,
      "wins": 1,
      "points": 15,
-     "place_sum": 36,
+     "place_sum": 39,
      "best": "10/10"
     },
     "quizl": {
@@ -6344,12 +6388,12 @@
      "best": "11,373"
     },
     "paintswirl": {
-     "played": 6,
-     "firsts": 2,
-     "wins": 1,
-     "points": 5,
-     "place_sum": 12,
-     "best": "229/300"
+     "played": 7,
+     "firsts": 3,
+     "wins": 2,
+     "points": 7,
+     "place_sum": 13,
+     "best": "251/300"
     }
    }
   }
@@ -6465,7 +6509,8 @@
    "status": "provisional",
    "rolls": {
     "74950f186eaeb0c5110b82d3": 206,
-    "3d26f99cc9c377b12748e505": 377
+    "3d26f99cc9c377b12748e505": 377,
+    "22adae45a088922f9730f7e0": 80
    }
   }
  }
