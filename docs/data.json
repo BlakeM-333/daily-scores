@@ -28,7 +28,7 @@
      "place": 1,
      "name": "badgerjahr",
      "profile_key": "a84bb342064bf9ef07fe5520",
-     "points": 5,
+     "points": 6,
      "games": 6,
      "counted": 4,
      "roll": null
@@ -37,22 +37,31 @@
      "place": 2,
      "name": "DattBoxx",
      "profile_key": "74950f186eaeb0c5110b82d3",
-     "points": 4,
+     "points": 5,
      "games": 4,
      "counted": 4,
      "roll": 206
     },
     {
      "place": 3,
+     "name": "BigTurkey18",
+     "profile_key": "22adae45a088922f9730f7e0",
+     "points": 4,
+     "games": 3,
+     "counted": 3,
+     "roll": null
+    },
+    {
+     "place": 4,
      "name": "bettergod",
      "profile_key": "d45242a7ccd6dc47ee58eba1",
-     "points": 1,
+     "points": 2,
      "games": 1,
      "counted": 1,
      "roll": null
     },
     {
-     "place": 4,
+     "place": 5,
      "name": "God",
      "profile_key": "3d26f99cc9c377b12748e505",
      "points": 0,
@@ -66,13 +75,20 @@
     "wordle": [
      {
       "place": 1,
+      "name": "BigTurkey18",
+      "profile_key": "22adae45a088922f9730f7e0",
+      "score": "3/6",
+      "points": 2
+     },
+     {
+      "place": 2,
       "name": "badgerjahr",
       "profile_key": "a84bb342064bf9ef07fe5520",
       "score": "4/6",
       "points": 1
      },
      {
-      "place": 2,
+      "place": 3,
       "name": "God",
       "profile_key": "3d26f99cc9c377b12748e505",
       "score": "5/6",
@@ -85,24 +101,31 @@
       "name": "DattBoxx",
       "profile_key": "74950f186eaeb0c5110b82d3",
       "score": "751",
-      "points": 3
+      "points": 4
      },
      {
       "place": 2,
       "name": "badgerjahr",
       "profile_key": "a84bb342064bf9ef07fe5520",
       "score": "703",
-      "points": 2
+      "points": 3
      },
      {
       "place": 3,
       "name": "bettergod",
       "profile_key": "d45242a7ccd6dc47ee58eba1",
       "score": "699",
-      "points": 1
+      "points": 2
      },
      {
       "place": 4,
+      "name": "BigTurkey18",
+      "profile_key": "22adae45a088922f9730f7e0",
+      "score": "674",
+      "points": 1
+     },
+     {
+      "place": 5,
       "name": "God",
       "profile_key": "3d26f99cc9c377b12748e505",
       "score": "637",
@@ -194,6 +217,13 @@
     "shrimply_countries": [
      {
       "place": 1,
+      "name": "BigTurkey18",
+      "profile_key": "22adae45a088922f9730f7e0",
+      "score": "4/6",
+      "points": 1
+     },
+     {
+      "place": 2,
       "name": "badgerjahr",
       "profile_key": "a84bb342064bf9ef07fe5520",
       "score": "5/6",
@@ -5000,34 +5030,34 @@
  "all_time": [
   {
    "points": 132,
-   "days": 16,
-   "wins": 5,
-   "name": "God",
-   "profile_key": "3d26f99cc9c377b12748e505"
-  },
-  {
-   "points": 131,
    "days": 17,
    "wins": 3,
    "name": "DattBoxx",
    "profile_key": "74950f186eaeb0c5110b82d3"
   },
   {
-   "points": 123,
+   "points": 132,
+   "days": 16,
+   "wins": 5,
+   "name": "God",
+   "profile_key": "3d26f99cc9c377b12748e505"
+  },
+  {
+   "points": 124,
    "days": 16,
    "wins": 1,
    "name": "badgerjahr",
    "profile_key": "a84bb342064bf9ef07fe5520"
   },
   {
-   "points": 108,
-   "days": 13,
+   "points": 112,
+   "days": 14,
    "wins": 4,
    "name": "BigTurkey18",
    "profile_key": "22adae45a088922f9730f7e0"
   },
   {
-   "points": 106,
+   "points": 107,
    "days": 14,
    "wins": 3,
    "name": "bettergod",
@@ -5184,7 +5214,7 @@
     },
     {
      "date": "2026-12-25",
-     "points": 4,
+     "points": 5,
      "place": 2,
      "games": 4,
      "roll": 206,
@@ -5205,7 +5235,7 @@
      "played": 16,
      "firsts": 6,
      "wins": 5,
-     "points": 35,
+     "points": 36,
      "place_sum": 35,
      "best": "926"
     },
@@ -5471,7 +5501,7 @@
     },
     {
      "date": "2026-12-25",
-     "points": 5,
+     "points": 6,
      "place": 1,
      "games": 6,
      "roll": null,
@@ -5482,17 +5512,17 @@
    "games": {
     "wordle": {
      "played": 14,
-     "firsts": 2,
-     "wins": 2,
+     "firsts": 1,
+     "wins": 1,
      "points": 7,
-     "place_sum": 36,
+     "place_sum": 37,
      "best": "4/6"
     },
     "maptap": {
      "played": 16,
      "firsts": 4,
      "wins": 4,
-     "points": 32,
+     "points": 33,
      "place_sum": 42,
      "best": "914"
     },
@@ -5570,10 +5600,10 @@
     },
     "shrimply_countries": {
      "played": 6,
-     "firsts": 4,
+     "firsts": 3,
      "wins": 3,
      "points": 8,
-     "place_sum": 8,
+     "place_sum": 9,
      "best": "2/6"
     },
     "paintswirl": {
@@ -5727,7 +5757,7 @@
     {
      "date": "2026-12-25",
      "points": 0,
-     "place": 4,
+     "place": 5,
      "games": 7,
      "roll": 377,
      "finalized": false,
@@ -5740,7 +5770,7 @@
      "firsts": 7,
      "wins": 7,
      "points": 19,
-     "place_sum": 23,
+     "place_sum": 24,
      "best": "3/6"
     },
     "maptap": {
@@ -5748,7 +5778,7 @@
      "firsts": 3,
      "wins": 3,
      "points": 23,
-     "place_sum": 50,
+     "place_sum": 51,
      "best": "926"
     },
     "minute_cryptic": {
@@ -5939,8 +5969,8 @@
     },
     {
      "date": "2026-12-25",
-     "points": 1,
-     "place": 3,
+     "points": 2,
+     "place": 4,
      "games": 1,
      "roll": null,
      "finalized": false,
@@ -5960,7 +5990,7 @@
      "played": 14,
      "firsts": 2,
      "wins": 2,
-     "points": 20,
+     "points": 21,
      "place_sum": 46,
      "best": "928"
     },
@@ -6173,23 +6203,32 @@
      "roll": 330,
      "finalized": true,
      "win": true
+    },
+    {
+     "date": "2026-12-25",
+     "points": 4,
+     "place": 3,
+     "games": 3,
+     "roll": null,
+     "finalized": false,
+     "win": false
     }
    ],
    "games": {
     "wordle": {
-     "played": 13,
-     "firsts": 7,
-     "wins": 7,
-     "points": 19,
-     "place_sum": 25,
+     "played": 14,
+     "firsts": 8,
+     "wins": 8,
+     "points": 21,
+     "place_sum": 26,
      "best": "3/6"
     },
     "maptap": {
-     "played": 13,
+     "played": 14,
      "firsts": 2,
      "wins": 2,
-     "points": 25,
-     "place_sum": 37,
+     "points": 26,
+     "place_sum": 41,
      "best": "903"
     },
     "krillion": {
@@ -6281,11 +6320,11 @@
      "best": "8/8"
     },
     "shrimply_countries": {
-     "played": 7,
-     "firsts": 1,
-     "wins": 1,
-     "points": 2,
-     "place_sum": 16,
+     "played": 8,
+     "firsts": 2,
+     "wins": 2,
+     "points": 3,
+     "place_sum": 17,
      "best": "4/6"
     },
     "grey_is_odd": {
