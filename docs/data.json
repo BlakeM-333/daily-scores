@@ -26,21 +26,21 @@
    "overall": [
     {
      "place": 1,
+     "name": "BigTurkey18",
+     "profile_key": "22adae45a088922f9730f7e0",
+     "points": 9,
+     "games": 10,
+     "counted": 4,
+     "roll": 383
+    },
+    {
+     "place": 2,
      "name": "bettergod",
      "profile_key": "d45242a7ccd6dc47ee58eba1",
      "points": 9,
      "games": 6,
      "counted": 4,
      "roll": 298
-    },
-    {
-     "place": 2,
-     "name": "BigTurkey18",
-     "profile_key": "22adae45a088922f9730f7e0",
-     "points": 8,
-     "games": 9,
-     "counted": 4,
-     "roll": 383
     },
     {
      "place": 3,
@@ -151,13 +151,20 @@
     "draw_the_plot": [
      {
       "place": 1,
+      "name": "BigTurkey18",
+      "profile_key": "22adae45a088922f9730f7e0",
+      "score": "3,437",
+      "points": 2
+     },
+     {
+      "place": 2,
       "name": "badgerjahr",
       "profile_key": "a84bb342064bf9ef07fe5520",
       "score": "3,048",
       "points": 1
      },
      {
-      "place": 2,
+      "place": 3,
       "name": "God",
       "profile_key": "3d26f99cc9c377b12748e505",
       "score": "2,596",
@@ -5127,7 +5134,7 @@
    "profile_key": "a84bb342064bf9ef07fe5520"
   },
   {
-   "points": 125,
+   "points": 126,
    "days": 15,
    "wins": 4,
    "name": "BigTurkey18",
@@ -5631,10 +5638,10 @@
     },
     "draw_the_plot": {
      "played": 10,
-     "firsts": 3,
-     "wins": 3,
+     "firsts": 2,
+     "wins": 2,
      "points": 10,
-     "place_sum": 27,
+     "place_sum": 28,
      "best": "3,782"
     },
     "daily_tens": {
@@ -5898,7 +5905,7 @@
      "firsts": 5,
      "wins": 5,
      "points": 16,
-     "place_sum": 41,
+     "place_sum": 42,
      "best": "3,942"
     },
     "daily_tens": {
@@ -6083,7 +6090,7 @@
     {
      "date": "2026-12-26",
      "points": 9,
-     "place": 1,
+     "place": 2,
      "games": 6,
      "roll": 298,
      "finalized": false,
@@ -6328,9 +6335,9 @@
     },
     {
      "date": "2026-12-26",
-     "points": 8,
-     "place": 2,
-     "games": 9,
+     "points": 9,
+     "place": 1,
+     "games": 10,
      "roll": 383,
      "finalized": false,
      "win": false
@@ -6370,11 +6377,11 @@
      "best": "0 hints (-1)"
     },
     "draw_the_plot": {
-     "played": 13,
-     "firsts": 2,
-     "wins": 2,
-     "points": 13,
-     "place_sum": 31,
+     "played": 14,
+     "firsts": 3,
+     "wins": 3,
+     "points": 15,
+     "place_sum": 32,
      "best": "4,269"
     },
     "daily_tens": {
