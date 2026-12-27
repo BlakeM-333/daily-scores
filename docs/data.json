@@ -29,8 +29,8 @@
      "name": "DattBoxx",
      "profile_key": "74950f186eaeb0c5110b82d3",
      "points": 1,
-     "games": 1,
-     "counted": 1,
+     "games": 2,
+     "counted": 2,
      "roll": null
     },
     {
@@ -38,7 +38,7 @@
      "name": "badgerjahr",
      "profile_key": "a84bb342064bf9ef07fe5520",
      "points": 0,
-     "games": 4,
+     "games": 8,
      "counted": 4,
      "roll": null
     }
@@ -61,6 +61,24 @@
       "points": 0
      }
     ],
+    "maptap": [
+     {
+      "place": 1,
+      "name": "badgerjahr",
+      "profile_key": "a84bb342064bf9ef07fe5520",
+      "score": "647",
+      "points": 0
+     }
+    ],
+    "krillion": [
+     {
+      "place": 1,
+      "name": "badgerjahr",
+      "profile_key": "a84bb342064bf9ef07fe5520",
+      "score": "180",
+      "points": 0
+     }
+    ],
     "quizl": [
      {
       "place": 1,
@@ -79,12 +97,39 @@
       "points": 0
      }
     ],
+    "nyt_mini": [
+     {
+      "place": 1,
+      "name": "DattBoxx",
+      "profile_key": "74950f186eaeb0c5110b82d3",
+      "score": "1:51",
+      "points": 0
+     }
+    ],
     "kabloom": [
      {
       "place": 1,
       "name": "badgerjahr",
       "profile_key": "a84bb342064bf9ef07fe5520",
       "score": "8/8",
+      "points": 0
+     }
+    ],
+    "shrimply_countries": [
+     {
+      "place": 1,
+      "name": "badgerjahr",
+      "profile_key": "a84bb342064bf9ef07fe5520",
+      "score": "4/6",
+      "points": 0
+     }
+    ],
+    "paintswirl": [
+     {
+      "place": 1,
+      "name": "badgerjahr",
+      "profile_key": "a84bb342064bf9ef07fe5520",
+      "score": "272/300",
       "points": 0
      }
     ]
@@ -5106,7 +5151,7 @@
      "date": "2026-12-27",
      "points": 1,
      "place": 1,
-     "games": 1,
+     "games": 2,
      "roll": null,
      "finalized": false,
      "win": false
@@ -5210,11 +5255,11 @@
      "best": "4:46"
     },
     "nyt_mini": {
-     "played": 5,
-     "firsts": 3,
+     "played": 6,
+     "firsts": 4,
      "wins": 1,
      "points": 1,
-     "place_sum": 7,
+     "place_sum": 8,
      "best": "0:48"
     },
     "kabloom": {
@@ -5411,7 +5456,7 @@
      "date": "2026-12-27",
      "points": 0,
      "place": 2,
-     "games": 4,
+     "games": 8,
      "roll": null,
      "finalized": false,
      "win": false
@@ -5427,11 +5472,11 @@
      "best": "3/6"
     },
     "maptap": {
-     "played": 16,
-     "firsts": 4,
+     "played": 17,
+     "firsts": 5,
      "wins": 4,
      "points": 33,
-     "place_sum": 42,
+     "place_sum": 43,
      "best": "914"
     },
     "minute_cryptic": {
@@ -5475,11 +5520,11 @@
      "best": "2,090"
     },
     "krillion": {
-     "played": 12,
-     "firsts": 2,
+     "played": 13,
+     "firsts": 3,
      "wins": 2,
      "points": 13,
-     "place_sum": 41,
+     "place_sum": 42,
      "best": "370"
     },
     "grey_is_odd": {
@@ -5507,20 +5552,20 @@
      "best": "8/8"
     },
     "shrimply_countries": {
-     "played": 7,
-     "firsts": 3,
+     "played": 8,
+     "firsts": 4,
      "wins": 3,
      "points": 8,
-     "place_sum": 12,
+     "place_sum": 13,
      "best": "2/6"
     },
     "paintswirl": {
-     "played": 4,
-     "firsts": 2,
+     "played": 5,
+     "firsts": 3,
      "wins": 2,
      "points": 5,
-     "place_sum": 9,
-     "best": "246/300"
+     "place_sum": 10,
+     "best": "272/300"
     }
    }
   },
