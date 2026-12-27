@@ -56,7 +56,7 @@
      "name": "God",
      "profile_key": "3d26f99cc9c377b12748e505",
      "points": 3,
-     "games": 7,
+     "games": 8,
      "counted": 4,
      "roll": 109
     },
@@ -244,6 +244,15 @@
       "name": "God",
       "profile_key": "3d26f99cc9c377b12748e505",
       "score": "980",
+      "points": 0
+     }
+    ],
+    "connections": [
+     {
+      "place": 1,
+      "name": "God",
+      "profile_key": "3d26f99cc9c377b12748e505",
+      "score": "Perfect",
       "points": 0
      }
     ],
@@ -5869,7 +5878,7 @@
      "date": "2026-12-26",
      "points": 3,
      "place": 4,
-     "games": 7,
+     "games": 8,
      "roll": 109,
      "finalized": false,
      "win": false
@@ -5941,11 +5950,11 @@
      "best": "2,020"
     },
     "connections": {
-     "played": 3,
-     "firsts": 1,
+     "played": 4,
+     "firsts": 2,
      "wins": 1,
      "points": 3,
-     "place_sum": 5,
+     "place_sum": 6,
      "best": "Perfect"
     },
     "paintswirl": {
