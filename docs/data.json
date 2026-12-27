@@ -47,7 +47,7 @@
      "name": "bettergod",
      "profile_key": "d45242a7ccd6dc47ee58eba1",
      "points": 0,
-     "games": 4,
+     "games": 5,
      "counted": 4,
      "roll": 55
     }
@@ -119,6 +119,15 @@
       "name": "badgerjahr",
       "profile_key": "a84bb342064bf9ef07fe5520",
       "score": "670",
+      "points": 0
+     }
+    ],
+    "connections": [
+     {
+      "place": 1,
+      "name": "bettergod",
+      "profile_key": "d45242a7ccd6dc47ee58eba1",
+      "score": "Perfect",
       "points": 0
      }
     ],
@@ -5990,7 +5999,7 @@
      "date": "2026-12-27",
      "points": 0,
      "place": 3,
-     "games": 4,
+     "games": 5,
      "roll": 55,
      "finalized": false,
      "win": false
@@ -6078,11 +6087,11 @@
      "best": "0 hints"
     },
     "connections": {
-     "played": 6,
-     "firsts": 3,
+     "played": 7,
+     "firsts": 4,
      "wins": 3,
      "points": 7,
-     "place_sum": 10,
+     "place_sum": 11,
      "best": "Perfect"
     },
     "shrimply_countries": {
