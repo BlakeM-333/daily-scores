@@ -20,8 +20,13 @@
   "shrimply_countries": "Shrimply Countries",
   "paintswirl": "PaintSwirl"
  },
- "today": "2026-12-26",
+ "today": "2026-12-27",
  "days": {
+  "2026-12-27": {
+   "overall": [],
+   "roll_status": "provisional",
+   "games": {}
+  },
   "2026-12-26": {
    "overall": [
     {
@@ -70,7 +75,7 @@
      "roll": null
     }
    ],
-   "roll_status": "provisional",
+   "roll_status": "final",
    "games": {
     "wordle": [
      {
@@ -4829,295 +4834,6 @@
      }
     ]
    }
-  },
-  "2026-12-13": {
-   "overall": [
-    {
-     "place": 1,
-     "name": "God",
-     "profile_key": "3d26f99cc9c377b12748e505",
-     "points": 11,
-     "games": 6,
-     "counted": 4,
-     "roll": 256
-    },
-    {
-     "place": 2,
-     "name": "DattBoxx",
-     "profile_key": "74950f186eaeb0c5110b82d3",
-     "points": 8,
-     "games": 6,
-     "counted": 4,
-     "roll": 119
-    },
-    {
-     "place": 3,
-     "name": "badgerjahr",
-     "profile_key": "a84bb342064bf9ef07fe5520",
-     "points": 8,
-     "games": 3,
-     "counted": 3,
-     "roll": null
-    },
-    {
-     "place": 4,
-     "name": "BigTurkey18",
-     "profile_key": "22adae45a088922f9730f7e0",
-     "points": 7,
-     "games": 10,
-     "counted": 4,
-     "roll": 159
-    },
-    {
-     "place": 5,
-     "name": "bettergod",
-     "profile_key": "d45242a7ccd6dc47ee58eba1",
-     "points": 4,
-     "games": 6,
-     "counted": 4,
-     "roll": 199
-    }
-   ],
-   "roll_status": "final",
-   "games": {
-    "wordle": [
-     {
-      "place": 1,
-      "name": "BigTurkey18",
-      "profile_key": "22adae45a088922f9730f7e0",
-      "score": "3/6",
-      "points": 4
-     },
-     {
-      "place": 2,
-      "name": "badgerjahr",
-      "profile_key": "a84bb342064bf9ef07fe5520",
-      "score": "5/6",
-      "points": 2
-     },
-     {
-      "place": 2,
-      "name": "God",
-      "profile_key": "3d26f99cc9c377b12748e505",
-      "score": "5/6",
-      "points": 2
-     },
-     {
-      "place": 4,
-      "name": "DattBoxx",
-      "profile_key": "74950f186eaeb0c5110b82d3",
-      "score": "6/6*",
-      "points": 1
-     },
-     {
-      "place": 5,
-      "name": "bettergod",
-      "profile_key": "d45242a7ccd6dc47ee58eba1",
-      "score": "6/6",
-      "points": 0
-     }
-    ],
-    "maptap": [
-     {
-      "place": 1,
-      "name": "badgerjahr",
-      "profile_key": "a84bb342064bf9ef07fe5520",
-      "score": "878",
-      "points": 4
-     },
-     {
-      "place": 2,
-      "name": "BigTurkey18",
-      "profile_key": "22adae45a088922f9730f7e0",
-      "score": "874",
-      "points": 3
-     },
-     {
-      "place": 3,
-      "name": "God",
-      "profile_key": "3d26f99cc9c377b12748e505",
-      "score": "864",
-      "points": 2
-     },
-     {
-      "place": 4,
-      "name": "bettergod",
-      "profile_key": "d45242a7ccd6dc47ee58eba1",
-      "score": "805",
-      "points": 1
-     },
-     {
-      "place": 5,
-      "name": "DattBoxx",
-      "profile_key": "74950f186eaeb0c5110b82d3",
-      "score": "649",
-      "points": 0
-     }
-    ],
-    "krillion": [
-     {
-      "place": 1,
-      "name": "DattBoxx",
-      "profile_key": "74950f186eaeb0c5110b82d3",
-      "score": "415",
-      "points": 3
-     },
-     {
-      "place": 2,
-      "name": "God",
-      "profile_key": "3d26f99cc9c377b12748e505",
-      "score": "355",
-      "points": 2
-     },
-     {
-      "place": 3,
-      "name": "bettergod",
-      "profile_key": "d45242a7ccd6dc47ee58eba1",
-      "score": "275",
-      "points": 1
-     },
-     {
-      "place": 4,
-      "name": "BigTurkey18",
-      "profile_key": "22adae45a088922f9730f7e0",
-      "score": "200",
-      "points": 0
-     }
-    ],
-    "draw_the_plot": [
-     {
-      "place": 1,
-      "name": "God",
-      "profile_key": "3d26f99cc9c377b12748e505",
-      "score": "3,942",
-      "points": 1
-     },
-     {
-      "place": 2,
-      "name": "BigTurkey18",
-      "profile_key": "22adae45a088922f9730f7e0",
-      "score": "3,590",
-      "points": 0
-     }
-    ],
-    "daily_tens": [
-     {
-      "place": 1,
-      "name": "God",
-      "profile_key": "3d26f99cc9c377b12748e505",
-      "score": "4/10",
-      "points": 4
-     },
-     {
-      "place": 2,
-      "name": "badgerjahr",
-      "profile_key": "a84bb342064bf9ef07fe5520",
-      "score": "3/10",
-      "points": 2
-     },
-     {
-      "place": 2,
-      "name": "DattBoxx",
-      "profile_key": "74950f186eaeb0c5110b82d3",
-      "score": "3/10",
-      "points": 2
-     },
-     {
-      "place": 4,
-      "name": "bettergod",
-      "profile_key": "d45242a7ccd6dc47ee58eba1",
-      "score": "2/10",
-      "points": 0
-     },
-     {
-      "place": 4,
-      "name": "BigTurkey18",
-      "profile_key": "22adae45a088922f9730f7e0",
-      "score": "2/10",
-      "points": 0
-     }
-    ],
-    "quizl": [
-     {
-      "place": 1,
-      "name": "bettergod",
-      "profile_key": "d45242a7ccd6dc47ee58eba1",
-      "score": "2/5",
-      "points": 1
-     },
-     {
-      "place": 2,
-      "name": "BigTurkey18",
-      "profile_key": "22adae45a088922f9730f7e0",
-      "score": "1/5",
-      "points": 0
-     }
-    ],
-    "tightrope": [
-     {
-      "place": 1,
-      "name": "God",
-      "profile_key": "3d26f99cc9c377b12748e505",
-      "score": "1,080",
-      "points": 3
-     },
-     {
-      "place": 2,
-      "name": "DattBoxx",
-      "profile_key": "74950f186eaeb0c5110b82d3",
-      "score": "1,040",
-      "points": 2
-     },
-     {
-      "place": 3,
-      "name": "bettergod",
-      "profile_key": "d45242a7ccd6dc47ee58eba1",
-      "score": "360",
-      "points": 1
-     },
-     {
-      "place": 4,
-      "name": "BigTurkey18",
-      "profile_key": "22adae45a088922f9730f7e0",
-      "score": "220",
-      "points": 0
-     }
-    ],
-    "strands": [
-     {
-      "place": 1,
-      "name": "DattBoxx",
-      "profile_key": "74950f186eaeb0c5110b82d3",
-      "score": "0 hints",
-      "points": 1
-     },
-     {
-      "place": 2,
-      "name": "BigTurkey18",
-      "profile_key": "22adae45a088922f9730f7e0",
-      "score": "6 hints",
-      "points": 0
-     }
-    ],
-    "connections": [
-     {
-      "place": 1,
-      "name": "BigTurkey18",
-      "profile_key": "22adae45a088922f9730f7e0",
-      "score": "2 mistakes",
-      "points": 0
-     }
-    ],
-    "nyt_mini": [
-     {
-      "place": 1,
-      "name": "BigTurkey18",
-      "profile_key": "22adae45a088922f9730f7e0",
-      "score": "2:33",
-      "points": 0
-     }
-    ]
-   }
   }
  },
  "all_time": [
@@ -5145,7 +4861,7 @@
   {
    "points": 126,
    "days": 15,
-   "wins": 4,
+   "wins": 5,
    "name": "BigTurkey18",
    "profile_key": "22adae45a088922f9730f7e0"
   },
@@ -5320,7 +5036,7 @@
      "place": 5,
      "games": 3,
      "roll": null,
-     "finalized": false,
+     "finalized": true,
      "win": false
     }
    ],
@@ -5616,7 +5332,7 @@
      "place": 3,
      "games": 7,
      "roll": null,
-     "finalized": false,
+     "finalized": true,
      "win": false
     }
    ],
@@ -5880,7 +5596,7 @@
      "place": 4,
      "games": 8,
      "roll": 109,
-     "finalized": false,
+     "finalized": true,
      "win": false
     }
    ],
@@ -6102,7 +5818,7 @@
      "place": 2,
      "games": 6,
      "roll": 298,
-     "finalized": false,
+     "finalized": true,
      "win": false
     }
    ],
@@ -6348,8 +6064,8 @@
      "place": 1,
      "games": 10,
      "roll": 383,
-     "finalized": false,
-     "win": false
+     "finalized": true,
+     "win": true
     }
    ],
    "games": {
@@ -6608,12 +6324,16 @@
    }
   },
   "2026-12-26": {
-   "status": "provisional",
+   "status": "final",
    "rolls": {
     "d45242a7ccd6dc47ee58eba1": 298,
     "22adae45a088922f9730f7e0": 383,
     "3d26f99cc9c377b12748e505": 109
    }
+  },
+  "2026-12-27": {
+   "status": "provisional",
+   "rolls": {}
   }
  }
 }
