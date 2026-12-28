@@ -28,7 +28,7 @@
      "place": 1,
      "name": "badgerjahr",
      "profile_key": "a84bb342064bf9ef07fe5520",
-     "points": 9,
+     "points": 11,
      "games": 8,
      "counted": 4,
      "roll": null
@@ -46,8 +46,8 @@
      "place": 3,
      "name": "DattBoxx",
      "profile_key": "74950f186eaeb0c5110b82d3",
-     "points": 4,
-     "games": 4,
+     "points": 7,
+     "games": 6,
      "counted": 4,
      "roll": 185
     },
@@ -55,7 +55,7 @@
      "place": 4,
      "name": "bettergod",
      "profile_key": "d45242a7ccd6dc47ee58eba1",
-     "points": 4,
+     "points": 5,
      "games": 5,
      "counted": 4,
      "roll": 55
@@ -259,19 +259,26 @@
       "name": "badgerjahr",
       "profile_key": "a84bb342064bf9ef07fe5520",
       "score": "4/6",
-      "points": 2
+      "points": 3
      },
      {
       "place": 2,
       "name": "bettergod",
       "profile_key": "d45242a7ccd6dc47ee58eba1",
       "score": "5/6",
-      "points": 1
+      "points": 2
      },
      {
       "place": 3,
       "name": "BigTurkey18",
       "profile_key": "22adae45a088922f9730f7e0",
+      "score": "X/6",
+      "points": 0
+     },
+     {
+      "place": 3,
+      "name": "DattBoxx",
+      "profile_key": "74950f186eaeb0c5110b82d3",
       "score": "X/6",
       "points": 0
      }
@@ -282,24 +289,31 @@
       "name": "badgerjahr",
       "profile_key": "a84bb342064bf9ef07fe5520",
       "score": "272/300",
-      "points": 3
+      "points": 4
      },
      {
       "place": 2,
+      "name": "DattBoxx",
+      "profile_key": "74950f186eaeb0c5110b82d3",
+      "score": "262/300",
+      "points": 3
+     },
+     {
+      "place": 3,
       "name": "bettergod",
       "profile_key": "d45242a7ccd6dc47ee58eba1",
       "score": "257/300",
       "points": 1
      },
      {
-      "place": 2,
+      "place": 3,
       "name": "God",
       "profile_key": "3d26f99cc9c377b12748e505",
       "score": "257/300",
       "points": 1
      },
      {
-      "place": 4,
+      "place": 5,
       "name": "BigTurkey18",
       "profile_key": "22adae45a088922f9730f7e0",
       "score": "244/300",
@@ -5126,14 +5140,14 @@
    "profile_key": "3d26f99cc9c377b12748e505"
   },
   {
-   "points": 144,
+   "points": 147,
    "days": 20,
    "wins": 4,
    "name": "DattBoxx",
    "profile_key": "74950f186eaeb0c5110b82d3"
   },
   {
-   "points": 142,
+   "points": 144,
    "days": 18,
    "wins": 1,
    "name": "badgerjahr",
@@ -5147,7 +5161,7 @@
    "profile_key": "22adae45a088922f9730f7e0"
   },
   {
-   "points": 123,
+   "points": 124,
    "days": 16,
    "wins": 3,
    "name": "bettergod",
@@ -5322,9 +5336,9 @@
     },
     {
      "date": "2026-12-27",
-     "points": 4,
+     "points": 7,
      "place": 3,
-     "games": 4,
+     "games": 6,
      "roll": 185,
      "finalized": false,
      "win": false
@@ -5453,11 +5467,11 @@
      "best": "8/8"
     },
     "shrimply_countries": {
-     "played": 4,
+     "played": 5,
      "firsts": 1,
      "wins": 1,
      "points": 2,
-     "place_sum": 9,
+     "place_sum": 12,
      "best": "2/6"
     },
     "geoguessr": {
@@ -5469,12 +5483,12 @@
      "best": "12,272"
     },
     "paintswirl": {
-     "played": 3,
+     "played": 4,
      "firsts": 0,
      "wins": 0,
-     "points": 2,
-     "place_sum": 7,
-     "best": "230/300"
+     "points": 5,
+     "place_sum": 9,
+     "best": "262/300"
     }
    }
   },
@@ -5636,7 +5650,7 @@
     },
     {
      "date": "2026-12-27",
-     "points": 9,
+     "points": 11,
      "place": 1,
      "games": 8,
      "roll": null,
@@ -5737,7 +5751,7 @@
      "played": 8,
      "firsts": 4,
      "wins": 4,
-     "points": 10,
+     "points": 11,
      "place_sum": 13,
      "best": "2/6"
     },
@@ -5745,7 +5759,7 @@
      "played": 5,
      "firsts": 3,
      "wins": 3,
-     "points": 8,
+     "points": 9,
      "place_sum": 10,
      "best": "272/300"
     }
@@ -5995,7 +6009,7 @@
      "firsts": 1,
      "wins": 1,
      "points": 6,
-     "place_sum": 12,
+     "place_sum": 13,
      "best": "257/300"
     }
    }
@@ -6140,7 +6154,7 @@
     },
     {
      "date": "2026-12-27",
-     "points": 4,
+     "points": 5,
      "place": 4,
      "games": 5,
      "roll": 55,
@@ -6241,7 +6255,7 @@
      "played": 6,
      "firsts": 4,
      "wins": 4,
-     "points": 8,
+     "points": 9,
      "place_sum": 8,
      "best": "1/6"
     },
@@ -6250,7 +6264,7 @@
      "firsts": 2,
      "wins": 2,
      "points": 9,
-     "place_sum": 12,
+     "place_sum": 13,
      "best": "260/300"
     }
    }
@@ -6537,7 +6551,7 @@
      "firsts": 3,
      "wins": 2,
      "points": 8,
-     "place_sum": 20,
+     "place_sum": 21,
      "best": "251/300"
     }
    }
