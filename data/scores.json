@@ -7896,5 +7896,60 @@
   "rank_key2": 0,
   "display": "843",
   "created_at": "2026-12-29T02:16:37.892000+00:00"
+ },
+ {
+  "message_id": "1587327086106775563",
+  "user_id": "230903441671585792",
+  "user_name": "DattBoxx",
+  "game": "maptap",
+  "game_date": "2026-12-28",
+  "rank_key": -875,
+  "rank_key2": 0,
+  "display": "875",
+  "created_at": "2026-12-29T04:31:08.439000+00:00"
+ },
+ {
+  "message_id": "1587328013144686612",
+  "user_id": "230903441671585792",
+  "user_name": "DattBoxx",
+  "game": "daily_tens",
+  "game_date": "2026-12-28",
+  "rank_key": -8,
+  "rank_key2": 0,
+  "display": "8/10",
+  "created_at": "2026-12-29T04:34:49.462000+00:00"
+ },
+ {
+  "message_id": "1587328680055803915",
+  "user_id": "230903441671585792",
+  "user_name": "DattBoxx",
+  "game": "wordle",
+  "game_date": "2026-12-28",
+  "rank_key": 4,
+  "rank_key2": 1,
+  "display": "4/6",
+  "created_at": "2026-12-29T04:37:28.466000+00:00"
+ },
+ {
+  "message_id": "1587329933997248552",
+  "user_id": "230903441671585792",
+  "user_name": "DattBoxx",
+  "game": "paintswirl",
+  "game_date": "2026-12-28",
+  "rank_key": -226,
+  "rank_key2": 0,
+  "display": "226/300",
+  "created_at": "2026-12-29T04:42:27.429000+00:00"
+ },
+ {
+  "message_id": "1587329205220151487",
+  "user_id": "230903441671585792",
+  "user_name": "DattBoxx",
+  "game": "nyt_mini",
+  "game_date": "2026-12-29",
+  "rank_key": 103,
+  "rank_key2": 0,
+  "display": "1:43",
+  "created_at": "2026-12-29T04:39:33.675000+00:00"
  }
 ]
