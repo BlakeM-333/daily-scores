@@ -35,6 +35,15 @@
     },
     {
      "place": 2,
+     "name": "badgerjahr",
+     "profile_key": "a84bb342064bf9ef07fe5520",
+     "points": 0,
+     "games": 6,
+     "counted": 4,
+     "roll": null
+    },
+    {
+     "place": 2,
      "name": "BigTurkey18",
      "profile_key": "22adae45a088922f9730f7e0",
      "points": 0,
@@ -45,6 +54,24 @@
    ],
    "roll_status": "provisional",
    "games": {
+    "wordle": [
+     {
+      "place": 1,
+      "name": "badgerjahr",
+      "profile_key": "a84bb342064bf9ef07fe5520",
+      "score": "4/6",
+      "points": 0
+     }
+    ],
+    "krillion": [
+     {
+      "place": 1,
+      "name": "badgerjahr",
+      "profile_key": "a84bb342064bf9ef07fe5520",
+      "score": "140",
+      "points": 0
+     }
+    ],
     "draw_the_plot": [
      {
       "place": 1,
@@ -61,12 +88,48 @@
       "points": 0
      }
     ],
+    "quizl": [
+     {
+      "place": 1,
+      "name": "badgerjahr",
+      "profile_key": "a84bb342064bf9ef07fe5520",
+      "score": "0/5",
+      "points": 0
+     }
+    ],
+    "tightrope": [
+     {
+      "place": 1,
+      "name": "badgerjahr",
+      "profile_key": "a84bb342064bf9ef07fe5520",
+      "score": "1,580",
+      "points": 0
+     }
+    ],
     "nyt_mini": [
      {
       "place": 1,
       "name": "DattBoxx",
       "profile_key": "74950f186eaeb0c5110b82d3",
       "score": "1:43",
+      "points": 0
+     }
+    ],
+    "kabloom": [
+     {
+      "place": 1,
+      "name": "badgerjahr",
+      "profile_key": "a84bb342064bf9ef07fe5520",
+      "score": "8/8",
+      "points": 0
+     }
+    ],
+    "paintswirl": [
+     {
+      "place": 1,
+      "name": "badgerjahr",
+      "profile_key": "a84bb342064bf9ef07fe5520",
+      "score": "220/300",
       "points": 0
      }
     ]
@@ -4655,7 +4718,7 @@
   },
   {
    "points": 152,
-   "days": 19,
+   "days": 20,
    "wins": 2,
    "name": "badgerjahr",
    "profile_key": "a84bb342064bf9ef07fe5520"
@@ -5188,15 +5251,24 @@
      "roll": null,
      "finalized": true,
      "win": false
+    },
+    {
+     "date": "2026-12-29",
+     "points": 0,
+     "place": 2,
+     "games": 6,
+     "roll": null,
+     "finalized": false,
+     "win": false
     }
    ],
    "games": {
     "wordle": {
-     "played": 17,
-     "firsts": 1,
+     "played": 18,
+     "firsts": 2,
      "wins": 1,
      "points": 10,
-     "place_sum": 43,
+     "place_sum": 44,
      "best": "3/6"
     },
     "maptap": {
@@ -5232,27 +5304,27 @@
      "best": "10/10"
     },
     "quizl": {
-     "played": 17,
-     "firsts": 10,
+     "played": 18,
+     "firsts": 11,
      "wins": 8,
      "points": 15,
-     "place_sum": 26,
+     "place_sum": 27,
      "best": "4/5"
     },
     "tightrope": {
-     "played": 18,
-     "firsts": 8,
+     "played": 19,
+     "firsts": 9,
      "wins": 8,
      "points": 32,
-     "place_sum": 33,
+     "place_sum": 34,
      "best": "2,090"
     },
     "krillion": {
-     "played": 14,
-     "firsts": 2,
+     "played": 15,
+     "firsts": 3,
      "wins": 2,
      "points": 13,
-     "place_sum": 45,
+     "place_sum": 46,
      "best": "370"
     },
     "grey_is_odd": {
@@ -5272,11 +5344,11 @@
      "best": "16,780"
     },
     "kabloom": {
-     "played": 12,
-     "firsts": 10,
+     "played": 13,
+     "firsts": 11,
      "wins": 2,
      "points": 4,
-     "place_sum": 14,
+     "place_sum": 15,
      "best": "8/8"
     },
     "shrimply_countries": {
@@ -5288,11 +5360,11 @@
      "best": "2/6"
     },
     "paintswirl": {
-     "played": 6,
-     "firsts": 4,
+     "played": 7,
+     "firsts": 5,
      "wins": 4,
      "points": 12,
-     "place_sum": 11,
+     "place_sum": 12,
      "best": "272/300"
     }
    }
