@@ -8369,5 +8369,49 @@
   "rank_key2": 0,
   "display": "4/5",
   "created_at": "2026-12-30T16:06:45.054000+00:00"
+ },
+ {
+  "message_id": "1587890402738835558",
+  "user_id": "230903441671585792",
+  "user_name": "DattBoxx",
+  "game": "maptap",
+  "game_date": "2026-12-30",
+  "rank_key": -906,
+  "rank_key2": 0,
+  "display": "906",
+  "created_at": "2026-12-30T17:49:33.590000+00:00"
+ },
+ {
+  "message_id": "1587917521951006893",
+  "user_id": "321143647171117056",
+  "user_name": "badgerjahr",
+  "game": "maptap",
+  "game_date": "2026-12-30",
+  "rank_key": -937,
+  "rank_key2": 0,
+  "display": "937",
+  "created_at": "2026-12-30T19:37:19.314000+00:00"
+ },
+ {
+  "message_id": "1587918081773273169",
+  "user_id": "321143647171117056",
+  "user_name": "badgerjahr",
+  "game": "daily_tens",
+  "game_date": "2026-12-30",
+  "rank_key": -10,
+  "rank_key2": 0,
+  "display": "10/10",
+  "created_at": "2026-12-30T19:39:32.786000+00:00"
+ },
+ {
+  "message_id": "1587919058232283358",
+  "user_id": "354457661355589632",
+  "user_name": "God",
+  "game": "daily_tens",
+  "game_date": "2026-12-30",
+  "rank_key": -10,
+  "rank_key2": 0,
+  "display": "10/10",
+  "created_at": "2026-12-30T19:43:25.592000+00:00"
  }
 ]
