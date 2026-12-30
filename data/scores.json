@@ -8226,5 +8226,38 @@
   "rank_key2": 0,
   "display": "880",
   "created_at": "2026-12-30T01:26:06.137000+00:00"
+ },
+ {
+  "message_id": "1587643627289444374",
+  "user_id": "692181004135432262",
+  "user_name": "BigTurkey18",
+  "game": "quizl",
+  "game_date": "2026-12-29",
+  "rank_key": 0,
+  "rank_key2": 0,
+  "display": "0/5",
+  "created_at": "2026-12-30T01:28:57.738000+00:00"
+ },
+ {
+  "message_id": "1587655603017359492",
+  "user_id": "403393615776317441",
+  "user_name": "bettergod",
+  "game": "daily_tens",
+  "game_date": "2026-12-29",
+  "rank_key": -7,
+  "rank_key2": 0,
+  "display": "7/10",
+  "created_at": "2026-12-30T02:16:32.974000+00:00"
+ },
+ {
+  "message_id": "1587656244167049339",
+  "user_id": "403393615776317441",
+  "user_name": "bettergod",
+  "game": "paintswirl",
+  "game_date": "2026-12-29",
+  "rank_key": -241,
+  "rank_key2": 0,
+  "display": "241/300",
+  "created_at": "2026-12-30T02:19:05.836000+00:00"
  }
 ]
