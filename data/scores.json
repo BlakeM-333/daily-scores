@@ -8578,5 +8578,104 @@
   "rank_key2": 1,
   "display": "3/6",
   "created_at": "2026-12-31T03:28:20.564000+00:00"
+ },
+ {
+  "message_id": "1588191969954500629",
+  "user_id": "403393615776317441",
+  "user_name": "bettergod",
+  "game": "daily_tens",
+  "game_date": "2026-12-31",
+  "rank_key": -6,
+  "rank_key2": 0,
+  "display": "6/10",
+  "created_at": "2026-12-31T13:47:52.817000+00:00"
+ },
+ {
+  "message_id": "1588192161965408338",
+  "user_id": "403393615776317441",
+  "user_name": "bettergod",
+  "game": "paintswirl",
+  "game_date": "2026-12-31",
+  "rank_key": -219,
+  "rank_key2": 0,
+  "display": "219/300",
+  "created_at": "2026-12-31T13:48:38.596000+00:00"
+ },
+ {
+  "message_id": "1588193055972921425",
+  "user_id": "403393615776317441",
+  "user_name": "bettergod",
+  "game": "maptap",
+  "game_date": "2026-12-31",
+  "rank_key": -601,
+  "rank_key2": 0,
+  "display": "601",
+  "created_at": "2026-12-31T13:52:11.744000+00:00"
+ },
+ {
+  "message_id": "1588206445948833817",
+  "user_id": "321143647171117056",
+  "user_name": "badgerjahr",
+  "game": "wordle",
+  "game_date": "2026-12-31",
+  "rank_key": 3,
+  "rank_key2": 1,
+  "display": "3/6",
+  "created_at": "2026-12-31T14:45:24.163000+00:00"
+ },
+ {
+  "message_id": "1588207683364847757",
+  "user_id": "321143647171117056",
+  "user_name": "badgerjahr",
+  "game": "kabloom",
+  "game_date": "2026-12-31",
+  "rank_key": -7,
+  "rank_key2": 0,
+  "display": "7/8",
+  "created_at": "2026-12-31T14:50:19.186000+00:00"
+ },
+ {
+  "message_id": "1588208243975524454",
+  "user_id": "321143647171117056",
+  "user_name": "badgerjahr",
+  "game": "quizl",
+  "game_date": "2026-12-31",
+  "rank_key": 0,
+  "rank_key2": 0,
+  "display": "0/5",
+  "created_at": "2026-12-31T14:52:32.846000+00:00"
+ },
+ {
+  "message_id": "1588212334462115942",
+  "user_id": "321143647171117056",
+  "user_name": "badgerjahr",
+  "game": "tightrope",
+  "game_date": "2026-12-31",
+  "rank_key": -2070,
+  "rank_key2": 0,
+  "display": "2,070",
+  "created_at": "2026-12-31T15:08:48.094000+00:00"
+ },
+ {
+  "message_id": "1588246146399342743",
+  "user_id": "321143647171117056",
+  "user_name": "badgerjahr",
+  "game": "paintswirl",
+  "game_date": "2026-12-31",
+  "rank_key": -251,
+  "rank_key2": 0,
+  "display": "251/300",
+  "created_at": "2026-12-31T17:23:09.488000+00:00"
+ },
+ {
+  "message_id": "1588246774475395203",
+  "user_id": "321143647171117056",
+  "user_name": "badgerjahr",
+  "game": "daily_tens",
+  "game_date": "2026-12-31",
+  "rank_key": -6,
+  "rank_key2": 0,
+  "display": "6/10",
+  "created_at": "2026-12-31T17:25:39.233000+00:00"
  }
 ]
