@@ -28,8 +28,8 @@
      "place": 1,
      "name": "badgerjahr",
      "profile_key": "a84bb342064bf9ef07fe5520",
-     "points": 1,
-     "games": 6,
+     "points": 2,
+     "games": 7,
      "counted": 4,
      "roll": null
     },
@@ -57,6 +57,13 @@
     "maptap": [
      {
       "place": 1,
+      "name": "badgerjahr",
+      "profile_key": "a84bb342064bf9ef07fe5520",
+      "score": "787",
+      "points": 1
+     },
+     {
+      "place": 2,
       "name": "bettergod",
       "profile_key": "d45242a7ccd6dc47ee58eba1",
       "score": "601",
@@ -4302,7 +4309,7 @@
  },
  "all_time": [
   {
-   "points": 168,
+   "points": 169,
    "days": 22,
    "wins": 3,
    "name": "badgerjahr",
@@ -4873,9 +4880,9 @@
     },
     {
      "date": "2026-12-31",
-     "points": 1,
+     "points": 2,
      "place": 1,
-     "games": 6,
+     "games": 7,
      "roll": null,
      "finalized": false,
      "win": false
@@ -4891,11 +4898,11 @@
      "best": "3/6"
     },
     "maptap": {
-     "played": 20,
-     "firsts": 7,
-     "wins": 7,
-     "points": 45,
-     "place_sum": 47,
+     "played": 21,
+     "firsts": 8,
+     "wins": 8,
+     "points": 46,
+     "place_sum": 48,
      "best": "937"
     },
     "minute_cryptic": {
@@ -5441,10 +5448,10 @@
     },
     "maptap": {
      "played": 18,
-     "firsts": 3,
+     "firsts": 2,
      "wins": 2,
      "points": 26,
-     "place_sum": 56,
+     "place_sum": 57,
      "best": "928"
     },
     "krillion": {

@@ -8677,5 +8677,16 @@
   "rank_key2": 0,
   "display": "6/10",
   "created_at": "2026-12-31T17:25:39.233000+00:00"
+ },
+ {
+  "message_id": "1588295642311041136",
+  "user_id": "321143647171117056",
+  "user_name": "badgerjahr",
+  "game": "maptap",
+  "game_date": "2026-12-31",
+  "rank_key": -787,
+  "rank_key2": 0,
+  "display": "787",
+  "created_at": "2026-12-31T20:39:50.233000+00:00"
  }
 ]
