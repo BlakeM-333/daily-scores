@@ -1,5 +1,5 @@
 {
- "last_recap": "2026-12-30",
+ "last_recap": "2026-12-31",
  "roll_launch": "2026-12-13",
  "roll_snapshots": {
   "2026-12-13": {
@@ -157,9 +157,15 @@
    }
   },
   "2026-12-31": {
-   "status": "provisional",
+   "status": "final",
    "rolls": {
     "d45242a7ccd6dc47ee58eba1": 235
+   }
+  },
+  "2027-01-01": {
+   "status": "provisional",
+   "rolls": {
+    "74950f186eaeb0c5110b82d3": 382
    }
   }
  },
