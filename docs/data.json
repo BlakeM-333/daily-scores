@@ -23,9 +23,29 @@
  "today": "2027-01-01",
  "days": {
   "2027-01-01": {
-   "overall": [],
+   "overall": [
+    {
+     "place": 1,
+     "name": "badgerjahr",
+     "profile_key": "a84bb342064bf9ef07fe5520",
+     "points": 0,
+     "games": 1,
+     "counted": 1,
+     "roll": null
+    }
+   ],
    "roll_status": "provisional",
-   "games": {}
+   "games": {
+    "wordle": [
+     {
+      "place": 1,
+      "name": "badgerjahr",
+      "profile_key": "a84bb342064bf9ef07fe5520",
+      "score": "5/6",
+      "points": 0
+     }
+    ]
+   }
   },
   "2026-12-31": {
    "overall": [
@@ -4110,7 +4130,7 @@
  "all_time": [
   {
    "points": 175,
-   "days": 22,
+   "days": 23,
    "wins": 4,
    "name": "badgerjahr",
    "profile_key": "a84bb342064bf9ef07fe5520"
@@ -4686,15 +4706,24 @@
      "roll": null,
      "finalized": true,
      "win": true
+    },
+    {
+     "date": "2027-01-01",
+     "points": 0,
+     "place": 1,
+     "games": 1,
+     "roll": null,
+     "finalized": false,
+     "win": false
     }
    ],
    "games": {
     "wordle": {
-     "played": 20,
-     "firsts": 3,
+     "played": 21,
+     "firsts": 4,
      "wins": 3,
      "points": 13,
-     "place_sum": 48,
+     "place_sum": 49,
      "best": "3/6"
     },
     "maptap": {
